@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>La Levain Telegram Office (test piece)</title>
+<meta name="claude:search" content="A test piece for a Chinese New Year greeting sender styled as a 1930s railway telegraph office. You fill in a telegram form lying on a wooden desk, choose a tin of cookies to enclose from real product photos, write or edit the message, then watch it arrive as pasted tape strips typed onto aged paper. Warm orange, buff paper, typewriter lettering and train carriage photography.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Special+Elite&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/pano.webp">
+<style>
+:root{
+  --orange:#F26822; --gold:#C9A45C; --ink:#2B1A12; --print:#8A6A3C; --foil:linear-gradient(120deg,#8C6A2E,#E9D292 30%,#B08A3C 52%,#F3E2A8 74%,#94702F); --paper:#EBDDB9; --tape:#F6EFD9; --cream:#FBF3E6; --desk:#3A2416;
+  --font-display:'Josefin Sans',sans-serif; /* stand-in for Loubag until the licensed file arrives */
+  --font-body:'Poppins',sans-serif; --font-print:'Cormorant Garamond',Georgia,serif; --font-type:'Special Elite','Courier New',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;background:var(--desk);color:var(--cream);font-family:var(--font-body);font-size:16px;line-height:1.5}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+.screen{display:none;min-height:100dvh;max-width:480px;margin:0 auto;position:relative;overflow:hidden}
+.screen.on{display:block}
+.label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+.btn{display:block;width:100%;padding:17px 18px;background:var(--orange);color:#fff;font-family:var(--font-body);font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;text-align:center;text-decoration:none}
+.btn:active{transform:translateY(1px)}
+
+/* ---------- cover ---------- */
+#cover{background:#000}
+#cover{height:100dvh}
+#cover>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 30%;transform-origin:14% 20%;transition:transform 3.8s cubic-bezier(.7,0,.18,1)}
+#cover.pre>video{transform:scale(2.7);transition:none}
+#cover .shade,#cover .top,#cover .body{opacity:0;transition:opacity 1s}
+#cover.ready .shade,#cover.ready .top,#cover.ready .body{opacity:1}
+#cover .body{pointer-events:none}#cover.ready .body{pointer-events:auto}
+.opening{position:absolute;left:22px;right:22px;top:34%;text-align:center;opacity:0;transition:opacity 1.1s;text-shadow:0 1px 18px rgba(40,14,6,.75);pointer-events:none}
+.opening b{display:block;font-family:var(--font-display);font-weight:600;font-size:38px;line-height:1.02;text-transform:uppercase;margin-top:10px}
+#cover.pre.title .opening{opacity:1}
+#cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,6,8,.5) 0,rgba(20,6,8,0) 26%,rgba(20,6,8,0) 44%,rgba(20,6,8,.9) 78%)}
+#cover .top{position:absolute;top:22px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center}
+#cover .top img{width:104px;height:auto}
+#cover .body{position:absolute;left:22px;right:22px;bottom:26px}
+#cover h1{font-family:var(--font-display);font-weight:600;font-size:46px;line-height:.98;text-transform:uppercase;margin:10px 0 14px}
+#cover p{font-size:15px;max-width:30ch;margin-bottom:22px;color:#F6E9D6}
+#cover .fine{font-size:12px;margin:14px 0 0;color:#D9C7AC;max-width:none}
+
+/* ---------- the desk and the paper ---------- */
+.desk{background:var(--desk) url(assets/desk.jpg) center top/cover no-repeat}
+.sheetpaper{position:relative;background:var(--paper) url(assets/paper.jpg) center/cover;color:var(--ink);box-shadow:0 2px 3px rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.5)}
+.form-head{text-align:center;color:var(--print);padding-bottom:8px;border-bottom:3px double var(--print)}
+.form-head .co{font-family:var(--font-print);font-weight:700;font-size:25px;letter-spacing:.06em;text-transform:uppercase;line-height:1.1}
+.form-head .sub{font-family:var(--font-print);font-style:italic;font-size:13px;margin-top:2px}
+.form-meta{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--print);font-family:var(--font-print);color:var(--print);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase}
+.form-meta div{padding:5px 6px 6px;border-right:1px solid var(--print);min-height:38px}
+.form-meta div:last-child{border-right:0}
+.form-meta b{display:block;font-family:var(--font-type);font-weight:400;font-size:13px;letter-spacing:.02em;color:var(--ink);margin-top:2px;text-transform:uppercase}
+.printed{font-family:var(--font-print);color:var(--print);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+.rule{display:flex;align-items:flex-end;gap:10px;border-bottom:1px solid var(--print);padding:13px 0 3px}
+.rule .printed{flex:none;padding-bottom:3px}
+.rule input{flex:1;min-width:0;border:0;background:none;font-family:var(--font-type);font-size:20px;text-transform:uppercase;color:var(--ink);outline:none;padding:0;border-radius:0}
+.rule input::placeholder{color:#A9966B}
+
+/* write */
+#write{padding:16px 12px 120px}
+#write::before{content:"";position:absolute;left:0;right:0;top:0;height:190px;background:linear-gradient(180deg,rgba(24,12,6,.88),rgba(24,12,6,.6) 60%,rgba(24,12,6,0))}
+#write .sheetpaper{padding:18px 16px 20px;transform:rotate(-.6deg)}
+.ask{position:relative;z-index:1;padding:10px 6px 14px;color:var(--cream);text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.ask .n{font-family:var(--font-type);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#E9C9A0;display:flex;align-items:center;gap:10px}
+.ask .n i{flex:1;height:2px;background:rgba(251,243,230,.25);position:relative}
+.ask .n i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p,25%);background:var(--orange);transition:width .5s}
+.ask h2{font-family:var(--font-display);font-weight:600;font-size:27px;line-height:1.08;text-transform:uppercase;margin-top:10px;min-height:58px}
+.typed{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;border-bottom:1px solid var(--print);padding:11px 0 4px;font-family:var(--font-type);font-size:17px;text-transform:uppercase;color:var(--ink)}
+.typed .printed{width:64px;flex:none}.typed u{margin-left:auto;font-family:var(--font-print);font-style:italic;font-size:12px;text-transform:none;color:var(--print)}
+.rule .printed{width:64px}
+.stepin{animation:stepin .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes stepin{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+[hidden]{display:none!important}
+.dockrow{display:grid;grid-template-columns:auto 1fr;gap:8px}
+.btn.back{width:auto;padding-left:16px;padding-right:16px;background:rgba(20,6,8,.7);border:1px solid rgba(251,243,230,.6)}
+.sec{margin-top:20px}
+.sec>.printed{display:block;margin-bottom:8px}
+.tins{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 10px;scrollbar-width:none}
+.tins::-webkit-scrollbar{display:none}
+.tin{flex:0 0 132px;scroll-snap-align:start;text-align:left;background:#FBF6E6;padding:5px 5px 8px;box-shadow:0 1px 2px rgba(0,0,0,.3);border:2px solid transparent}
+.tin img{display:block;width:100%;height:84px;object-fit:cover}
+.tin span{display:block;font-family:var(--font-type);font-size:11px;line-height:1.25;color:var(--ink);margin-top:6px;text-transform:uppercase}
+.tin[aria-pressed="true"]{border-color:var(--orange)}
+.flav{font-family:var(--font-print);font-style:italic;font-size:14px;line-height:1.35;color:var(--ink);margin-top:2px;min-height:38px}
+.starts{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:8px}
+.starts button{font-family:var(--font-print);font-style:italic;font-size:14px;color:var(--print);text-decoration:underline;text-underline-offset:3px;padding:3px 0}
+.starts button[aria-pressed="true"]{color:var(--ink);font-weight:700;text-decoration-thickness:2px}
+.msgbox{position:relative;background:rgba(255,252,240,.55);border:1px solid var(--print)}
+.msgbox textarea{display:block;width:100%;min-height:146px;resize:none;border:0;background:repeating-linear-gradient(transparent 0 27px,rgba(90,42,22,.28) 27px 28px);background-position:0 6px;font-family:var(--font-type);font-size:14.5px;line-height:28px;text-transform:uppercase;color:var(--ink);padding:6px 10px 4px;outline:none;border-radius:0}
+.msgtools{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.msgtools button{font-family:var(--font-type);font-size:12px;border:1px solid var(--print);color:var(--print);padding:5px 9px 3px}
+.msgtools span{font-family:var(--font-type);font-size:12px;color:var(--print)}
+.warn{font-family:var(--font-print);font-style:italic;font-size:13px;color:#A3261B;min-height:18px;margin-top:4px}
+#write .dock{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;padding:12px 12px 16px;background:linear-gradient(180deg,rgba(40,24,14,0),rgba(40,24,14,.92) 34%)}
+
+/* ---------- arrive ---------- */
+#arrive{background:var(--desk) url(assets/desk.jpg) center bottom/cover;height:100dvh}
+#arrive .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+#arrive .still.show{opacity:1}
+#arrive .still{transition:opacity 1.1s}
+#arrive .still.a{object-position:72% 40%;transform-origin:60% 12%;transform:scale(1.14) translateX(3%)}
+#arrive .still.a.move{transform:scale(1.04) translateX(-1%);transition:opacity 1.1s,transform 6s cubic-bezier(.3,.5,.3,1)}
+#arrive .still.b{object-position:45% 30%;transform:scale(1.14)}
+#arrive .still.b.move{transform:scale(1.02);transition:opacity 1.1s,transform 6s cubic-bezier(.2,.6,.3,1)}
+#arrive.lift .still.b{transform:translateY(-19%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.skip,.sound{position:absolute;top:16px;z-index:5;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:8px 10px;background:rgba(20,6,8,.45);color:#fff}
+.skip{right:16px}.sound{left:16px}
+.caption{position:absolute;left:22px;right:22px;bottom:44px;z-index:3;font-family:var(--font-type);font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8);opacity:0;transition:opacity .5s}
+.caption.show{opacity:1}
+.slide{position:absolute;left:0;right:0;bottom:0;z-index:4;max-height:88dvh;overflow-y:auto;transform:translateY(102%);transition:transform .8s cubic-bezier(.2,.8,.2,1);padding:0 10px 14px}
+.slide.up{transform:none}
+.wire{padding:14px 14px 16px}
+.wire .tofrom{font-family:var(--font-type);font-size:14px;text-transform:uppercase;padding:8px 0 2px;line-height:1.7}
+.wire .tofrom i{font-family:var(--font-print);font-style:normal;color:var(--print);font-size:10px;letter-spacing:.12em;display:inline-block;width:48px}
+.strips{min-height:128px;padding:8px 0 10px}
+.strip{display:table;background:var(--tape);font-family:var(--font-type);font-size:16.5px;line-height:1;letter-spacing:.03em;text-transform:uppercase;color:#1F1811;padding:7px 9px 4px;margin:0 0 5px;box-shadow:0 1px 1.5px rgba(60,40,20,.35);white-space:pre}
+.strip:nth-child(3n+1){transform:rotate(-.5deg)}
+.strip:nth-child(3n+2){transform:rotate(.35deg);margin-left:6px}
+.strip:nth-child(3n){transform:rotate(-.2deg);margin-left:2px}
+.strip .cur{display:inline-block;width:.5em;height:.95em;background:#1F1811;vertical-align:-1px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.enc{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:start;border-top:1px solid var(--print);padding-top:12px;opacity:0;transition:opacity .6s}
+.enc.show{opacity:1}
+.enc .ph{position:relative;background:#FBF6E6;padding:4px;box-shadow:0 1px 2px rgba(0,0,0,.35);transform:rotate(-2deg)}
+.enc img{width:110px;height:82px;object-fit:cover;display:block}
+.enc .stamp{position:absolute;left:-8px;bottom:8px;transform:rotate(-12deg);border:2px solid #C8451B;color:#C8451B;font-family:var(--font-print);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:1px 6px;background:rgba(246,239,217,.85)}
+.enc .t{font-family:var(--font-type);font-size:12.5px;line-height:1.45;text-transform:uppercase}
+.enc .t em{display:block;font-family:var(--font-print);font-style:italic;text-transform:none;font-size:14px;line-height:1.3;margin-top:5px;color:var(--ink)}
+.made{font-family:var(--font-print);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--print);text-align:center;margin-top:12px}
+.acts{display:grid;gap:8px;margin-top:10px;opacity:0;transition:opacity .6s;pointer-events:none}
+.acts.show{opacity:1;pointer-events:auto}
+.btn.line{background:rgba(20,6,8,.6);border:1px solid var(--cream);color:var(--cream)}
+.prize{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;background:rgba(20,6,8,.6);padding:8px;font-size:12px;line-height:1.4;color:#F1E6D2}
+.prize img{width:64px;height:64px;object-fit:cover;display:block}
+.note{font-size:12px;color:#E9DCC4;text-align:center;margin-top:2px;line-height:1.45}
+/* ===== finish: finer type, hairlines, grain, slower hands ===== */
+.screen.on{animation:fadein .8s ease both}
+@keyframes fadein{0%{opacity:0}100%{opacity:1}}
+.grain{position:fixed;inset:-40px;z-index:60;pointer-events:none;background:url(assets/grain.png);background-size:180px;opacity:.09;mix-blend-mode:overlay;animation:grain .9s steps(5) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-14px,9px)}40%{transform:translate(11px,-17px)}60%{transform:translate(-7px,-11px)}80%{transform:translate(16px,13px)}100%{transform:translate(0,0)}}
+.frame{position:absolute;inset:9px;z-index:2;border:1px solid rgba(201,164,92,.45);pointer-events:none;opacity:0;transition:opacity 1.2s}
+#cover.ready .frame,#arrive .frame{opacity:1}
+.label{font-size:10px;letter-spacing:.32em;font-weight:400}
+.kick{display:block;font-family:var(--font-print);font-style:italic;font-size:16px;letter-spacing:.01em;color:#F0DDB8}
+.hair{display:block;width:40px;height:1px;background:var(--gold);margin:16px 0 14px}
+
+/* buttons: a label, not a slab */
+.btn{position:relative;padding:20px 52px 19px 24px;font-size:11.5px;font-weight:500;letter-spacing:.26em;text-align:left;transition:background .3s,transform .2s}
+.btn::after{content:"";position:absolute;inset:4px;border:1px solid rgba(255,255,255,.4);pointer-events:none}
+.btn::before{content:"";position:absolute;right:24px;top:50%;width:22px;height:1px;background:currentColor;box-shadow:none}
+.btn i{position:absolute;right:24px;top:50%;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:translateY(-50%) rotate(45deg)}
+.btn.line{background:rgba(26,10,4,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(201,164,92,.75);color:#F3E3C2}
+.btn.line::after,.btn.line::before{display:none}
+.btn.line{text-align:center;padding:19px 20px 18px}
+.btn.back{padding:20px 20px 19px;text-align:center;letter-spacing:.22em}
+.btn.back::before,.btn.back i{display:none}
+
+/* cover */
+#cover .shade{background:linear-gradient(180deg,rgba(24,8,4,.55) 0,rgba(24,8,4,0) 22%,rgba(24,8,4,0) 40%,rgba(24,8,4,.82) 70%,rgba(18,6,3,.96) 100%)}
+#cover .top{top:30px;left:30px;right:30px}
+#cover .top img{width:96px}
+#cover .body{left:30px;right:30px;bottom:38px}
+#cover h1{font-weight:300;font-size:43px;line-height:1.04;letter-spacing:.07em;margin:10px 0 0}
+#cover p{font-size:14px;line-height:1.6;max-width:29ch;margin-bottom:24px;color:#EADBC2}
+#cover .fine{font-family:var(--font-print);font-style:italic;font-size:13.5px;color:#D8C29A;margin-top:16px;text-align:center}
+.opening b{font-weight:300;font-size:36px;letter-spacing:.1em;margin-top:14px}
+.opening .kick{font-size:17px}
+
+/* the steps */
+.desk{box-shadow:inset 0 0 140px rgba(0,0,0,.6)}
+#write{padding:22px 16px 128px}
+.ask{padding:12px 8px 20px}
+.rom{display:flex;align-items:center;gap:14px;font-family:var(--font-print);font-size:14px;letter-spacing:.14em;color:rgba(240,221,184,.45)}
+.rom span{transition:color .5s}.rom span.on{color:var(--gold)}
+.rom::after{content:"";flex:1;height:1px;background:rgba(201,164,92,.4)}
+.ask .kick{margin-top:16px;font-size:15px;color:#E4CFA6}
+.ask h2{font-weight:300;font-size:25px;line-height:1.18;letter-spacing:.06em;margin-top:4px;min-height:60px}
+.sheetpaper{box-shadow:0 1px 1px rgba(0,0,0,.4),0 10px 18px rgba(0,0,0,.35),0 34px 60px rgba(0,0,0,.5)}
+.sheetpaper::before{content:"";position:absolute;inset:0;background:url(assets/swirl.png) 50% 64%/62% no-repeat;opacity:.07;pointer-events:none}
+#write .sheetpaper{padding:22px 20px 24px}
+.form-head .co{font-size:23px;letter-spacing:.12em}
+.form-head .sub{font-size:13.5px;margin-top:4px}
+.tin{flex:0 0 150px;padding:6px 6px 10px;border:0;transition:transform .3s,box-shadow .3s}
+.tin img{height:104px}
+.tin span{font-size:11.5px;margin-top:8px;letter-spacing:.02em}
+.tin[aria-pressed="true"]{transform:translateY(-4px);box-shadow:0 0 0 1px var(--print),0 0 0 4px #FBF6E6,0 0 0 5px var(--print),0 10px 16px rgba(60,30,10,.35)}
+.tins{padding:8px 20px 14px;margin:0 -20px;gap:14px}
+.flav{font-size:15.5px;line-height:1.4;min-height:44px}
+#write .dock{padding:14px 16px 20px;background:linear-gradient(180deg,rgba(24,12,6,0),rgba(24,12,6,.94) 40%)}
+
+/* the film */
+.skip,.sound{background:none;padding:6px 0 5px;top:26px;font-size:10px;letter-spacing:.3em;border-bottom:1px solid rgba(255,255,255,.55);text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.skip{right:28px}.sound{left:28px}
+#arrive::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(18,6,3,.45) 0,rgba(18,6,3,0) 18%,rgba(18,6,3,0) 62%,rgba(18,6,3,.8) 100%)}
+.caption{left:34px;right:34px;bottom:64px;text-align:center;font-family:var(--font-print);font-style:italic;font-size:18px;line-height:1.4;letter-spacing:.01em;text-transform:none;transition:opacity .9s}
+.caption::before{content:"";display:block;width:36px;height:1px;background:var(--gold);margin:0 auto 14px}
+.slide{padding:0 14px 18px;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.wire{padding:20px 18px 18px}
+.strip{font-size:16px;padding:8px 10px 5px;margin-bottom:6px}
+.strip .stop{color:#B5411C;font-size:.8em;letter-spacing:.12em;margin-left:.25em}
+.postmark{position:absolute;right:12px;top:136px;width:104px;height:104px;color:#B5411C;opacity:0;transform:rotate(-11deg) scale(1.7);mix-blend-mode:multiply;pointer-events:none}
+.postmark.hit{opacity:.8;transform:rotate(-11deg);transition:opacity .12s,transform .22s cubic-bezier(.3,1.4,.5,1)}
+.postmark text{font-family:var(--font-print);fill:currentColor}
+.acts{gap:10px;margin-top:14px}
+.prize{grid-template-columns:72px 1fr;gap:14px;background:none;border-top:1px solid rgba(201,164,92,.5);border-bottom:1px solid rgba(201,164,92,.5);padding:12px 2px;font-family:var(--font-print);font-style:italic;font-size:14.5px;color:#F0E2C6;margin-top:6px}
+.prize img{width:72px;height:72px}
+.prize b{font-style:normal;font-family:var(--font-body);font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;display:block;margin-top:4px;color:var(--gold)}
+.note{font-size:11px;color:#C9B894}
+/* ===== the card: heavy ivory stock, foil lines, the real letterhead ===== */
+.kick{font-size:19px;font-weight:500}
+.opening .kick{font-size:20px}
+.ask .kick{font-size:18px}
+.caption{font-size:21px;font-weight:500}
+#cover .fine{font-size:16px}
+.rom{font-size:16px}
+.sheetpaper{background:#F5EFE2 url(assets/paper.jpg);background-size:420px;color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 2px 2px rgba(0,0,0,.35),0 14px 24px rgba(0,0,0,.35),0 40px 70px rgba(0,0,0,.55)}
+.sheetpaper::before{opacity:.045;background-position:50% 58%;background-size:70%}
+.sheetpaper::after{content:"";position:absolute;inset:8px;padding:1px;background:var(--foil);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+#write .sheetpaper{padding:34px 28px 30px;transform:none}
+.wire{padding:36px 28px 26px}
+.form-head{border-bottom:0;padding-bottom:16px}
+.form-head img{display:block;height:34px;width:auto;margin:0 auto}
+.form-head .tg{font-family:var(--font-body);font-size:8.5px;font-weight:500;letter-spacing:.42em;text-transform:uppercase;color:var(--print);margin-top:14px;padding-left:.42em}
+.form-head .sub{font-size:16.5px;font-weight:500;color:var(--ink);margin-top:3px}
+.form-meta{border-top:1px solid rgba(138,106,60,.55);border-bottom:1px solid rgba(138,106,60,.55);font-family:var(--font-body);font-size:7.5px;font-weight:500;letter-spacing:.26em;text-align:center}
+.form-meta div{border-right:0;padding:9px 4px 8px;min-height:0}
+.form-meta b{font-size:12.5px;letter-spacing:.04em;margin-top:4px}
+.printed{font-family:var(--font-body);font-size:8px;font-weight:500;letter-spacing:.3em}
+.rule{border-bottom:1px solid rgba(138,106,60,.55);padding:20px 0 6px}
+.rule .printed,.typed .printed{width:76px}
+.rule input{font-size:19px;letter-spacing:.04em}
+.rule input::placeholder{color:#B9A988}
+.typed{border-bottom:1px solid rgba(138,106,60,.55);padding:16px 0 7px;font-size:16px;letter-spacing:.04em}
+.typed u{font-size:15px;text-decoration:none;border-bottom:1px solid currentColor;line-height:1.1}
+.sec{margin-top:24px}
+.tin{background:#FFFDF8;box-shadow:0 1px 2px rgba(60,40,10,.25)}
+.tin span{font-family:var(--font-body);font-size:8.5px;font-weight:500;letter-spacing:.2em;line-height:1.5;margin-top:10px}
+.tin[aria-pressed="true"]{box-shadow:0 0 0 1px var(--print),0 0 0 4px #FFFDF8,0 0 0 5px var(--print),0 12px 18px rgba(60,30,10,.3)}
+.flav{font-size:18px;font-weight:500;line-height:1.35;min-height:50px}
+.starts{gap:6px 18px;margin-bottom:12px}
+.starts button{font-size:17.5px;font-weight:500;color:var(--print);text-decoration:none;border-bottom:1px solid rgba(138,106,60,.5);padding:2px 0 1px}
+.starts button[aria-pressed="true"]{color:var(--ink);font-weight:500;border-bottom:1px solid var(--orange)}
+.msgbox{background:rgba(255,253,246,.6);border:1px solid rgba(138,106,60,.55)}
+.msgbox textarea{background:repeating-linear-gradient(transparent 0 27px,rgba(138,106,60,.22) 27px 28px);background-position:0 6px;padding:6px 12px 4px}
+.msgtools button{font-family:var(--font-body);font-size:8.5px;font-weight:500;letter-spacing:.26em;border:1px solid rgba(138,106,60,.7);padding:8px 12px 7px}
+.msgtools span{font-size:11px;letter-spacing:.06em}
+.warn{font-size:16px}
+/* the finished telegram */
+.wire .tofrom{padding:20px 0 0;font-size:15px;letter-spacing:.05em;line-height:2}
+.wire .tofrom i{font-family:var(--font-print);font-style:italic;font-size:17px;letter-spacing:0;text-transform:none;width:58px;color:var(--print)}
+.strips{padding:18px 0 22px;min-height:150px}
+.strip{display:block;background:none;box-shadow:none;padding:0;margin:0!important;transform:none!important;font-size:16.5px;line-height:1.85;letter-spacing:.05em;white-space:normal;color:var(--ink)}
+.strip .stop{color:var(--orange);font-family:var(--font-body);font-weight:500;font-size:8.5px;letter-spacing:.3em;margin-left:.2em;vertical-align:.15em}
+.strip{margin-bottom:4px!important;line-height:1.7}
+.strip .cur{background:var(--orange);width:2px;height:1.05em;vertical-align:-3px;margin-left:2px}
+.postmark{width:86px;height:86px;right:24px;top:218px;color:#B5411C}
+.postmark.hit{opacity:.62}
+.enc{grid-template-columns:104px 1fr;gap:18px;align-items:center;border-top:1px solid rgba(138,106,60,.55);padding-top:20px}
+.enc .ph{background:#FFFDF8;padding:5px;transform:none;box-shadow:0 1px 2px rgba(60,40,10,.3),0 6px 12px rgba(60,40,10,.18)}
+.enc img{width:94px;height:94px}
+.enc .stamp{position:static;display:block;transform:none;border:0;background:none;color:var(--orange);font-family:var(--font-body);font-weight:500;font-size:7.5px;letter-spacing:.3em;padding:7px 0 2px;text-align:center}
+.enc .t{font-family:var(--font-body);font-size:8.5px;font-weight:500;letter-spacing:.24em;line-height:1.7;color:var(--print)}
+.enc .t b{display:block;font-family:var(--font-print);font-weight:500;font-size:21px;letter-spacing:.01em;line-height:1.15;text-transform:none;color:var(--ink);margin:4px 0 2px}
+.enc .t em{font-family:var(--font-print);font-size:16.5px;font-weight:500;letter-spacing:0;line-height:1.3;margin-top:6px}
+.foil{width:40px;height:38px;margin:24px auto 10px;background:var(--foil);-webkit-mask:url(assets/swirl.png) center/contain no-repeat;mask:url(assets/swirl.png) center/contain no-repeat}
+.made{font-family:var(--font-body);font-size:7.5px;font-weight:500;letter-spacing:.36em;margin-top:0;color:var(--print)}
+.acts{gap:0;margin-top:22px;text-align:center}
+.acts>.btn{max-width:330px;margin:0 auto}
+.links{display:flex;justify-content:center;gap:34px;margin:22px 0 24px}
+.links .btn.line{width:auto;background:none;border:0;border-bottom:1px solid var(--gold);-webkit-backdrop-filter:none;backdrop-filter:none;padding:4px 0 6px;font-size:10px;letter-spacing:.28em;color:#F3E3C2;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.prize{text-align:left;font-size:17px;font-weight:500}
+.prize b{font-size:9.5px;letter-spacing:.26em}
+.note{margin-top:14px}
+#arrive.lift::after{background:linear-gradient(180deg,rgba(18,6,3,.5) 0,rgba(18,6,3,.25) 30%,rgba(18,6,3,.85) 100%)}
+/* ===== a little age: toned stock, inked type, a vignette ===== */
+.grain{opacity:.12}
+.frame{box-shadow:inset 0 0 110px rgba(36,14,4,.5)}
+.sheetpaper{background:#EFE4CB url(assets/paper.jpg);background-size:440px;box-shadow:inset 0 0 70px rgba(140,96,44,.2),0 1px 0 rgba(255,255,255,.5) inset,0 2px 2px rgba(0,0,0,.35),0 14px 24px rgba(0,0,0,.35),0 40px 70px rgba(0,0,0,.55)}
+.form-meta{border-top:3px double rgba(138,106,60,.75)}
+.form-meta b{font-size:13.5px;letter-spacing:.02em}
+.rule input{font-size:21px;letter-spacing:.02em}
+.typed{font-size:17.5px;letter-spacing:.02em}
+.msgbox textarea{font-size:15.5px}
+.wire .tofrom{font-size:16.5px;letter-spacing:.03em}
+.strip{font-size:17.5px;letter-spacing:.03em;color:#2A1A10;text-shadow:0 0 .6px rgba(42,26,16,.55)}
+.postmark.hit{opacity:.78}
+/* ===== the envelope: a photographed envelope in three pieces, so nothing is drawn ===== */
+.env{position:absolute;left:8%;right:8%;top:56%;aspect-ratio:1.324;z-index:4;display:block;outline:none;transform:translateY(120vh) rotate(-4deg);transition:transform 1.3s cubic-bezier(.16,.84,.24,1),opacity .8s ease;pointer-events:none;-webkit-tap-highlight-color:transparent}
+.env.in{transform:translateY(-50%) rotate(-1.2deg);pointer-events:auto}
+.env.open{transform:translateY(-44%) rotate(0deg);transition:transform 1.1s cubic-bezier(.3,0,.2,1),opacity .8s ease}
+.env.gone{transform:translateY(-10%) scale(.94);opacity:0;pointer-events:none;transition:transform 1s cubic-bezier(.4,0,.6,1),opacity .7s ease}
+.env>span{position:absolute;display:block}
+.e-shadow{inset:6% 3% -4% 3%;z-index:0;background:rgba(0,0,0,.55);filter:blur(22px);border-radius:8px}
+.e-in{inset:1.2% 1% 2% 1%;z-index:1;background:url(assets/env-lining.jpg) center/cover}
+.e-in::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,0,0,.3),rgba(20,0,0,0) 40%)}
+.f-in{left:0;right:0;bottom:99%;height:63.53%;z-index:2;background:url(assets/env-flap-in.webp) center bottom/100% 100% no-repeat;transform-origin:50% 100%;transform:perspective(900px) rotateX(-90deg);opacity:0}
+.e-card{inset:5% 6% 4% 6%;z-index:3;background:#EFE4CB url(assets/paper.jpg);background-size:300px;box-shadow:0 0 0 1px rgba(201,164,92,.7) inset,0 0 0 4px #EFE4CB inset,0 0 0 5px rgba(201,164,92,.35) inset,0 3px 10px rgba(0,0,0,.35);transition:transform 1.5s cubic-bezier(.3,.1,.2,1)}
+.e-card img{display:block;height:24px;width:auto;margin:10% auto 0}
+.e-card small{display:block;text-align:center;font-family:var(--font-body);font-size:6.5px;font-weight:500;letter-spacing:.42em;text-transform:uppercase;color:var(--print);margin-top:7px}
+.e-front{inset:0;z-index:4;background:url(assets/env-front.webp) center/100% 100% no-repeat}
+.e-front i{position:absolute;inset:0;background:url(assets/env-front-open.webp) center/100% 100% no-repeat;opacity:0;transition:opacity .5s .55s;filter:drop-shadow(0 -1px 2px rgba(45,12,0,.22))}
+.env.open .e-front i{opacity:1}
+.f-in::after{content:"";position:absolute;left:4%;right:4%;bottom:-2%;height:30%;z-index:-1;background:rgba(0,0,0,.4);filter:blur(16px)}
+.f-out{left:0;right:0;top:0;height:63.53%;z-index:5;background:url(assets/env-flap.webp) center top/100% 100% no-repeat;transform-origin:50% 0;transform:perspective(900px) rotateX(0deg)}
+.e-seal{left:49.5%;top:62.5%;width:20%;aspect-ratio:1.03;z-index:6;transform:translate(-50%,-50%);background:url(assets/seal.webp) center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(60,10,0,.5))}
+.e-seal i{position:absolute;inset:27%;-webkit-mask:url(assets/swirl.png) center/contain no-repeat;mask:url(assets/swirl.png) center/contain no-repeat;background:rgba(60,2,0,.62)}
+.e-seal i+i{transform:translate(.7px,1px);background:rgba(255,140,110,.3)}
+.e-hint{left:-8%;right:-8%;top:110%;text-align:center;transition:opacity .5s}
+.e-hint em{display:block;font-family:var(--font-print);font-style:italic;font-weight:500;font-size:23px;color:#FFF1DA;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.e-hint em small{display:block;font-family:var(--font-body);font-style:normal;font-size:8.5px;font-weight:500;letter-spacing:.38em;text-transform:uppercase;color:#E9CF9B;margin-bottom:6px}
+.e-hint b{display:inline-block;margin-top:16px;padding:0 0 5px;border-bottom:1px solid rgba(233,207,155,.7);font-family:var(--font-body);font-size:10px;font-weight:500;letter-spacing:.36em;text-transform:uppercase;color:#F6E6C8;animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
+/* opening, in order: the seal lifts, the flap swings up through edge-on, the card rises */
+.env.open .e-hint{opacity:0}.env.open .e-hint b{animation:none}
+.env.open .e-seal{animation:sealoff .55s cubic-bezier(.3,0,.3,1) forwards}
+.env.open .f-out{animation:flapA .5s .4s cubic-bezier(.55,0,.9,.5) forwards}
+.env.open .f-in{animation:flapB .75s .9s cubic-bezier(.1,.55,.3,1) forwards}
+.env.open .e-card{transform:translateY(-78%);transition-delay:1.9s}
+@keyframes sealoff{0%{transform:translate(-50%,-50%)}35%{transform:translate(-50%,-58%) scale(1.07) rotate(-3deg);opacity:1}100%{transform:translate(-50%,-10%) scale(.96) rotate(10deg);opacity:0}}
+@keyframes flapA{0%{transform:perspective(900px) rotateX(0deg);filter:brightness(1)}99%{opacity:1}100%{transform:perspective(900px) rotateX(89.5deg);filter:brightness(1.18);opacity:0}}
+@keyframes flapB{0%{transform:perspective(900px) rotateX(-89.5deg);opacity:1;filter:brightness(.7)}100%{transform:perspective(900px) rotateX(0deg);opacity:1;filter:brightness(1)}}
+/* the card that rose out of the envelope grows into the telegram */
+.slide.fromenv{transition:none;transform:translateY(-14%) scale(.8);opacity:0}
+.slide.settle{transition:transform 1.25s cubic-bezier(.2,.75,.2,1),opacity .7s ease}
+/* ruled writing lines under the message */
+.strips{padding:0;margin:20px 0 24px;min-height:144px;background:repeating-linear-gradient(180deg,transparent 0 35px,rgba(138,106,60,.38) 35px 36px)}
+.strip{line-height:36px!important;margin:0!important;padding-top:0}
+@media (prefers-reduced-motion:reduce){.env,.env *{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){.grain{animation:none}.screen.on{animation:none}}
+@media (prefers-reduced-motion:reduce){.slide,.enc,.acts,#arrive .still,#cover>video{transition:none!important}.stepin{animation:none}}
+.env:focus,.env:focus-visible{outline:none}
+.env:focus-visible .e-hint b{border-bottom-width:2px}
+
+/* ================= THE TRAIN: route map, carriage doors, carriages ================= */
+.route{position:fixed;top:0;left:0;right:0;max-width:480px;margin:0 auto;z-index:20;display:none;grid-template-columns:repeat(5,1fr);padding:14px 10px 12px;background:linear-gradient(180deg,rgba(16,7,4,.97) 0,rgba(16,7,4,.97) 76%,rgba(16,7,4,0))}
+body.car .route{display:grid}
+.route::before{content:"";position:absolute;left:calc(10px + (100% - 20px)/8);right:calc(10px + (100% - 20px)/8);top:18px;height:1px;background:rgba(201,164,92,.5)}
+.route a{position:relative;display:block;text-align:center;text-decoration:none;font-size:7.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(240,221,184,.5);padding:16px 0 2px;transition:color .4s}
+.route a i{position:absolute;left:50%;top:0;width:8px;height:8px;margin-left:-4px;background:#1a0b05;border:1px solid var(--gold);transform:rotate(45deg);transition:background .4s,box-shadow .4s}
+.route a.on{color:#F6E6C8}
+.route a.on i{background:var(--gold);box-shadow:0 0 0 3px rgba(201,164,92,.22)}
+.doors{position:fixed;inset:0;max-width:480px;margin:0 auto;z-index:40;pointer-events:none;overflow:hidden}
+.doors i{position:absolute;top:0;bottom:0;width:50.4%;background:#1b0d07 url(assets/doors.jpg) 0 0/200% 100% no-repeat;transition:transform .66s cubic-bezier(.62,0,.22,1);box-shadow:0 0 44px rgba(0,0,0,.85)}
+.doors .l{left:0;transform:translateX(-104%)}
+.doors .r{right:0;background-position:100% 0;transform:translateX(104%)}
+.doors.shut{pointer-events:auto}
+.doors.shut i{transform:none}
+.plaque{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);opacity:0;transition:opacity .25s;text-align:center;padding:13px 26px 12px;background:linear-gradient(150deg,#7a5c26,#ecd596 32%,#b08a3c 58%,#f0deaa 82%,#8d6c2e);color:#3a2408;box-shadow:0 3px 12px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.4),inset 0 0 0 4px rgba(90,60,10,.22);white-space:nowrap}
+.doors.shut .plaque{opacity:1;transition:opacity .4s .4s}
+.plaque small{display:block;font-family:var(--font-print);font-style:italic;font-weight:500;font-size:14px;line-height:1.1}
+.plaque b{display:block;font-family:var(--font-display);font-weight:400;font-size:16px;letter-spacing:.22em;text-transform:uppercase;margin-top:5px;padding-left:.22em}
+.screen.car{padding-top:50px}
+.carhead{position:relative;height:min(54dvh,440px);margin-top:-50px;background:#1a0b05 center 40%/cover no-repeat;display:flex;align-items:flex-end}
+.carhead::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,7,4,.6) 0,rgba(16,7,4,0) 28%,rgba(16,7,4,.05) 46%,rgba(22,10,5,.97) 100%)}
+.carhead .in{position:relative;z-index:1;padding:0 26px 24px}
+.carhead h2,.lg-intro h2,.plain h2{font-family:var(--font-display);font-weight:300;font-size:33px;letter-spacing:.08em;line-height:1.1;text-transform:uppercase;margin-top:4px}
+.carhead p,.lg-intro p{font-size:14.5px;line-height:1.55;color:#F1E3CB;max-width:34ch}
+.carhead .hair,.lg-intro .hair{margin:14px 0 12px}
+#dining{background:#160a05;padding-bottom:34px}
+.menu{margin:4px 14px 0;padding:36px 24px 28px}
+.course{font-family:var(--font-body);font-size:8.5px;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:var(--print);margin:26px 0 16px;display:flex;align-items:center;gap:14px}
+.course::before,.course::after{content:"";flex:1;height:1px;background:rgba(138,106,60,.5)}
+.course:first-of-type{margin-top:18px}
+.dish{display:grid;grid-template-columns:88px 1fr;gap:16px;align-items:start;padding:17px 0 15px;border-top:1px solid rgba(138,106,60,.28)}
+.dishes .dish:first-child{border-top:0;padding-top:2px}
+.dish img{width:88px;height:88px;object-fit:cover;display:block;background:#FFFDF8;padding:4px;box-shadow:0 1px 2px rgba(60,40,10,.3),0 6px 12px rgba(60,40,10,.16)}
+.dish h3{font-family:var(--font-print);font-weight:500;font-size:20px;line-height:1.15;color:var(--ink)}
+.dish p{font-family:var(--font-print);font-style:italic;font-weight:500;font-size:15.5px;line-height:1.3;color:#4a3524;margin-top:4px}
+.front{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.front .dish{display:block;border:0;padding:0}
+.front .dish img{width:100%;height:auto;aspect-ratio:1}
+.front .dish h3{margin-top:12px}
+.do{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:6px}
+.do a,.do button{font-family:var(--font-body);font-size:8.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;padding:9px 0 4px;border-bottom:1px solid currentColor;line-height:1.3}
+.do a{color:#D2551A}.do button{color:var(--print)}
+.nextcar{display:block;margin:26px 14px 0;width:auto;padding:15px 56px 15px 22px;text-decoration:none}
+.nextcar small{display:block;font-family:var(--font-print);font-style:italic;font-weight:500;font-size:14.5px;letter-spacing:0;text-transform:none;opacity:.92;margin-bottom:2px}
+.walk{display:block;width:max-content;margin:16px 0 0;font-size:10px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;color:#F3E3C2;border-bottom:1px solid var(--gold);padding:4px 0 6px;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+#cover h1.name{font-size:38px;font-weight:400;letter-spacing:.04em;line-height:1.05;word-break:break-word}
+#write{padding-top:64px}
+.plink{display:block;margin:10px auto 0;font-family:var(--font-print);font-style:italic;font-weight:500;font-size:16.5px;color:var(--print);border-bottom:1px solid rgba(138,106,60,.5);padding:2px 0 1px}
+
+/* ---------- receipts, tickets, terms: the same stationery ---------- */
+.screen.plain{min-height:100dvh;padding:74px 16px 40px;background:var(--desk) url(assets/desk.jpg) center top/cover no-repeat}
+.screen.plain::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,12,6,.86),rgba(24,12,6,.5) 30%,rgba(24,12,6,.72))}
+.screen.plain>*{position:relative;z-index:1}
+.plain .ask{padding:0 8px 18px}
+.plain h2{font-size:27px}
+.slip{padding:34px 26px 28px;text-align:center}
+.stampbig{display:inline-block;margin:22px auto 16px;padding:9px 18px 6px 22px;border:2px solid #B5411C;color:#B5411C;font-family:var(--font-display);font-weight:600;font-size:21px;letter-spacing:.26em;text-transform:uppercase;transform:rotate(-4deg);opacity:.86;outline:1px solid #B5411C;outline-offset:3px}
+.typedline{font-family:var(--font-type);font-size:15.5px;line-height:1.75;text-transform:uppercase;color:#2A1A10;text-shadow:0 0 .6px rgba(42,26,16,.55)}
+.typedline .stop{color:var(--orange);font-family:var(--font-body);font-weight:500;font-size:8.5px;letter-spacing:.3em;vertical-align:.15em}
+.slipnote{font-family:var(--font-print);font-style:italic;font-weight:500;font-size:16px;line-height:1.35;color:#4a3524;margin-top:12px}
+.after{margin-top:22px;text-align:center}
+.after>.btn{max-width:330px;margin:0 auto;text-decoration:none}
+.after .links a,.after .links button{text-decoration:none}
+button.prize,a.prize{width:100%;text-decoration:none;cursor:pointer}
+.tkprize{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center;text-align:left;border-top:1px solid rgba(138,106,60,.55);border-bottom:1px solid rgba(138,106,60,.55);padding:16px 0;margin-top:4px}
+.tkprize img{width:92px;height:92px;object-fit:cover;display:block;background:#FFFDF8;padding:4px;box-shadow:0 1px 2px rgba(60,40,10,.3),0 6px 12px rgba(60,40,10,.16)}
+.tkprize b{display:block;font-family:var(--font-print);font-weight:500;font-size:21px;line-height:1.15;margin:5px 0 3px}
+.tkprize em{display:block;font-family:var(--font-print);font-weight:500;font-size:15px;line-height:1.3;color:#4a3524}
+.ticket{padding:34px 26px 26px;text-align:left}
+.ticket .form-head{text-align:center}
+.ticket .rule .printed{width:108px}
+.ticket .rule input{text-transform:none;font-size:17px;letter-spacing:.01em}
+.tick{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;font-family:var(--font-print);font-weight:500;font-size:15.5px;line-height:1.3;color:var(--ink);margin-top:16px;cursor:pointer}
+.tick input{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin-top:1px;border:1px solid var(--print);background:#FFFDF8;position:relative;border-radius:0}
+.tick input:checked::after{content:"";position:absolute;left:6px;top:1px;width:6px;height:12px;border:solid var(--orange);border-width:0 2px 2px 0;transform:rotate(42deg)}
+.tick a{color:inherit}
+.ticket .warn{margin-top:10px}
+.tkdone{text-align:center}
+.tkno{font-family:var(--font-type);font-size:30px;letter-spacing:.12em;color:#2A1A10;margin-top:2px}
+.plain .dock{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;padding:14px 16px 20px;background:linear-gradient(180deg,rgba(24,12,6,0),rgba(24,12,6,.94) 40%);z-index:3}
+#enter{padding-bottom:120px}
+.terms{padding:34px 26px 30px}
+.terms ol{list-style:none;counter-reset:t;margin-top:18px;border-top:1px solid rgba(138,106,60,.55)}
+.terms li{counter-increment:t;display:grid;grid-template-columns:30px 1fr;font-family:var(--font-print);font-weight:500;font-size:16.5px;line-height:1.35;color:var(--ink);padding:13px 0;border-bottom:1px solid rgba(138,106,60,.3)}
+.terms li::before{content:counter(t,upper-roman);font-size:13px;letter-spacing:.08em;color:var(--print);padding-top:2px}
+.testnote{font-size:11px;line-height:1.5;color:#C9B894;text-align:center;margin-top:18px}
+
+/* ---------- the share sheet ---------- */
+.sheet{position:fixed;inset:0;max-width:480px;margin:0 auto;z-index:45;display:none;align-items:flex-end;background:rgba(12,5,3,.66)}
+.sheet.on{display:flex}
+.sheet .sheetpaper{width:100%;padding:32px 26px 24px;text-align:center;animation:rise .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.sheet .kick{color:var(--print);font-size:17px}
+.sheet h3{font-family:var(--font-display);font-weight:300;font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-top:2px}
+.sheet .typedline{font-size:13.5px;margin:16px 0 18px;padding:12px 0;border-top:1px solid rgba(138,106,60,.45);border-bottom:1px solid rgba(138,106,60,.45)}
+.sheet .btn{text-decoration:none;margin-top:8px}
+.btn.ink{background:none;color:var(--ink);border:1px solid rgba(138,106,60,.8)}
+.btn.ink::after{display:none}
+.sh-ok{margin:4px 0 16px;padding:16px 14px;border:1px solid rgba(138,106,60,.45);text-align:center}.sh-ok b{display:block;font-family:var(--font-type,inherit);font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange,#D9692F);margin-bottom:6px}.sh-ok span{font-family:var(--font-print);font-style:italic;font-size:17px;color:var(--print)}
+.sheet .x{display:inline-block;margin-top:16px;font-family:var(--font-print);font-style:italic;font-weight:500;font-size:16.5px;color:var(--print);border-bottom:1px solid rgba(138,106,60,.5)}
+.sheet .said{font-family:var(--font-print);font-style:italic;font-weight:500;font-size:15.5px;color:#4a3524;min-height:20px;margin-top:10px}
+
+/* ================= THE LUGGAGE CAR: thirty seconds, four Petit tins to a case ================= */
+#luggage{height:100dvh;min-height:560px;background:#170a05;padding-top:0}
+.lg-intro{position:absolute;inset:0;background:#170a05 url(assets/luggage-car.jpg) center 38%/cover no-repeat;display:flex;align-items:flex-end}
+.lg-intro::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,7,4,.7) 0,rgba(16,7,4,0) 24%,rgba(16,7,4,.1) 42%,rgba(20,8,4,.95) 82%)}
+.lg-intro .in{position:relative;z-index:1;padding:0 26px 30px;width:100%}
+.lg-intro .btn{margin-top:20px}
+.lg-intro .fine{font-size:12px;color:#D9C7AC;margin-top:14px}
+.dare{font-family:var(--font-type);font-size:14px;line-height:1.7;text-transform:uppercase;color:#FBEED3;border-top:1px solid rgba(201,164,92,.5);border-bottom:1px solid rgba(201,164,92,.5);padding:10px 0 8px;margin-top:14px;max-width:none!important}
+.dare .stop{color:var(--orange);font-family:var(--font-body);font-weight:500;font-size:8.5px;letter-spacing:.3em;vertical-align:.15em}
+.lg-play{position:absolute;inset:0;padding:58px 16px 14px;display:flex;flex-direction:column;gap:10px;background:radial-gradient(120% 70% at 50% 46%,#3a1d10 0,#1d0d06 62%,#120703 100%)}
+.lg-top{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:14px;color:#F3E3C2}
+.lg-top .printed{display:block;color:#C9A45C;font-size:7.5px}
+.lg-top b{display:block;font-family:var(--font-type);font-weight:400;font-size:26px;line-height:1;margin-top:5px;min-width:44px}
+.lg-top .score{text-align:right}
+.lg-top .clock.hit b{color:#FF7A4D;animation:shake .3s}
+.track{position:relative;height:1px;background:rgba(201,164,92,.5);margin-bottom:9px}
+.track::before,.track::after{content:"";position:absolute;top:-3px;width:1px;height:7px;background:var(--gold)}
+.track::before{left:0}.track::after{right:0}
+.track i{position:absolute;left:0;top:-5px;width:26px;height:11px;margin-left:-13px;background:var(--orange);box-shadow:-9px 0 0 -1px #F3E3C2,inset 0 -3px 0 rgba(0,0,0,.25);transform:translateX(var(--x,0px))}
+.track i::after{content:"";position:absolute;right:3px;top:-5px;width:5px;height:5px;background:#F3E3C2}
+.lg-ticket{padding:14px 18px 12px;text-align:left;box-shadow:0 2px 2px rgba(0,0,0,.35),0 10px 22px rgba(0,0,0,.45)}
+.lg-ticket::after{inset:5px}
+.lg-ticket .printed{display:flex;justify-content:space-between}
+.lg-ticket ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;margin-top:7px}
+.lg-ticket li{font-family:var(--font-type);font-size:12.5px;line-height:1.5;text-transform:uppercase;color:#2A1A10;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
+.lg-ticket li.got{color:#B7A682;text-decoration:line-through;text-decoration-color:#B5411C}
+.lg-stage{position:relative;flex:1;min-height:150px;display:flex;align-items:center;justify-content:center}
+.lg-case{position:relative;height:100%;max-height:250px;aspect-ratio:1.12;background:linear-gradient(145deg,#F58A3C,#E8601C 55%,#C94C12);box-shadow:0 2px 0 #9a3a0c,0 18px 30px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,220,170,.25);padding:6.5%;transition:transform .5s cubic-bezier(.5,0,.2,1),opacity .4s}
+.lg-case::before{content:"";position:absolute;inset:0;background:url(assets/swirl.png) 0 0/38px;opacity:.1;mix-blend-mode:multiply;pointer-events:none}
+.lg-case .c{position:absolute;width:15px;height:15px;background:var(--foil);box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.lg-case .c:nth-child(1){left:-2px;top:-2px}.lg-case .c:nth-child(2){right:-2px;top:-2px}.lg-case .c:nth-child(3){left:-2px;bottom:-2px}.lg-case .c:nth-child(4){right:-2px;bottom:-2px}
+.lg-case .well{position:relative;height:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5%;padding:5%;background:#F6ECD4 url(assets/paper.jpg);background-size:260px;box-shadow:inset 0 3px 10px rgba(80,40,10,.45)}
+.lg-case .well>i{position:relative;display:block;border-radius:50%;aspect-ratio:1;height:100%;max-width:100%;margin:auto;background:rgba(120,80,30,.14);box-shadow:inset 0 2px 6px rgba(80,40,10,.35)}
+.lg-case .well>i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:0 0 0 2px #E9D292,0 0 0 3px #8C6A2E,0 3px 6px rgba(0,0,0,.4);animation:seat .28s cubic-bezier(.3,1.5,.5,1)}
+@keyframes seat{0%{transform:scale(1.18)}100%{transform:none}}
+.lg-case .lid{position:absolute;inset:0;z-index:2;background:linear-gradient(145deg,#F58A3C,#E8601C 55%,#C94C12);transform:translateY(-104%);opacity:0;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px rgba(255,220,170,.25)}
+.lg-case .lid::before{content:"";position:absolute;inset:0;background:url(assets/swirl.png) 0 0/38px;opacity:.12;mix-blend-mode:multiply}
+.lg-case .lid::after{content:"";width:34%;height:9%;border:2px solid #7c3408;border-bottom-width:5px;background:none;box-shadow:0 2px 0 rgba(255,220,170,.3)}
+.lg-case.shut .lid{transform:none;opacity:1;transition:transform .26s cubic-bezier(.5,0,.4,1),opacity .1s}
+.lg-case.off{transform:translateX(-130%) rotate(-5deg);opacity:0}
+.lg-case.in{transform:translateX(130%);opacity:0;transition:none}
+.lg-plus{position:absolute;left:50%;top:38%;z-index:3;transform:translate(-50%,-50%);font-family:var(--font-display);font-weight:600;font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:#FFF3D6;text-shadow:0 2px 10px rgba(0,0,0,.7);opacity:0;pointer-events:none;white-space:nowrap}
+.lg-plus.go{animation:plus .9s ease-out}
+@keyframes plus{0%{opacity:0;transform:translate(-50%,-30%)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-120%)}}
+.lg-hint{text-align:center;font-family:var(--font-print);font-style:italic;font-weight:500;font-size:15px;color:#E4CFA6;min-height:20px;margin:-2px 0 -2px}
+.lg-shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px;padding:12px 6px 10px;border-top:1px solid rgba(201,164,92,.45);background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0))}
+.jar{display:block;text-align:center;padding:0;transition:opacity .2s}
+.jar img{display:block;width:min(21vw,84px);height:min(21vw,84px);margin:0 auto;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #E9D292,0 0 0 3px #8C6A2E,0 6px 12px rgba(0,0,0,.5);transition:transform .12s}
+.jar:active img{transform:scale(.94)}
+.jar span{display:block;font-size:7.5px;font-weight:500;letter-spacing:.18em;line-height:1.35;text-transform:uppercase;color:#F0DDB8;margin-top:8px;min-height:21px;transition:opacity .3s}
+.lg-shelf.sight .jar span{opacity:0}
+.jar.gone{opacity:0;pointer-events:none}
+.jar.no img{animation:shake .32s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}60%{transform:translateX(6px)}}
+.fly{position:fixed;z-index:30;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #E9D292,0 0 0 3px #8C6A2E,0 10px 18px rgba(0,0,0,.5);pointer-events:none;transition:transform .26s cubic-bezier(.3,.1,.3,1)}
+.lg-count{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;background:rgba(18,7,3,.72);font-family:var(--font-display);font-weight:300;font-size:30px;letter-spacing:.24em;text-transform:uppercase;color:#FFF3D6;text-align:center}
+.lg-count.on{display:flex}
+.lg-end{position:absolute;inset:0;overflow-y:auto;padding:66px 16px 30px;background:#170a05 url(assets/luggage-open.jpg) center top/cover no-repeat}
+.lg-end::before{content:"";position:fixed;inset:0;max-width:480px;margin:0 auto;background:linear-gradient(180deg,rgba(20,8,4,.82),rgba(20,8,4,.6) 40%,rgba(20,8,4,.9))}
+.lg-end>*{position:relative;z-index:1}
+.tally{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid rgba(138,106,60,.55);border-bottom:1px solid rgba(138,106,60,.55);margin:4px 0 16px}
+.tally div{padding:11px 4px 9px}
+.tally b{display:block;font-family:var(--font-type);font-weight:400;font-size:25px;line-height:1.1;margin-top:5px;color:#2A1A10}
+.lg-end .rule{text-align:left;margin-top:8px}
+.lg-end .rule input{font-size:17px}
+.realone{display:block;margin:22px auto 0;max-width:300px;text-align:center;font-family:var(--font-print);font-style:italic;font-weight:500;font-size:16px;line-height:1.35;color:#F0E2C6;text-decoration:none}
+.realone b{display:block;font-style:normal;font-family:var(--font-body);font-weight:500;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-top:6px;border-bottom:1px solid var(--gold);width:max-content;margin-left:auto;margin-right:auto;padding-bottom:4px}
+@media (max-height:700px){.lg-play{padding-top:52px;gap:7px}.lg-ticket{padding:11px 16px 9px}.jar img{width:min(18vw,70px);height:min(18vw,70px)}.jar span{margin-top:6px;min-height:20px}.lg-shelf{padding:9px 6px 4px;gap:7px 8px}.lg-hint{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.doors i,.lg-case,.lg-case .lid,.fly{transition:none!important}.sheet .sheetpaper{animation:none}}
+.enc{text-decoration:none;color:inherit}
+.lg-top .clock.late b{color:#FF9A6A}
+/* ----- pass 2: the case reads as the real luggage, the clock as a line being used up ----- */
+.lg-case{background:linear-gradient(150deg,#F7924A 0,#EC6A22 42%,#CF5215 100%);box-shadow:0 3px 0 #96380b,0 22px 34px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,226,180,.5),inset 0 0 26px rgba(120,40,0,.35);padding:7%}
+.lg-case::before{opacity:.16;background-size:34px}
+.lg-case::after{content:"";position:absolute;inset:7px;border:1px dashed rgba(255,228,188,.55);pointer-events:none}
+.lg-case .c{width:24px;height:24px;background:var(--foil);box-shadow:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+.lg-case .c:nth-child(1){left:-3px;top:-3px;clip-path:polygon(0 0,100% 0,0 100%)}
+.lg-case .c:nth-child(2){right:-3px;top:-3px;clip-path:polygon(0 0,100% 0,100% 100%)}
+.lg-case .c:nth-child(3){left:-3px;bottom:-3px;clip-path:polygon(0 0,0 100%,100% 100%)}
+.lg-case .c:nth-child(4){right:-3px;bottom:-3px;clip-path:polygon(100% 0,0 100%,100% 100%)}
+.lg-case .well{box-shadow:inset 0 4px 12px rgba(80,40,10,.5),0 0 0 1px rgba(140,90,30,.6),0 0 0 3px rgba(255,226,180,.35)}
+.lg-case .well>i{background:radial-gradient(circle at 50% 38%,rgba(120,80,30,.08),rgba(120,80,30,.22));box-shadow:inset 0 3px 7px rgba(80,40,10,.4),0 1px 0 rgba(255,255,255,.6)}
+.lg-handle{position:absolute;left:50%;top:-15px;width:30%;height:16px;margin-left:-15%;border:4px solid #8a3d10;border-bottom:0;border-radius:9px 9px 0 0;box-shadow:inset 0 2px 0 rgba(255,200,150,.35)}
+.lg-handle::before,.lg-handle::after{content:"";position:absolute;bottom:-4px;width:9px;height:6px;background:var(--foil)}
+.lg-handle::before{left:-7px}.lg-handle::after{right:-7px}
+.lg-case .lid{background:linear-gradient(150deg,#F7924A 0,#EC6A22 42%,#CF5215 100%);box-shadow:inset 0 0 0 1px rgba(255,226,180,.5),inset 0 0 26px rgba(120,40,0,.35),0 0 0 1px #96380b}
+.lg-case .lid::before{opacity:.16;background-size:34px}
+.lg-case .lid::after{width:26%;height:auto;aspect-ratio:1.05;border:0;box-shadow:none;background:var(--foil);-webkit-mask:url(assets/swirl.png) center/contain no-repeat;mask:url(assets/swirl.png) center/contain no-repeat}
+.lg-plus{top:-2px;transform:translate(-50%,0);font-size:11px;letter-spacing:.3em;color:#F6E6C8;font-weight:500}
+@keyframes plus{0%{opacity:0;transform:translate(-50%,10px)}18%{opacity:1;transform:translate(-50%,0)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-8px)}}
+.lg-stage{padding-top:22px}
+.track i{left:0;top:-1px;width:var(--x,0px);height:3px;margin:0;background:var(--orange);box-shadow:none;transform:none}
+.track i::after{right:-5px;top:-3px;width:9px;height:9px;background:#F6E6C8;transform:rotate(45deg)}
+.lg-top .clock.late+.track i{background:#FF7A4D}
+.lg-ticket li{font-size:13px}
+.lg-shelf{border-top:1px solid rgba(201,164,92,.55);box-shadow:0 -10px 20px rgba(0,0,0,.25)}
+.mark{display:inline-block;font-family:var(--font-ui,inherit);font-style:normal;font-size:8px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;padding:3px 7px 3px 9px;margin:0 0 7px;border:1px solid currentColor}
+.mark.new{color:#fff;background:var(--orange);border-color:var(--orange)}
+.mark.signature{color:#9A6B1F}
+.front .dish .mark{margin-top:12px}.front .dish .mark+h3{margin-top:0}
+
+/* ===== fifth pass: a sharp opening, and one landscape passing every carriage ===== */
+#cover>video{transform-origin:14% 20%;transition:transform 2.9s cubic-bezier(.6,0,.2,1)}
+#cover.pre>video{transform:scale(1.55);transition:none}
+.pano{position:absolute;inset:0;z-index:1;overflow:hidden;opacity:0;pointer-events:none;transition:opacity 1.9s ease;background:linear-gradient(180deg,#f3d3b4,#e9b9a3 48%,#b9a3a0)}
+#cover.pre .pano{opacity:1;transition:none}
+.pano i{position:absolute;top:-3%;left:0;height:106%;aspect-ratio:4242/1800;background:url(assets/pano.webp) 0 0/100% 100% no-repeat;will-change:transform;transform:translate3d(-50%,0,0)}
+.pano .near{-webkit-mask-image:linear-gradient(180deg,transparent 51%,#000 60%);mask-image:linear-gradient(180deg,transparent 51%,#000 60%);transform:translate3d(-22%,0,0)}
+#cover.go .pano .far{animation:panofar 15s linear both}
+#cover.go .pano .near{animation:panonear 15s linear both}
+@keyframes panofar{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(-63%,0,0)}}
+@keyframes panonear{from{transform:translate3d(-22%,0,0)}to{transform:translate3d(-56%,0,0)}}
+.pano::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(84,34,14,.34) 0,rgba(84,34,14,.2) 30%,rgba(84,34,14,0) 50%,rgba(40,14,6,.22) 100%);box-shadow:inset 0 0 90px rgba(46,18,6,.3)}
+#cover.pre .frame{box-shadow:none}
+.opening{text-shadow:0 1px 3px rgba(70,26,8,.5),0 2px 26px rgba(70,26,8,.75)}
+#cover.pre .frame{opacity:1}
+.opening{z-index:3;top:21%;text-shadow:0 1px 22px rgba(60,20,6,.7)}
+.opening img{display:block;width:92px;height:auto;margin:0 auto 18px;opacity:.96}
+.opening .hair{display:block;margin:0 auto 20px}
+.opening>*{opacity:0;transform:translateY(10px);transition:opacity 1.1s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+#cover.pre.title .opening>*{opacity:1;transform:none}
+#cover.pre.title .opening .hair{transition-delay:.25s}#cover.pre.title .opening .kick{transition-delay:.45s}#cover.pre.title .opening b{transition-delay:.65s}
+.pass{position:fixed;top:46px;left:0;right:0;max-width:480px;margin:0 auto;height:34px;z-index:19;display:none;overflow:hidden;background:#d9b39c;border-top:1px solid rgba(201,164,92,.75);border-bottom:1px solid rgba(201,164,92,.75);box-shadow:0 12px 22px rgba(10,4,2,.5)}
+body.car .pass{display:block}
+.pass i{position:absolute;top:0;left:0;height:100%;width:1060px;background:url(assets/pass.jpg) 0 0/445.1px 100% repeat-x;animation:pass 30s linear infinite;will-change:transform}
+@keyframes pass{to{transform:translate3d(-445.1px,0,0)}}
+.pass::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1c0d06 0,#1c0d06 4px,rgba(201,164,92,.9) 4px,rgba(201,164,92,.9) 5px,rgba(255,220,180,.07) 5px,rgba(255,220,180,.07) 91px,rgba(201,164,92,.9) 91px,rgba(201,164,92,.9) 92px,#1c0d06 92px,#1c0d06 96px) center top/96px 100% repeat-x;box-shadow:inset 0 7px 9px -5px rgba(0,0,0,.7),inset 0 -5px 8px -5px rgba(0,0,0,.55)}
+.screen.car{padding-top:80px}
+.carhead{margin-top:0}
+.screen.plain{padding-top:106px}
+#write{padding-top:98px}
+.lg-play{padding-top:92px}
+.lg-end{padding-top:100px}
+@media (max-height:700px){.lg-play{padding-top:86px}}
+@media (prefers-reduced-motion:reduce){.pass i,.pano i{animation:none!important}}
+.route a{letter-spacing:.15em;font-size:7.5px}
+.walks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px}
+.walks .walk{margin:0}
+.walks .walk[hidden]{display:none}
+.tkpast{margin:18px 20px 0;padding:16px 18px;border:1px solid rgba(201,164,92,.45);background:rgba(20,9,5,.55);color:#F1E6CB}
+.tkpast>.printed{display:block;color:var(--gold);margin-bottom:10px}
+.tkpast ul{list-style:none;margin:0;padding:0}
+.tkpast li{padding:10px 0;border-top:1px solid rgba(201,164,92,.25)}
+.tkpast li .printed{display:block;color:rgba(240,221,184,.7)}
+.tkpast li b{display:block;font-family:'Special Elite','Courier New',monospace;font-weight:400;font-size:26px;letter-spacing:.14em;margin:5px 0 3px}
+.tkpast li p{margin:0;font-size:12.5px;line-height:1.45;color:rgba(240,221,184,.82)}
+#tk-need .plink{display:inline-block;margin-top:10px}
+
+/* ---------- The Wire Room: tap a word in Morse on a real key ---------- */
+.route{grid-template-columns:repeat(6,1fr)}
+.route a{letter-spacing:.1em;font-size:7px}
+@media (max-width:375px){.route{padding-left:4px;padding-right:4px}.route a{letter-spacing:.05em;font-size:6.6px;white-space:nowrap}}
+.wr{display:flex;flex-direction:column;min-height:calc(100dvh - 80px);background:#170a05}
+.wr-top{padding:16px 26px 12px}
+.wr-top h2{font-family:var(--font-display);font-weight:300;font-size:29px;letter-spacing:.08em;line-height:1.1;text-transform:uppercase;margin-top:2px}
+.wr-top p{font-size:13.5px;line-height:1.5;color:#F1E3CB;margin-top:8px;max-width:36ch}
+.wr-slip{margin:0 16px;padding:14px 16px 12px;z-index:5}
+.wr-slip .printed{display:flex;justify-content:space-between}
+.wr-word{display:flex;justify-content:center;gap:8px;margin:10px 0 8px}
+.wr-l{flex:1;max-width:74px;padding:8px 2px 9px;text-align:center;border:1px solid rgba(138,106,60,.35);opacity:.45;transition:opacity .3s,background .3s,transform .2s}
+.wr-l b{display:block;font-family:var(--font-display);font-weight:400;font-size:30px;line-height:1;color:var(--ink)}
+.wr-l span{display:flex;justify-content:center;align-items:center;gap:4px;height:12px;margin-top:8px}
+.wr-l i{display:block;height:6px;width:6px;border-radius:3px;border:1.5px solid var(--print);box-sizing:border-box;transition:background .15s,border-color .15s}
+.wr-l i.a{width:17px}
+.wr-l i.on{background:var(--orange);border-color:var(--orange)}
+.wr-l.now{opacity:1;background:rgba(255,255,255,.4);box-shadow:0 0 0 1px var(--gold)}
+.wr-l.ok{opacity:1}.wr-l.ok b{color:var(--orange)}
+.wr-l.bad{animation:wrbad .35s}
+@keyframes wrbad{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.wr-hint{font-family:var(--font-print);font-style:italic;font-size:15px;line-height:1.3;color:var(--ink);text-align:center;min-height:20px}
+.wr-desk{position:relative;flex:1;min-height:300px;margin-top:-18px}
+.wr-key{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#170a05;overflow:hidden;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.wr-key img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;transition:transform .07s,filter .07s;pointer-events:none}
+.wr-key::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#170a05 0,rgba(23,10,5,0) 22%,rgba(23,10,5,0) 70%,rgba(23,10,5,.85) 100%);pointer-events:none}
+.wr-key.down img{transform:scale(.985) translateY(3px);filter:brightness(.86)}
+.wr-key .glow{position:absolute;left:var(--x,50%);top:var(--y,70%);width:190px;height:190px;margin:-95px 0 0 -95px;border-radius:50%;background:radial-gradient(circle,rgba(255,190,110,.5) 0,rgba(255,150,60,.18) 40%,rgba(255,150,60,0) 70%);opacity:0;transition:opacity .12s;pointer-events:none;z-index:1}
+.wr-key.down .glow{opacity:1}
+.wr-key.long .glow{background:radial-gradient(circle,rgba(242,104,34,.7) 0,rgba(242,104,34,.25) 42%,rgba(242,104,34,0) 72%)}
+.wr-how{position:absolute;left:0;right:0;bottom:58px;z-index:2;text-align:center;font-size:9px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#F0DDB8;pointer-events:none}
+.wr-alt{position:absolute;left:0;right:0;bottom:14px;z-index:3;display:flex;justify-content:center;align-items:center;gap:10px}
+.wr-alt[hidden],.wr-how[hidden]{display:none}
+.wr-alt span{font-family:var(--font-print);font-style:italic;font-size:13.5px;color:#D9C7AC}
+.wr-alt button{display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid rgba(201,164,92,.7);background:rgba(23,10,5,.6);color:#F0DDB8;font-family:var(--font-body);font-size:9.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase}
+.wr-alt i{display:block;height:6px;width:6px;border-radius:3px;background:var(--gold)}.wr-alt i.a{width:17px}
+.wr-done{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:flex-end;padding:0 26px 24px;text-align:center;background:linear-gradient(180deg,rgba(23,10,5,.55),rgba(23,10,5,.92) 55%)}
+.wr-done[hidden]{display:none}
+.wr-done b{font-family:var(--font-type);font-weight:400;font-size:25px;letter-spacing:.14em;color:#F6E6C8;margin-top:8px;word-spacing:.3em}
+.wr-done p{font-size:13.5px;color:#F1E3CB;margin:8px 0 18px}
+.wr-done .btn{text-decoration:none}.wr-done .btn+.btn{margin-top:10px}
+.wr-done .plink{margin-top:16px;color:#E4CFA6}
+@media (max-height:700px){.wr-top{padding:10px 26px 8px}.wr-top h2{font-size:24px}.wr-top p{font-size:12.5px;margin-top:5px}.wr-l b{font-size:25px}.wr-slip{padding:11px 14px 9px}.wr-desk{min-height:240px}.wr-done{padding-bottom:12px}.wr-done p{margin:6px 0 12px}.wr-done .plink{margin-top:10px}.wr-done .btn{padding-top:15px;padding-bottom:14px}.wr-done b{font-size:21px;margin-top:4px}}
+
+/* the Wire Room, second part: your own message in Morse, and one that arrives */
+.wr-form{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin:10px 0 4px}
+.wr-form[hidden],.wr-tape[hidden],.wr-word[hidden],.wr-bar[hidden],.wr-skip[hidden]{display:none}
+.wr-form label{display:block}
+.wr-form input{display:block;width:100%;margin-top:3px;padding:5px 1px 4px;border:0;border-bottom:1px solid rgba(138,106,60,.55);border-radius:0;background:transparent;font-family:var(--font-type);font-size:19px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);outline:none}
+.wr-form input::placeholder{color:rgba(138,106,60,.5);letter-spacing:.06em}
+.wr-form input:focus{border-bottom-color:var(--orange)}
+.wr-tape{display:flex;flex-wrap:wrap;justify-content:center;gap:9px 12px;margin:12px 0 8px;min-height:38px}
+.wr-tape .w{display:flex;gap:9px}
+.wr-tape .c{text-align:center;transition:opacity .2s}
+.wr-tape .c span{display:flex;justify-content:center;align-items:center;gap:3px;height:10px}
+.wr-tape .c i{display:block;height:5px;width:5px;border-radius:3px;background:var(--ink)}
+.wr-tape .c i.a{width:13px}
+.wr-tape .c b{display:block;margin-top:4px;font-family:var(--font-type);font-weight:400;font-size:15px;line-height:1;color:var(--print)}
+.wr-tape .c.hit i{background:var(--orange)}.wr-tape .c.hit b{color:var(--orange)}
+.wr-tape .none{font-family:var(--font-print);font-style:italic;font-size:15px;color:var(--print)}
+.wr-bar{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:60px 26px 22px;text-align:center;background:linear-gradient(180deg,rgba(23,10,5,0),rgba(23,10,5,.9) 38%)}
+.wr-bar{pointer-events:none}.wr-bar>*{pointer-events:auto}
+.wr-bar .btn{text-decoration:none}.wr-bar .btn+.btn{margin-top:10px}
+.wr-links{display:flex;justify-content:center;gap:22px;margin-top:14px}
+.wr-links .plink,.wr-skip .plink{background:none;border:0;border-bottom:1px solid currentColor;padding:0 0 2px;font-family:var(--font-print);font-style:italic;font-size:15.5px;color:#E4CFA6;text-decoration:none;cursor:pointer}
+.wr-done .plink{margin-top:0}
+.wr-skip{position:absolute;left:0;right:0;top:34px;z-index:3;text-align:center}
+.wr.own .wr-how,.wr.in .wr-how{bottom:auto;top:40px}
+@media (max-height:700px){.wr-bar{padding:40px 26px 12px}.wr-bar .btn{padding-top:15px;padding-bottom:14px}.wr-links{margin-top:10px}.wr-form input{font-size:17px}}
+</style>
+<link rel="preload" as="image" href="assets/env-front.webp"><link rel="preload" as="image" href="assets/env-flap.webp"><link rel="preload" as="image" href="assets/env-flap-in.webp"><link rel="preload" as="image" href="assets/env-front-open.webp">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="doors" id="doors" aria-hidden="true"><i class="l"></i><i class="r"></i><span class="plaque"><small>Next carriage</small><b id="door-n"></b></span></div>
+<nav class="route" id="route" aria-label="Carriages of the train">
+  <a href="#" data-c="cover"><i></i>Window Seat</a><a href="#dining" data-c="dining"><i></i>Dining Car</a><a href="#write" data-c="write"><i></i>Telegrams</a><a href="#wire" data-c="wire"><i></i>Wire Room</a><a href="#luggage" data-c="luggage"><i></i>Luggage</a><a href="#enter" data-c="enter"><i></i>The Draw</a>
+</nav>
+<div class="pass" aria-hidden="true"><i></i></div>
+
+<section class="screen on" id="cover">
+  <video src="assets/window.mp4" poster="assets/cover.jpg" muted loop playsinline autoplay preload="auto" aria-label="A woman in a silk cheongsam reads a card at a train window as the countryside passes, cookies and tea on the table beside her"></video>
+  <div class="pano" aria-hidden="true"><i class="far"></i><i class="near"></i></div>
+  <div class="opening"><img src="assets/llv-logo-white.png" alt=""><span class="hair"></span><span class="kick">Chinese New Year 2027</span><b>The Voyage Home</b></div>
+  <div class="frame"></div>
+  <div class="shade"></div>
+  <div class="top"><img src="assets/llv-logo-white.png" alt="La Levain"><span class="label">CNY 2027</span></div>
+  <div class="body">
+    <span class="kick" id="cv-k">The Voyage Home</span>
+    <h1 id="cv-h">The Telegram Office</h1>
+    <span class="hair"></span>
+    <p id="cv-p">Send someone a telegram from the train. There's a tin of our cookies enclosed. It's imaginary. For now.</p>
+    <button class="btn" id="go-write"><span id="cv-b">Write A Telegram</span><i></i></button>
+    <div class="walks"><a class="walk" id="cv-walk" href="#dining">Walk Down The Train</a><a class="walk" id="cv-draw" href="#enter">This Week's Draw</a></div>
+    <p class="fine" id="cv-f">Takes under a minute. Some telegrams come true.</p>
+  </div>
+</section>
+
+<section class="screen car" id="dining">
+  <header class="carhead" style="background-image:url(assets/dining.jpg)" role="img" aria-label="Royale tins and plates of cookies laid out on a lacquered side table in the carriage">
+    <div class="in"><span class="kick">Second carriage</span><h2>The Dining Car</h2><span class="hair"></span><p id="dn-p"></p></div>
+  </header>
+  <div class="sheetpaper menu">
+    <div class="form-head"><img src="assets/llv-logo-orange.png" alt="La Levain"><div class="tg">Menu</div><div class="sub">The Voyage Home · Chinese New Year 2027</div></div>
+    <div class="course">At The Front Table</div>
+    <div class="front" id="front"></div>
+    <div class="course">From The Trolley</div>
+    <div class="dishes" id="dishes"></div>
+    <div class="foil" aria-hidden="true"></div>
+    <div class="made">Handmade in Singapore</div>
+  </div>
+  <a class="btn nextcar" href="#write"><small>Next carriage</small>The Telegram Office<i></i></a>
+</section>
+
+<section class="screen car desk" id="write">
+  <div class="ask"><div class="rom" id="rom" aria-hidden="true"><span>I</span><span>II</span><span>III</span><span>IV</span></div><span class="kick" id="ask-n"></span><h2 id="ask-q"></h2></div>
+  <div class="sheetpaper">
+    <div class="form-head"><img src="assets/llv-logo-orange.png" alt="La Levain"><div class="tg">Telegram</div><div class="sub">The Voyage Home · Chinese New Year 2027</div></div>
+    <div class="form-meta"><div>Office of origin<b>Dining Car</b></div><div>Charge<b>One Smile</b></div><div>Form<b>T. 1</b></div></div>
+
+    <button type="button" class="typed" id="t-to" data-go="1" hidden><span class="printed">To</span><span id="tv-to"></span><u>change</u></button>
+    <div class="rule" id="s-to"><label class="printed" for="to">To</label><input id="to" maxlength="18" placeholder="Their name" autocomplete="off" autocapitalize="characters" enterkeyhint="next"></div>
+
+    <button type="button" class="typed" id="t-from" data-go="2" hidden><span class="printed">From</span><span id="tv-from"></span><u>change</u></button>
+    <div class="rule" id="s-from" hidden><label class="printed" for="from">From</label><input id="from" maxlength="18" placeholder="Your name" autocomplete="off" autocapitalize="characters" enterkeyhint="next"></div>
+
+    <button type="button" class="typed" id="t-tin" data-go="3" hidden><span class="printed">Enclosed</span><span id="tv-tin"></span><u>change</u></button>
+    <div class="sec" id="s-tin" hidden>
+      <span class="printed">Enclose one tin of</span>
+      <div class="tins" id="tins"></div>
+      <p class="flav" id="flav"></p>
+    </div>
+
+    <div class="sec" id="s-msg" hidden>
+      <span class="printed">Message</span>
+      <div class="starts" id="starts"></div>
+      <div class="msgbox"><textarea id="text" maxlength="170" spellcheck="false" autocapitalize="characters" aria-label="Your telegram"></textarea></div>
+      <div class="msgtools"><button type="button" id="stop">+ STOP</button><span id="count"></span></div>
+      <p class="warn" id="warn"></p>
+      <button type="button" class="plink" id="preview">See it arrive first</button>
+    </div>
+  </div>
+  <div class="dock"><div class="dockrow"><button class="btn back" id="prev">Back</button><button class="btn" id="next"><span id="next-t">Next</span><i></i></button></div></div>
+</section>
+
+<section class="screen" id="arrive">
+  <img class="still a" src="assets/platform.jpg" alt="She runs along the platform with an orange La Levain luggage case, the train waiting behind her">
+  <video class="still b" id="win" src="assets/window.mp4" poster="assets/cover.jpg" muted loop playsinline preload="auto" aria-label="She reads a card at the train window as the countryside passes"></video>
+  <div class="frame"></div>
+  <button class="sound" id="sound">Sound On</button>
+  <button class="skip" id="skip">Skip</button>
+  <div class="caption" id="cap"></div>
+  <button class="env" id="env" aria-label="Break the seal and open the envelope">
+    <span class="e-shadow"></span><span class="e-in"></span><span class="f-in"></span>
+    <span class="e-card"><img src="assets/llv-logo-orange.png" alt=""><small>Telegram</small></span>
+    <span class="e-front"><i></i></span><span class="f-out"></span>
+    <span class="e-seal"><i></i><i></i></span>
+    <span class="e-hint"><em><small>A telegram for</small><span id="e-for"></span></em><b>Break the seal</b></span>
+  </button>
+  <div class="slide" id="slide">
+    <div class="sheetpaper wire">
+      <div class="form-head"><img src="assets/llv-logo-orange.png" alt="La Levain"><div class="tg">Telegram</div><div class="sub">The Voyage Home · Chinese New Year 2027</div></div>
+      <div class="form-meta"><div>Office of origin<b>Dining Car</b></div><div>Received<b id="w-date"></b></div><div>No.<b id="no"></b></div></div>
+      <svg class="postmark" id="postmark" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="pm" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+        <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="60" cy="60" r="33" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <text font-size="10.5" letter-spacing="2.6" font-weight="600"><textPath href="#pm">LA LEVAIN · SINGAPORE · RECEIVED ·</textPath></text>
+        <text x="60" y="58" text-anchor="middle" font-size="15" font-weight="700" id="pm-d"></text><text x="60" y="73" text-anchor="middle" font-size="10" letter-spacing="2" id="pm-y"></text></svg>
+      <div class="tofrom"><div><i>For</i><span id="w-to"></span></div><div><i>From</i><span id="w-from"></span></div></div>
+      <div class="strips" id="strips"></div>
+      <a class="enc" id="enc" target="_blank" rel="noopener">
+        <div class="ph"><img id="enc-img" alt=""><span class="stamp">Imaginary</span></div>
+        <div class="t"><span id="enc-name"></span><em id="enc-flav"></em></div>
+      </a>
+      <div class="foil" aria-hidden="true"></div>
+      <div class="made">Handmade in Singapore</div>
+    </div>
+    <div class="acts" id="acts">
+      <button class="btn" id="act-main"><span id="act-main-t"></span><i></i></button>
+      <div class="links"><button class="btn line" id="act-a"></button><a class="btn line" id="act-b"></a></div>
+      <a class="prize" id="act-prize" href="#enter"><img id="prize-img" alt=""><div id="prize-text"></div></a>
+      <p class="note" id="note"></p>
+    </div>
+  </div>
+</section>
+
+<section class="screen car plain" id="sent">
+  <div class="sheetpaper slip">
+    <div class="form-head"><img src="assets/llv-logo-orange.png" alt="La Levain"><div class="tg">Receipt</div><div class="sub">The Voyage Home · Chinese New Year 2027</div></div>
+    <div class="stampbig">Dispatched</div>
+    <p class="typedline" id="sent-line"></p>
+    <p class="slipnote">If it didn't go through, send it again from here.</p>
+    <button type="button" class="plink" id="resend">Send it again</button>
+  </div>
+  <div class="after">
+    <a class="btn" href="#enter"><span data-draw>Enter This Week's Draw</span><i></i></a>
+    <div class="links"><a class="btn line" id="sent-real" target="_blank" rel="noopener">Make It Real</a><a class="btn line" id="sent-more" href="#write">Send Another</a></div>
+    <a class="prize" href="#enter"><img id="sent-prize-img" alt=""><div id="sent-prize-text"></div></a>
+  </div>
+  <a class="btn nextcar" href="#wire"><small>Next carriage</small>The Wire Room<i></i></a>
+</section>
+
+<section class="screen car plain" id="enter">
+  <div class="ask"><span class="kick">Some telegrams come true</span><h2>This Week's Draw</h2></div>
+  <div class="sheetpaper ticket">
+    <div class="form-head"><img src="assets/llv-logo-orange.png" alt="La Levain"><div class="tg">Draw Ticket</div><div class="sub">The Voyage Home · Chinese New Year 2027</div></div>
+    <div class="tkprize"><img id="tk-img" alt=""><div><span class="printed">This week's prize</span><b id="tk-name"></b><em id="tk-what"></em></div></div>
+    <div id="tk-form">
+      <div class="rule"><label class="printed" for="e-name">Name</label><input id="e-name" maxlength="40" autocomplete="name" placeholder="Your name" enterkeyhint="next"></div>
+      <div class="rule"><label class="printed" for="e-mobile">Mobile</label><input id="e-mobile" maxlength="16" type="tel" inputmode="tel" autocomplete="tel" placeholder="Singapore mobile number" enterkeyhint="next"></div>
+      <div class="rule"><label class="printed" for="e-email">Email</label><input id="e-email" maxlength="60" type="email" inputmode="email" autocomplete="email" placeholder="Where we write to the winner" enterkeyhint="done"></div>
+      <label class="tick"><input type="checkbox" id="e-ok"><span>I live in Singapore and agree to the <a href="#terms">terms of the draw</a>. La Levain may contact me if I win.</span></label>
+      <label class="tick"><input type="checkbox" id="e-news"><span>Send me La Levain news as well.</span></label>
+      <p class="warn" id="e-warn"></p>
+    </div>
+    <div id="tk-need" class="tkdone" hidden>
+      <p class="slipnote">A ticket is earned on the train. Send a telegram, tap out the word in the Wire Room or pack a case in the Luggage Car, then come back for yours.</p>
+      <a class="plink" href="#luggage">Pack a case instead</a>
+    </div>
+    <div id="tk-shut" class="tkdone" hidden><p class="slipnote" id="tk-shut-t"></p></div>
+    <div id="tk-done" class="tkdone" hidden>
+      <div class="stampbig">Entered</div>
+      <span class="printed" style="display:block">Ticket No.</span><div class="tkno" id="tk-no"></div>
+      <p class="slipnote" id="tk-said"></p>
+      <button type="button" class="plink" id="tk-save">Save my ticket</button>
+    </div>
+  </div>
+  <div class="tkpast" id="tk-past" hidden></div>
+  <p class="testnote" id="tk-test"></p>
+  <div class="dock"><div class="dockrow"><a class="btn back" id="e-back" href="#" data-back>Back</a><button class="btn" id="e-go"><span id="e-go-t">Enter The Draw</span><i></i></button></div></div>
+</section>
+
+<section class="screen car plain" id="terms">
+  <div class="ask"><span class="kick">Some telegrams come true</span><h2>Terms Of The Draw</h2></div>
+  <div class="sheetpaper terms">
+    <div class="form-head"><img src="assets/llv-logo-orange.png" alt="La Levain"><div class="tg">The Small Print</div><div class="sub">The Voyage Home · Chinese New Year 2027</div></div>
+    <ol id="terms-list"></ol>
+  </div>
+  <div class="after"><a class="btn" href="#enter"><span>Back To The Draw</span><i></i></a></div>
+</section>
+
+<section class="screen car" id="wire">
+  <div class="wr" id="wr">
+    <div class="wr-top"><span class="kick" id="wr-kick">Next to the Telegram Office</span><h2>The Wire Room</h2>
+      <p id="wr-lead">Before telephones, every telegram left as dots and dashes. Tap this week's word down the wire.</p></div>
+    <div class="sheetpaper wr-slip">
+      <span class="printed"><span id="wr-label">This week's word</span><span id="wr-count"></span></span>
+      <div class="wr-word" id="wr-word"></div>
+      <div class="wr-form" id="wr-form" hidden>
+        <label><span class="printed">Message</span><input id="wr-msg" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MISS YOU" aria-label="Your message, up to 14 letters"></label>
+        <label><span class="printed">From</span><input id="wr-from" maxlength="18" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Your name" aria-label="Your name"></label>
+      </div>
+      <div class="wr-tape" id="wr-tape" hidden></div>
+      <p class="wr-hint" id="wr-hint"></p>
+    </div>
+    <div class="wr-desk">
+      <button class="wr-key" id="wr-key" aria-label="Morse key. Quick tap for a dot, hold for a dash."><img src="assets/telegraph-key.jpg" alt="" draggable="false"><i class="glow"></i><span class="wr-how" id="wr-how">Quick tap for a dot · hold for a dash</span></button>
+      <div class="wr-alt" id="wr-alt"><span>Or use these</span><button id="wr-dot" aria-label="Dot"><i class="d"></i>Dot</button><button id="wr-dash" aria-label="Dash"><i class="a"></i>Dash</button></div>
+      <div class="wr-skip" id="wr-skip" hidden><button class="plink" id="wr-skipb">Send your own message in Morse</button></div>
+      <div class="wr-done" id="wr-done" hidden>
+        <span class="kick">Sent down the wire</span><b id="wr-sent"></b><p id="wr-time"></p>
+        <button class="btn" id="wr-own"><span>Now Send Your Own</span><i></i></button>
+        <a class="btn line" href="#enter" data-draw>Enter The Draw</a>
+        <div class="wr-links"><button class="plink" id="wr-again">Tap it again</button><a class="plink" href="#luggage">On to the Luggage Car</a></div>
+      </div>
+      <div class="wr-bar" id="wr-ownbar" hidden>
+        <button class="btn" id="wr-send"><span>Send The Code</span><i></i></button>
+        <button class="btn line" id="wr-save">Save The Slip</button>
+        <div class="wr-links"><button class="plink" id="wr-back">Back to this week's word</button></div>
+      </div>
+      <div class="wr-bar" id="wr-inbar" hidden>
+        <button class="btn" id="wr-decode"><span>Decode It</span><i></i></button>
+        <button class="btn line" id="wr-reply" hidden>Send One Back</button>
+        <div class="wr-links"><button class="plink" id="wr-learn">Learn to tap it yourself</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen car" id="luggage">
+  <div class="lg-intro" id="lg-intro" role="img" aria-label="Three La Levain luggage cases stacked on an armchair by the carriage window">
+    <div class="in">
+      <span class="kick">Last carriage</span><h2>The Luggage Car</h2><span class="hair"></span>
+      <p>The train leaves in thirty seconds. Read the packing ticket, find the four cookies it asks for and pack the case. Then the next one.</p>
+      <p class="dare" id="lg-dare" hidden></p>
+      <button class="btn" id="lg-start"><span>Start Packing</span><i></i></button>
+      <p class="fine" id="lg-best">Playing earns a ticket for this week's draw.</p>
+    </div>
+  </div>
+  <div class="lg-play" id="lg-play" hidden>
+    <div class="lg-top">
+      <div class="clock" id="lg-clock"><span class="printed">Departs in</span><b id="lg-time">30</b></div>
+      <div class="track" id="lg-track"><i></i></div>
+      <div class="score"><span class="printed">Score</span><b id="lg-score">0</b></div>
+    </div>
+    <div class="sheetpaper lg-ticket"><span class="printed"><span>Packing ticket</span><span id="lg-caseno">Case 1</span></span><ol id="lg-want"></ol></div>
+    <div class="lg-stage"><div class="lg-case" id="lg-case"><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span><div class="well" id="lg-well"><i></i><i></i><i></i><i></i></div><div class="lid"></div><span class="lg-handle"></span></div><div class="lg-plus" id="lg-plus"></div></div>
+    <p class="lg-hint" id="lg-hint"></p>
+    <div class="lg-shelf" id="lg-shelf"></div>
+    <div class="lg-count" id="lg-count"></div>
+  </div>
+  <div class="lg-end" id="lg-end" hidden>
+    <div class="sheetpaper slip">
+      <div class="form-head"><img src="assets/llv-logo-orange.png" alt="La Levain"><div class="tg">Luggage Receipt</div><div class="sub">The Voyage Home · Chinese New Year 2027</div></div>
+      <div class="stampbig" id="lg-verdict">Departed</div>
+      <div class="tally"><div><span class="printed">Cases</span><b id="lg-r-cases"></b></div><div><span class="printed">Tins</span><b id="lg-r-tins"></b></div><div><span class="printed">Score</span><b id="lg-r-score"></b></div></div>
+      <p class="typedline" id="lg-line"></p>
+      <div class="rule"><label class="printed" for="lg-name">Signed</label><input id="lg-name" maxlength="18" placeholder="Your name" autocomplete="off" autocapitalize="characters"></div>
+    </div>
+    <div class="after">
+      <button class="btn" id="lg-share"><span>Challenge A Friend</span><i></i></button>
+      <div class="links"><button class="btn line" id="lg-again">Pack Again</button><a class="btn line" href="#enter" data-draw>Enter The Draw</a></div>
+      <a class="realone" id="lg-real" target="_blank" rel="noopener"></a>
+    </div>
+  </div>
+</section>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-h">
+  <div class="sheetpaper">
+    <span class="kick" id="sh-k"></span><h3 id="sh-h"></h3>
+    <p class="typedline" id="sh-msg"></p>
+    <div id="sh-a">
+      <a class="btn" id="sh-wa" target="_blank" rel="noopener"><span>Send By WhatsApp</span><i></i></a>
+      <button class="btn ink" id="sh-copy"><span>Copy Message And Link</span><i></i></button>
+      <p class="said" id="sh-said"></p>
+      <button class="x" id="sh-x">Not now</button>
+    </div>
+    <div id="sh-b" hidden>
+      <div class="sh-ok"><b id="sh-ok-h"></b><span id="sh-ok-p"></span></div>
+      <button class="btn" id="sh-next"><span id="sh-next-t">Continue</span><i></i></button>
+      <button class="x" id="sh-again">Send it another way</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- content: every word and product a visitor sees comes from here ---------- */
+/* Names and flavour notes are taken from the lalevain.com listings (read 16 Dec 2026). */
+const SHOP = 'https://www.lalevain.com/product/';
+const COOKIES = [
+  {id:'pineapple',          short:'Pineapple Balls', name:'Pineapple Balls',                               slug:'cny-pineapple-balls/',                               flav:'Tangy pineapple in buttery, crumbly pastry, finished with a golden egg yolk glaze.'},
+  {id:'chicken-rice',       short:'Chicken Rice', name:'Chicken Rice Cookies',                          slug:'cny-chicken-rice-cookies/',                          flav:'Chicken rice with shallots, ginger and spring onion, in a buttery bite.'},
+  {id:'cereal-prawn',       short:'Cereal Prawn', name:'Cereal Prawn Cookies',                          slug:'cny-cereal-prawn-cookies/',                          flav:'Dried shrimp, curry leaves and oats, with a small chilli kick at the end.'},
+  {id:'oolong',             short:'Oolong Osmanthus', name:'Roasted Oolong Osmanthus Butter Cookies',       slug:'cny-roasted-oolong-osmanthus-butter-cookies/',       flav:'Roasted oolong and osmanthus. Toasty and floral in the same bite.'},
+  {id:'dark-cocoa',         short:'Dark Cocoa 70%', name:'Dark Cocoa 70% with Fleur de Sel Cookies',      slug:'cny-fleur-de-cao-70-with-fleur-de-sel-cookies/',     flav:'Cacao Barry 70% dark chocolate, finished with flakes of fleur de sel.'},
+  {id:'pistachio',          short:'Sicilian Pistachio', name:'Sicilian Pistachio Cookies with Fleur de Sel',  slug:'sicilian-pistachio-cookies-with-fleur-de-sel/',      flav:'Ground pistachio and pistachio praline, white chocolate, fleur de sel.'},
+  {id:'raspberry',          short:'Valrhona Raspberry', name:'Valrhona Raspberry with Fleur de Sel Cookies',  slug:'cny-valrhona-rapsberry-with-fleur-de-sel-cookies/',  flav:'Valrhona raspberry chocolate. Sweet, then bright, then a little salty.'},
+  {id:'lime-berry',         short:'Lime Double Berry', name:'Lime Double Berry White Chocolate Cookies',     slug:'cny-lime-double-berry-white-chocolate-cookies/',     flav:'Mixed berries and raspberry with white chocolate and zesty lime.'},
+  {id:'arabica',            short:'Charlotte Arabica', name:'Charlotte Arabica Butter Cookies',              slug:'cny-charlotte-arabica-butter-cookies/',              flav:'Arabica coffee in a butter cookie, demerara sugar on top for a gentle crunch.'},
+  {id:'orange-macadamia',   short:'Orange Macadamia', name:'Orange Macadamia Butter Cookies',               slug:'macadamia-orange-butter-cookies/',                   flav:'Crunchy macadamia lifted with zesty orange.'},
+  {id:'margaret',           short:'Margaret Butter', name:'Margaret Butter Cookies',                       slug:'butter-cookies-shell-shaped/',                       flav:'Our take on the classic sablé, with butter as the very first ingredient.'},
+  {id:'osmanthus-pineapple',short:'Osmanthus Pineapple', name:'Osmanthus Pineapple Balls',                     slug:'cny-osmanthus-pineapple-balls/',                     flav:'The classic pineapple tart, topped with dried osmanthus flowers.'},
+  {id:'choc-almond',        short:'Chocolate Almond Truffle', name:'Chocolate Almond Truffle Cookies',              slug:'cny-chocolate-almond-truffle-cookies/',              flav:'Rich cocoa and almond, studded with dark chocolate chips all the way through.'}
+];
+const STARTS = [
+  {id:'host',  label:'Coming to yours',     text:'ARRIVING AT YOURS HUNGRY AS USUAL STOP\nBRINGING ONLY THIS TELEGRAM STOP\nTHE COOKIES ARE IMAGINARY STOP\nMY APPETITE IS REAL STOP'},
+  {id:'far',   label:"Can't make it home",  text:'SORRY I CANNOT MAKE IT BACK THIS YEAR STOP\nSENDING COOKIES IN MY PLACE STOP\nTHEY BEHAVE BETTER AT DINNER STOP'},
+  {id:'folks', label:'Mum and Dad',         text:'YES I HAVE EATEN STOP\nYES I AM WEARING RED STOP\nNO NEWS ON THE OTHER MATTER STOP\nSEE YOU AT DINNER STOP'},
+  {id:'work',  label:'A colleague',         text:'THIS TELEGRAM COULD HAVE BEEN AN EMAIL STOP\nIT CAME WITH COOKIES INSTEAD STOP\nYOU ARE WELCOME STOP'},
+  {id:'friend',label:'An old friend',       text:'ANOTHER YEAR AND YOU ARE STILL MY FIRST CALL STOP\nMAY THE NEW ONE BE KIND TO YOU STOP'},
+  {id:'love',  label:'My other half',       text:'I WILL HANDLE YOUR RELATIVES AND THEIR QUESTIONS STOP\nYOU HANDLE MINE STOP\nDEAL STOP'},
+  {id:'blank', label:'Blank form',          text:''}
+];
+/* ===== THE PUBLIC ADDRESS: the one place to change it. Every link a visitor sends is built from this. ===== */
+const SITE_URL = location.href.split(/[?#]/)[0];
+/* ===== THE WEEKLY DRAWS: four rounds, each Friday 12 noon to the next Thursday 11.59pm. The site moves to the next round by itself.
+   To change a week's prize, edit its line in ROUNDS. ===== */
+const GIVEAWAY_LIVE = false;     /* false = try-out: behaves as week 1, open. Set true at launch, with the server. */
+const PROSPERITY = {name:'Prosperity Cookie Collection', img:'assets/hamper.jpg', url:SHOP + 'prosperity-cookie-collection/',
+  what:'Four Royale tins in a La Levain gift box: Pineapple Balls, Dark Cocoa 70% with Fleur de Sel, Orange Macadamia Butter and Margaret Butter.'};
+const LUGGAGE = {name:'Petit Luggage Set (4 Petit)', img:'assets/prize-luggage.jpg', url:SHOP + 'petit-luggage-set-4-petit/',
+  what:'Four Petit cookies in a La Levain luggage: Pineapple Balls, Dark Cocoa 70% with Fleur de Sel, Orange Macadamia Butter and Valrhona Raspberry with Fleur de Sel.'};
+const DRAWER = {name:'Petit Drawer Set (6 Petit)', img:'assets/prize-drawer.jpg', url:SHOP + 'petit-drawer-set-6-petit/',
+  what:'Six Petit cookies in a La Levain drawer set: Pineapple Balls, Dark Cocoa 70% with Fleur de Sel, Orange Macadamia Butter, Osmanthus Pineapple Balls, Margaret Butter and Charlotte Arabica Butter.'};
+/* Prizes confirmed by Kien, 17 Dec 2026: two weeks of the luggage, one of the drawer, one of the Prosperity collection. The order is Claude's. */
+const ROUNDS = [
+  Object.assign({round:'week-1', opens:'2027-01-01T12:00:00+08:00', closes:'2027-01-07T23:59:59+08:00', drawn:'2027-01-08T12:00:00+08:00'}, LUGGAGE),
+  Object.assign({round:'week-2', opens:'2027-01-08T12:00:00+08:00', closes:'2027-01-14T23:59:59+08:00', drawn:'2027-01-15T12:00:00+08:00'}, LUGGAGE),
+  Object.assign({round:'week-3', opens:'2027-01-15T12:00:00+08:00', closes:'2027-01-21T23:59:59+08:00', drawn:'2027-01-22T12:00:00+08:00'}, DRAWER),
+  Object.assign({round:'week-4', opens:'2027-01-22T12:00:00+08:00', closes:'2027-01-28T23:59:59+08:00', drawn:'2027-01-29T12:00:00+08:00'}, PROSPERITY),
+];
+
+/* Which round is it now. Times are Singapore time. `at` in the address (…?at=2027-01-09T13:00) or LIVE=false lets the schedule be tried before launch. */
+function roundNow(rounds, live, key){
+  let now = Date.now(), forced = null;
+  try{ forced = new URLSearchParams(location.search).get('at') || localStorage.getItem(key); }catch(e){}
+  if(forced){ const f = Date.parse(/[+Z]/.test(forced.slice(10)) ? forced : forced + '+08:00'); if(!isNaN(f)) now = f; }
+  else if(!live) now = Date.parse(rounds[0].opens) + 1000;          /* before launch the site behaves as week 1, open */
+  const T = s => Date.parse(s), last = rounds[rounds.length - 1];
+  const day = s => new Intl.DateTimeFormat('en-GB', {weekday:'long', day:'numeric', month:'long', timeZone:'Asia/Singapore'}).format(new Date(T(s))).replace(',', '');
+  let i = 0, state = 'soon';
+  if(now >= T(last.drawn)){ i = rounds.length - 1; state = 'over'; }
+  else if(now >= T(rounds[0].opens)){ i = rounds.findIndex(r => now < T(r.drawn)); state = now <= T(rounds[i].closes) ? 'open' : 'shut'; }
+  const r = rounds[i];
+  return {now, i, n:rounds.length, state, round:r, isLast:i === rounds.length - 1, opensOn:day(r.opens) + ', 12 noon', closesOn:day(r.closes) + ', 11.59pm', drawnOn:day(r.drawn) + ', 12 noon'};
+}
+const RN = roundNow(ROUNDS, GIVEAWAY_LIVE, 'llv27-now');
+const PRIZE = Object.assign({}, RN.round, {announce:RN.drawnOn, line:'Some telegrams come true. This week one sender wins the real thing:'});
+const TERMS = [
+  'Four weekly draws. Each opens on a Friday at 12 noon and closes the following Thursday at 11.59pm (Singapore time), from 1 January to 28 January 2027. Winning tickets are shown on 8, 15, 22 and 29 January at 12 noon.',
+  'Each week of the campaign, one draw ticket is picked and its holder wins that week\'s prize, as shown on the ticket.',
+  'A ticket is earned by sending a telegram, by tapping out the word in the Wire Room or by packing a case in the Luggage Car. One ticket per person each week. A ticket is for that week\'s draw only.',
+  'The winning ticket number is shown in a short draw film on La Levain\'s social pages. No name is shown. We also contact the holder on the email or mobile number they entered with.',
+  'The holder has 3 days to reply. After that the prize goes to a reserve ticket drawn at the same time.',
+  'One prize per person across the campaign. Once a ticket has won, its holder is left out of the later draws.',
+  'The draw is open to Singapore residents only.',
+  'Prizes cannot be exchanged for cash.',
+  'La Levain reserves the right to amend or interpret the giveaway and these terms.',
+  'Each entry needs a name, a Singapore mobile number and an email. They are used to run this draw, to keep it to one ticket per person each week, and to reach the winner. They are used for La Levain news only if you tick that box.'
+];
+const REPLY = 'RECEIVED YOUR IMAGINARY COOKIES STOP VERY FILLING STOP KINDLY SEND REAL ONES STOP';
+const FRONT = ['chicken-rice','cereal-prawn'];
+/* marks as printed in the CNY 2027 brochure */
+const MARK = {'chicken-rice':'New','cereal-prawn':'New','oolong':'New','lime-berry':'New','choc-almond':'New','pineapple':'Signature','osmanthus-pineapple':'Signature','dark-cocoa':'Signature','pistachio':'Signature','orange-macadamia':'Signature'};   /* the two at the front table of the dining car */
+const REAL_SET = {name:'Petit Luggage Set', slug:'petit-luggage-set-4-petit/', tins:['pineapple','dark-cocoa','orange-macadamia','raspberry']};   /* as listed on lalevain.com, read 17 Dec 2026 */
+const BLOCK = /\b(FUCK|SHIT|CUNT|BITCH|BASTARD|ASSHOLE|DICK|PUSSY|KNN|CCB|CHEEBYE|LANJIAO|PUKI|SLUT|WHORE|NIGG)/;
+
+const $ = s => document.querySelector(s);
+const state = {to:'', from:'', cookie:'pineapple', start:'host', text:STARTS[0].text};
+let tele = null, view = 'preview', lastSent = null;   /* the telegram on screen, and who is looking at it: 'preview' (sender), 'in' (recipient), 'own' (sender reopening their link) */
+const tc = s => s.toLowerCase().replace(/\b[a-z]/g, m => m.toUpperCase());
+const byId = id => COOKIES.find(c => c.id === id) || COOKIES[0];
+/* storage that never throws (private tabs and embedded previews can refuse it) */
+const mem = {};
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); if(v != null) return JSON.parse(v); }catch(e){} return k in mem ? mem[k] : d; },
+  set(k, v){ mem[k] = v; try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+/* a telegram travels inside its own link, so no server is needed to deliver it */
+const enc = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec = s => { try{ return JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))))); }catch(e){ return null; } };
+const linkFor = d => SITE_URL + '?t=' + enc({a:d.to, b:d.from, c:d.cookie, m:d.text});
+const cleanName = v => v.toUpperCase().replace(/[^A-Z0-9 '&.]/g,'').replace(/\s+/g,' ').slice(0,18);
+const cleanText = v => v.toUpperCase().replace(/[^A-Z0-9 ,.'!?&\n-]/g,'').replace(/\n{2,}/g,'\n').replace(/ {2,}/g,' ').slice(0,170);
+const cookie = () => COOKIES.find(c => c.id === state.cookie);
+
+function tins(){
+  const el = $('#tins'); el.innerHTML = '';
+  COOKIES.forEach(c => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'tin'; b.setAttribute('aria-pressed', c.id === state.cookie);
+    b.innerHTML = '<img loading="lazy" src="assets/cookies/' + c.id + '.jpg" alt=""><span>' + c.name.replace(/ Cookies/,'') + '</span>';
+    b.onclick = () => { state.cookie = c.id; el.querySelectorAll('.tin').forEach(t => t.setAttribute('aria-pressed', t === b)); $('#flav').textContent = c.flav; };
+    el.appendChild(b);
+  });
+  $('#flav').textContent = cookie().flav;
+}
+function starts(){
+  const el = $('#starts'); el.innerHTML = '';
+  STARTS.forEach(s => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = s.label; b.setAttribute('aria-pressed', s.id === state.start);
+    b.onclick = () => { state.start = s.id; state.text = s.text; $('#text').value = s.text; starts(); count(); grow(); if(s.id === 'blank') $('#text').focus(); };
+    el.appendChild(b);
+  });
+}
+function grow(){ const t = $('#text'); t.style.height = 'auto'; t.style.height = Math.max(146, t.scrollHeight + 2) + 'px'; }
+const ink = s => s.replace(/&/g,'&amp;').replace(/ ?\bSTOP\b/g,'&nbsp;<span class="stop">STOP</span>');
+function count(){ $('#count').textContent = state.text.length + ' / 170'; $('#warn').textContent = ''; }
+$('#text').addEventListener('input', e => { const p = e.target.selectionStart; e.target.value = cleanText(e.target.value); try{ e.target.setSelectionRange(p,p) }catch(_){} state.text = e.target.value; count(); grow(); });
+$('#stop').onclick = () => { const t = $('#text'); t.value = cleanText(t.value.replace(/\s+$/,'') + ' STOP\n'); grow(); state.text = t.value; count(); t.focus(); };
+
+/* ---------- the form, one question at a time ---------- */
+const STEPS = [null,
+  {q:'Name the person this is going to.',            btn:'Next'},
+  {q:'Sign it, so they know who to thank.',          btn:'Next'},
+  {q:'Enclose a tin. Imaginary, for now.',           btn:'Next'},
+  {q:'Now the message. Pick a start, then make it yours.', btn:'Send Telegram'}
+];
+let step = 1;
+function setStep(n, quiet){
+  step = Math.max(1, Math.min(4, n)); const s = STEPS[step];
+  $('#ask-n').textContent = ['', 'First', 'Second', 'Third', 'Last'][step] + ', the operator asks'; $('#ask-q').textContent = s.q;
+  document.querySelectorAll('#rom span').forEach((r,i) => r.classList.toggle('on', i < step));
+  $('#next-t').textContent = s.btn; $('#prev').textContent = step === 1 ? 'Home' : 'Back';
+  $('#tv-to').textContent = state.to || 'YOU'; $('#tv-from').textContent = state.from || 'A FRIEND'; $('#tv-tin').textContent = cookie().name.replace(/ Cookies/,'');
+  $('#t-to').hidden = step <= 1; $('#s-to').hidden = step !== 1;
+  $('#t-from').hidden = step <= 2; $('#s-from').hidden = step !== 2;
+  $('#t-tin').hidden = step <= 3; $('#s-tin').hidden = step !== 3;
+  $('#s-msg').hidden = step !== 4; $('#warn').textContent = ''; if(step === 4) grow();
+  const cur = [null,'#s-to','#s-from','#s-tin','#s-msg'][step]; $(cur).classList.remove('stepin'); void $(cur).offsetWidth; $(cur).classList.add('stepin');
+  $('#ask-q').classList.remove('stepin'); void $('#ask-q').offsetWidth; $('#ask-q').classList.add('stepin');
+  window.scrollTo(0,0);
+  if(!quiet){ if(step === 1) $('#to').focus({preventScroll:true}); if(step === 2) $('#from').focus({preventScroll:true}); }
+}
+function next(){ audio(); if(step < 4){ ret(); setStep(step + 1); } else if(ready()) send(mine()); }
+/* ---------- the train: which carriage is on screen, and the doors between them ---------- */
+const CARS = {cover:'The Window Seat', dining:'The Dining Car', write:'The Telegram Office', wire:'The Wire Room', luggage:'The Luggage Car'};
+let cur = null, doorT = [];
+function show(id){
+  cur = id; document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+  document.body.classList.toggle('car', id !== 'cover' && id !== 'arrive');
+  const stop = id in CARS ? id : id === 'sent' ? 'write' : (id === 'enter' || id === 'terms') ? 'enter' : null; drawLabels();
+  document.querySelectorAll('#route a').forEach(a => a.classList.toggle('on', a.dataset.c === stop)); window.scrollTo(0,0);
+}
+/* every link to the draw says what the visitor will find there */
+function drawLabels(){
+  const mine = store.get('llv27-entry-' + PRIZE.round, null), any = ROUNDS.some(r => store.get('llv27-entry-' + r.round, null));
+  const t = mine ? 'See My Ticket' : RN.state === 'open' ? null : any ? 'See My Tickets' : 'About The Draw';
+  document.querySelectorAll('[data-draw]').forEach(a => { if(!a.dataset.t) a.dataset.t = a.textContent; a.textContent = t || a.dataset.t; });
+  const c = $('#cv-draw'); if(c) c.textContent = mine ? 'My Draw Ticket' : RN.state === 'over' ? (any ? 'My Draw Tickets' : 'The Draws Have Ended') : RN.state === 'soon' ? 'The Weekly Draw' : "This Week's Draw";
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-back]'); if(b && cur === 'enter' && lastScreen){ e.preventDefault(); nav(lastScreen === 'cover' ? '' : lastScreen); } });
+let lastScreen = '';
+function go(id, after){
+  if(cur && cur !== id && cur !== 'enter' && cur !== 'terms' && cur !== 'arrive') lastScreen = cur;
+  const d = $('#doors'); doorT.forEach(clearTimeout); doorT = [];
+  const car = x => x in CARS ? x : x === 'sent' ? 'write' : null;
+  if(!cur || !car(cur) || !(id in CARS) || car(cur) === id || reduce()){ d.classList.remove('shut'); show(id); after && after(); return; }
+  $('#door-n').textContent = CARS[id]; d.classList.add('shut'); sDoor();
+  doorT.push(setTimeout(() => { show(id); after && after(); }, 700));
+  doorT.push(setTimeout(() => { d.classList.remove('shut'); sDoor(true); }, 1450));
+}
+const nav = h => { if(location.hash.slice(1) === h) route(); else location.hash = h; };
+
+/* ---------- sound: a manual typewriter, only after a tap ---------- */
+let ac = null, soundOn = true, noise = null, out = null;
+function audio(){
+  try{ ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); }catch(e){ ac = null; return; }
+  if(noise) return;
+  noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noise.getChannelData(0); for(let i = 0; i < d.length; i++) d[i] = Math.random()*2 - 1;
+  out = ac.createGain(); out.gain.value = .9; out.connect(ac.destination); loadSfx();
+}
+/* sampled sounds (a real key strike, the margin bell, the stamp, the carriage rumble). They load after the first tap; until then, and if one fails, the code-made sound plays */
+const SFX = {}; let rumble = null;
+function loadSfx(){ ['key1','key2','bell','stamp','train'].forEach(n => { try{ fetch('assets/sfx/' + n + '.wav').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).then(buf => { SFX[n] = buf; }).catch(() => {}); }catch(e){} }); }
+function play(n, vol, rate){ if(!soundOn || !ac || !SFX[n]) return false; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = SFX[n]; s.playbackRate.value = rate || 1; g.gain.value = vol; s.connect(g).connect(out); s.start(); return true; }
+/* the carriage under the window scene: fades in with the countryside, out when the envelope lands */
+function train(on){
+  if(!on){ if(rumble){ const r = rumble; rumble = null; try{ r.g.gain.cancelScheduledValues(ac.currentTime); r.g.gain.setTargetAtTime(0, ac.currentTime, .5); r.s.stop(ac.currentTime + 2.5); }catch(e){} } return; }
+  if(rumble || !soundOn || !ac || !SFX.train) return; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = SFX.train; s.loop = true; g.gain.value = 0; g.gain.setTargetAtTime(.2, ac.currentTime, .9); s.connect(g).connect(out); s.start(); rumble = {s, g};
+}
+function burst(t, dur, type, freq, q, peak){
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  s.buffer = noise; f.type = type; f.frequency.value = freq; f.Q.value = q;
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + .002); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  s.connect(f).connect(g).connect(out); s.start(t, Math.random()*.8, dur + .02); return f;
+}
+function thump(t, f0, f1, dur, peak){
+  const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine';
+  o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  g.gain.setValueAtTime(peak, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g).connect(out); o.start(t); o.stop(t + dur + .01);
+}
+/* one key: the lever going down, the type bar slapping the paper, the body of the machine */
+function key(soft){
+  if(!soundOn || !ac || !noise) return; if(play(Math.random() < .5 ? 'key1' : 'key2', soft ? .26 : .55, .92 + Math.random()*.18)) return;
+  const t = ac.currentTime, v = soft ? .45 : 1, r = .85 + Math.random()*.3;
+  burst(t, .012, 'highpass', 5200, .7, .10*v);
+  burst(t + .014, .034, 'bandpass', 2100*r, 1.1, .42*v);
+  burst(t + .014, .05, 'bandpass', 720*r, 1.4, .22*v);
+  thump(t + .014, 170*r, 85, .05, .26*v);
+}
+/* end of a line: the margin bell, then the carriage pulled back */
+function ret(){
+  if(!soundOn || !ac || !noise) return; const t = ac.currentTime;
+  if(!play('bell', .4)) [[2090,.11],[4180,.035],[5650,.02]].forEach(([f,p]) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(p, t); g.gain.exponentialRampToValueAtTime(.0001, t + 1.1); o.connect(g).connect(out); o.start(t); o.stop(t + 1.15); });
+  for(let i = 0; i < 9; i++) burst(t + .13 + i*.022, .016, 'bandpass', 1500 - i*70, 2, .12);
+  thump(t + .35, 120, 60, .09, .3); burst(t + .35, .05, 'bandpass', 600, 1, .2);
+}
+const snd = () => soundOn && ac && noise;
+function sDoor(open){ if(!snd()) return; const t = ac.currentTime; const f = burst(t, .62, 'bandpass', open ? 520 : 380, .9, .11); try{ f.frequency.linearRampToValueAtTime(open ? 300 : 620, t + .6); }catch(e){}
+  if(!open){ thump(t + .6, 150, 60, .12, .45); burst(t + .6, .05, 'bandpass', 900, 1, .18); } }
+function sPack(){ if(!snd()) return; const t = ac.currentTime; thump(t, 260, 120, .07, .38); burst(t, .03, 'bandpass', 1900, 1.2, .2); burst(t + .03, .04, 'bandpass', 700, 1.2, .12); }
+function sNo(){ if(!snd()) return; const t = ac.currentTime; thump(t, 120, 70, .18, .32); burst(t, .09, 'bandpass', 280, 1, .22); }
+function sLatch(){ if(!snd()) return; const t = ac.currentTime; thump(t, 180, 70, .1, .5); burst(t, .04, 'bandpass', 600, 1, .25); burst(t + .12, .018, 'highpass', 4200, .8, .3); burst(t + .19, .018, 'highpass', 5200, .8, .26); }
+function sWhistle(){ if(!snd()) return; const t = ac.currentTime;
+  [[587,.09],[740,.07],[880,.035]].forEach(([f,p]) => { const o = ac.createOscillator(), g = ac.createGain(), l = ac.createOscillator(), lg = ac.createGain(); o.type = 'triangle'; o.frequency.value = f; l.frequency.value = 5.5; lg.gain.value = 5; l.connect(lg).connect(o.frequency);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(p, t + .08); g.gain.setValueAtTime(p, t + .5); g.gain.exponentialRampToValueAtTime(.0001, t + .62); g.gain.exponentialRampToValueAtTime(p, t + .74); g.gain.setValueAtTime(p, t + 1.5); g.gain.exponentialRampToValueAtTime(.0001, t + 2);
+    o.connect(g).connect(out); o.start(t); l.start(t); o.stop(t + 2.05); l.stop(t + 2.05); });
+  burst(t, 2, 'bandpass', 2600, .5, .03); }
+$('#sound').onclick = () => { soundOn = !soundOn; if(!soundOn) train(false); $('#sound').textContent = soundOn ? 'Sound On' : 'Sound Off'; };
+
+/* ---------- the arrival: real shoot photographs with a slow camera move, then the telegram ---------- */
+let timers = [], typing = null;
+const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+const reduce = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+function reset(){
+  timers.forEach(clearTimeout); timers = []; clearTimeout(typing); $('#skip').onclick = skipFilm; train(false);
+  document.querySelectorAll('#arrive .still').forEach(s => s.classList.remove('show','move')); try{ $('#win').pause(); }catch(e){}
+  $('#slide').classList.remove('up'); $('#arrive').classList.remove('lift'); $('#enc').classList.remove('show'); $('#acts').classList.remove('show'); $('#postmark').classList.remove('hit'); $('#env').classList.remove('in','open','gone'); $('#slide').classList.remove('settle','fromenv');
+  $('#cap').classList.remove('show'); $('#strips').innerHTML = ''; $('#skip').style.display = '';
+}
+function wrap(text, n){
+  const lines = [];
+  text.replace(/\bSTOP\b[ \t]*(?!\n|$)/g, 'STOP\n').split('\n').forEach(part => { const words = part.trim().split(/\s+/).filter(Boolean); let cur = '';
+    words.forEach(w => { if(w !== 'STOP' && (cur + ' ' + w).trim().length > n){ if(cur) lines.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); });   /* STOP never sits alone on a strip */
+    if(cur) lines.push(cur); });
+  return lines;
+}
+function ready(){
+  const text = state.text.trim();
+  if(!text){ $('#warn').textContent = 'The form is blank. Write a line or pick a start.'; return false; }
+  if(BLOCK.test(text) || BLOCK.test(state.to) || BLOCK.test(state.from)){ $('#warn').textContent = 'The operator has read that and declines to send it.'; return false; }
+  return true;
+}
+const mine = () => ({to:state.to || 'YOU', from:state.from || 'A FRIEND', cookie:state.cookie, text:state.text.trim()});
+function arrive(data, mode){
+  tele = data; view = mode; reset(); show('arrive');
+  const to = tele.to, from = tele.from, c = byId(tele.cookie);
+  $('#w-to').textContent = to; $('#w-from').textContent = from;
+  $('#no').textContent = String(1000 + Math.floor(Math.random()*9000));
+  $('#w-date').textContent = new Date().toLocaleDateString('en-GB', {day:'numeric', month:'short'}).toUpperCase();
+  $('#pm-d').textContent = $('#w-date').textContent; $('#pm-y').textContent = new Date().getFullYear();
+  $('#enc-img').src = 'assets/cookies/' + c.id + '.jpg'; $('#enc-img').alt = c.name;
+  $('#enc-name').innerHTML = 'Enclosed, one tin of <b>' + c.name + '</b>'; $('#enc-flav').textContent = c.flav;
+  $('#enc').href = SHOP + c.slug; actions(c);
+  audio();
+
+  /* beat one: she runs it to the train. beat two: the window, countryside passing. then the telegram. */
+  const sa = $('#arrive .still.a'), sb = $('#win'), cap = $('#cap');
+  const say = (txt, at) => { later(() => { cap.classList.remove('show'); later(() => { cap.textContent = txt; cap.classList.add('show'); }, 350); }, at); };
+  const nice2 = to.toLowerCase().replace(/\b[a-z]/g, m => m.toUpperCase()); $('#e-for').textContent = nice2;
+  const card = () => { const s = $('#slide'); s.classList.add('fromenv'); void s.offsetWidth; s.classList.add('settle'); s.classList.remove('fromenv'); s.classList.add('up'); $('#env').classList.add('gone'); later(type, 1300); };
+  const crack = () => { const e = $('#env'); if(e.classList.contains('open')) return; e.classList.add('open'); train(false);
+    if(soundOn && ac && noise){ const n = ac.currentTime; burst(n, .05, 'highpass', 3000, .8, .35); thump(n, 200, 90, .08, .3); burst(n + .45, .9, 'bandpass', 1900, .5, .07); burst(n + 1.6, 1.1, 'bandpass', 2600, .4, .05); }
+    later(card, 3700); };
+  const paper = () => { cap.classList.remove('show'); $('#arrive').classList.add('lift');
+    if(reduce()){ $('#slide').classList.add('up'); later(type, 300); return; }
+    $('#env').classList.add('in'); $('#env').onclick = crack; };
+  const beatB = () => { try{ const pl = sb.play(); if(pl) pl.catch(() => {}); }catch(e){}
+    sb.classList.add('show'); sa.classList.remove('show'); requestAnimationFrame(() => sb.classList.add('move')); train(true); };
+  if(reduce()){ sb.classList.add('show'); paper(); return; }
+  sa.classList.add('show'); requestAnimationFrame(() => requestAnimationFrame(() => sa.classList.add('move')));
+  say('Out of the office and on to the platform', 300);
+  later(beatB, 3600);
+  say('Somewhere down the line, a telegram for ' + to, 3900);
+  later(paper, 7800);
+}
+/* what the buttons under the telegram do depends on who is reading it */
+function actions(c){
+  const m = $('#act-main'), a = $('#act-a'), b = $('#act-b'), shop = SHOP + c.slug;
+  $('#prize-img').src = PRIZE.img; $('#prize-img').alt = PRIZE.name; b.removeAttribute('target'); b.removeAttribute('rel');
+  if(view === 'in'){
+    $('#act-main-t').textContent = 'Demand The Real Thing';
+    m.onclick = () => shareOut({kick:'Your reply, ready to send', title:'Demand The Real Thing', text:REPLY, url:shop});
+    a.textContent = 'Send One Back'; a.onclick = sendBack;
+    b.textContent = 'Walk The Train'; b.href = '#dining';
+    $('#prize-text').innerHTML = PRIZE.line + ' <b>' + PRIZE.name + '</b>';
+    $('#note').textContent = 'The tin is imaginary. The cookies are real: tap the photograph to see them.';
+  }else if(view === 'own'){
+    $('#act-main-t').textContent = 'Make It Real'; m.onclick = () => window.open(shop, '_blank', 'noopener');
+    a.textContent = 'Send Another'; a.onclick = () => { reset(); nav('write'); };
+    b.textContent = 'Walk The Train'; b.href = '#dining';
+    $('#prize-text').innerHTML = PRIZE.line + ' <b>' + PRIZE.name + '</b>';
+    $('#note').textContent = 'This is the telegram you sent to ' + tc(tele.to) + '.';
+  }else{
+    $('#act-main-t').textContent = 'Send Telegram'; m.onclick = () => send(tele);
+    a.textContent = 'Change It'; a.onclick = () => { reset(); show('write'); setStep(4, true); };
+    b.textContent = 'Make It Real'; b.href = shop; b.target = '_blank'; b.rel = 'noopener';
+    $('#prize-text').innerHTML = PRIZE.line + ' <b>' + PRIZE.name + '</b>';
+    $('#note').textContent = 'A preview of what ' + (tele.to === 'YOU' ? 'they' : tc(tele.to)) + ' will see when the link is opened.';
+  }
+}
+function sendBack(){
+  state.to = tele.from === 'A FRIEND' ? '' : tele.from; state.from = tele.to === 'YOU' ? '' : tele.to;
+  $('#to').value = state.to; $('#from').value = state.from; step = state.to ? (state.from ? 3 : 2) : 1; reset(); nav('write');
+}
+
+/* ---------- sending: the phone's own share sheet first, then WhatsApp or a copied link ---------- */
+const coarse = () => matchMedia('(pointer:coarse)').matches;
+async function shareOut(o){
+  if(navigator.share && coarse()){
+    try{ await navigator.share({text:o.text, url:o.url}); o.done && o.done(); return; }
+    catch(e){ if(e && e.name === 'AbortError') return; }
+  }
+  openSheet(o);
+}
+let sheetDone = null;
+function openSheet(o){
+  $('#sh-k').textContent = o.kick; $('#sh-h').textContent = o.title; $('#sh-msg').innerHTML = ink(o.text); $('#sh-said').textContent = ''; sheetDone = null;
+  $('#sh-a').hidden = false; $('#sh-b').hidden = true; $('#sh-next-t').textContent = o.done ? (o.next || 'Continue') : 'Done';
+  const full = o.text + '\n' + o.url;
+  /* once it has gone out, the sheet says so and offers one clear way on: nobody is left on a sheet with only "Close" */
+  const sentBy = (h, p) => { $('#sh-ok-h').textContent = h; $('#sh-ok-p').textContent = p; $('#sh-a').hidden = true; $('#sh-b').hidden = false; sheetDone = o.done || null; };
+  $('#sh-wa').href = 'https://wa.me/?text=' + encodeURIComponent(full);
+  $('#sh-wa').onclick = () => { setTimeout(() => sentBy('Handed to WhatsApp', 'Pick the chat there and press send.'), 350); };
+  $('#sh-copy').onclick = async () => {
+    let ok = false;
+    try{ await navigator.clipboard.writeText(full); ok = true; }
+    catch(e){ try{ const ta = document.createElement('textarea'); ta.value = full; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); }catch(_){} }
+    if(ok) sentBy('Copied', 'Paste it into any chat and send.'); else $('#sh-said').textContent = 'Copying is blocked here. Use WhatsApp instead.';
+  };
+  $('#sh-again').onclick = () => { $('#sh-a').hidden = false; $('#sh-b').hidden = true; };
+  $('#sheet').classList.add('on');
+}
+function closeSheet(){ $('#sheet').classList.remove('on'); const d = sheetDone; sheetDone = null; d && d(); }
+$('#sh-x').onclick = () => { sheetDone = null; closeSheet(); };
+$('#sh-next').onclick = closeSheet;
+$('#sheet').addEventListener('click', e => { if(e.target.id === 'sheet') closeSheet(); });
+function send(d){
+  shareOut({kick:'Down the wire', title:'Send Telegram', text:'A TELEGRAM FOR ' + d.to + ' STOP FROM ' + d.from + ' STOP OPEN IT HERE STOP', url:linkFor(d), next:'See Your Receipt', done:() => dispatched(d)});
+}
+function dispatched(d){
+  lastSent = d; const all = store.get('llv27-sent', []); const raw = linkFor(d).split('?t=')[1]; if(!all.includes(raw)){ all.push(raw); store.set('llv27-sent', all.slice(-40)); }
+  earn('telegram'); nav('sent');
+}
+function sentInit(){
+  if(!lastSent){ nav('write'); return; }
+  const c = byId(lastSent.cookie);
+  $('#sent-line').innerHTML = ['ONE TELEGRAM FOR ' + lastSent.to + ' STOP', 'ENCLOSED ONE IMAGINARY TIN OF ' + c.short.toUpperCase() + ' STOP', 'ON THE WIRE STOP'].map(ink).join('<br>');
+  $('#sent-real').href = SHOP + c.slug; $('#resend').onclick = () => send(lastSent);
+  $('#sent-prize-img').src = PRIZE.img; $('#sent-prize-img').alt = PRIZE.name; $('#sent-prize-text').innerHTML = PRIZE.line + ' <b>' + PRIZE.name + '</b>';
+}
+
+/* ---------- the draw ---------- */
+const earned = () => store.get('llv27-earned-' + PRIZE.round, []);
+function earn(how){ const e = earned(); if(!e.includes(how)){ e.push(how); store.set('llv27-earned-' + PRIZE.round, e); } }
+/* ===================================================================================================
+   SERVER STUB. This is the ONE function to wire when the server exists.
+   Today it only keeps the entry on this phone, so NO ENTRY REACHES LA LEVAIN YET.
+   Replace the body with a POST of `entry` to the server and return {ok:true} when it is stored.
+   =================================================================================================== */
+async function submitEntry(entry){
+  const all = store.get('llv27-entries', []); all.push(entry); store.set('llv27-entries', all);
+  return {ok:true};
+}
+function enterInit(){
+  $('#tk-img').src = PRIZE.img; $('#tk-img').alt = PRIZE.name; $('#tk-name').textContent = PRIZE.name; $('#tk-what').textContent = PRIZE.what;
+  const mineE = store.get('llv27-entry-' + PRIZE.round, null), can = earned().length > 0;
+  const me = store.get('llv27-me', null); if(me && !$('#e-name').value){ $('#e-name').value = me.name; $('#e-mobile').value = me.mobile || ''; $('#e-email').value = me.email || ''; }
+  const shut = RN.state !== 'open' && !mineE;
+  $('#tk-form').hidden = !!mineE || !can || shut; $('#tk-need').hidden = !!mineE || can || shut; $('#tk-done').hidden = !mineE; $('#tk-shut').hidden = !shut; $('#e-warn').textContent = '';
+  $('#tk-shut-t').textContent = RN.state === 'soon' ? 'The first draw opens on ' + RN.opensOn + '. Come back then for your ticket.' : RN.state === 'shut' ? 'Entries for this draw have closed. The winning ticket is shown on ' + RN.drawnOn + (RN.isLast ? '.' : ', and the next draw opens then.') : 'The four draws have ended. Thank you for travelling with us.';
+  $('#e-go-t').textContent = mineE || shut ? 'Back To The Train' : can ? 'Enter The Draw' : 'Write A Telegram';
+  if(mineE){ $('#tk-no').textContent = mineE.ticket; $('#tk-said').textContent = 'Keep this number, ' + mineE.name.split(' ')[0] + '. The winning ticket is shown in our draw film' + (PRIZE.announce ? ' on ' + PRIZE.announce : '') + ', by number only. ' + (RN.isLast ? 'This is the last draw of the season.' : 'A new prize and a new ticket after that.'); }
+  /* tickets from earlier weeks stay here: the winning number is shown just as the next week opens */
+  const day = s => new Intl.DateTimeFormat('en-GB', {weekday:'long', day:'numeric', month:'long', timeZone:'Asia/Singapore'}).format(new Date(Date.parse(s))).replace(',', '');
+  const past = ROUNDS.filter(r => r.round !== PRIZE.round && store.get('llv27-entry-' + r.round, null)).map(r => { const e = store.get('llv27-entry-' + r.round, null), shown = Date.parse(r.drawn) <= RN.now;
+    return '<li><span class="printed">Week ' + (ROUNDS.indexOf(r) + 1) + ' · ' + r.name + '</span><b>' + e.ticket + '</b><p>' + (shown ? 'The winning number was shown in our draw film on ' + day(r.drawn) + '. If it matches, look for our email.' : 'The winning number is shown on ' + day(r.drawn) + ', 12 noon.') + '</p></li>'; }).join('');
+  $('#tk-past').hidden = !past; $('#tk-past').innerHTML = past ? '<span class="printed">Your earlier tickets</span><ul>' + past + '</ul>' : '';
+  $('#tk-test').textContent = 'Test piece: this ticket is kept on this phone only. Entries are not collected until the server is connected.';
+}
+/* the ticket as a picture to keep: drawn on a canvas so it saves the same on every phone */
+$('#tk-save').onclick = async () => {
+  const e = store.get('llv27-entry-' + PRIZE.round, null); if(!e) return; try{ await document.fonts.ready; }catch(x){}
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  g.fillStyle = '#2A130A'; g.fillRect(0, 0, W, H); g.fillStyle = '#F1E6CB'; g.fillRect(70, 70, W - 140, H - 140);
+  g.strokeStyle = '#C9A45C'; g.lineWidth = 3; g.strokeRect(96, 96, W - 192, H - 192); g.lineWidth = 1; g.strokeRect(108, 108, W - 216, H - 216);
+  const logo = new Image(); logo.src = 'assets/llv-logo-orange.png'; try{ await logo.decode(); const lw = 330, lh = lw * logo.naturalHeight / logo.naturalWidth; g.drawImage(logo, (W - lw) / 2, 190, lw, lh); }catch(x){}
+  g.textAlign = 'center'; g.fillStyle = '#8A6A3C'; g.font = "500 30px Poppins, sans-serif"; try{ g.letterSpacing = '12px'; }catch(x){} g.fillText('DRAW TICKET', W / 2 + 6, 400);
+  try{ g.letterSpacing = '0px'; }catch(x){} g.fillStyle = '#2B1A12'; g.font = "italic 44px 'Cormorant Garamond', Georgia, serif"; g.fillText('The Voyage Home · Chinese New Year 2027', W / 2, 470);
+  g.fillStyle = '#C9A45C'; g.fillRect(W / 2 - 60, 520, 120, 2);
+  g.fillStyle = '#8A6A3C'; g.font = "500 26px Poppins, sans-serif"; try{ g.letterSpacing = '10px'; }catch(x){} g.fillText('TICKET NO.', W / 2 + 5, 640);
+  try{ g.letterSpacing = '14px'; }catch(x){} g.fillStyle = '#2B1A12'; g.font = "230px 'Special Elite', 'Courier New', monospace"; g.fillText(e.ticket, W / 2 + 7, 860);
+  try{ g.letterSpacing = '0px'; }catch(x){} g.fillStyle = '#8A6A3C'; g.font = "500 26px Poppins, sans-serif"; try{ g.letterSpacing = '8px'; }catch(x){} g.fillText("THIS WEEK'S PRIZE", W / 2 + 4, 990);
+  try{ g.letterSpacing = '0px'; }catch(x){} g.fillStyle = '#2B1A12'; g.font = "500 54px 'Cormorant Garamond', Georgia, serif"; g.fillText(PRIZE.name, W / 2, 1060);
+  g.font = "italic 36px 'Cormorant Garamond', Georgia, serif"; g.fillStyle = '#5A4630'; g.fillText('The winning number is shown in our draw film' + (PRIZE.announce ? ' on ' + PRIZE.announce : '') + '.', W / 2, 1160);
+  c.toBlob(async b => { if(!b) return; const f = new File([b], 'la-levain-ticket-' + e.ticket + '.png', {type:'image/png'});
+    try{ if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f]}); return; } }catch(x){ if(x && x.name === 'AbortError') return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f.name; document.body.appendChild(a); a.click(); a.parentNode.removeChild(a); }, 'image/png');
+};
+$('#e-go').onclick = async () => {
+  if(store.get('llv27-entry-' + PRIZE.round, null) || RN.state !== 'open'){ nav(''); return; }
+  if(!earned().length){ nav('write'); return; }
+  const name = $('#e-name').value.trim().replace(/\s+/g,' '), email = $('#e-email').value.trim(), mobile = $('#e-mobile').value.replace(/[\s-]/g,'').replace(/^\+?65(?=\d{8}$)/, '');
+  const okMobile = /^[89]\d{7}$/.test(mobile), okEmail = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email);
+  const w = $('#e-warn');
+  if(name.length < 2){ w.textContent = 'The ticket needs a name.'; w.scrollIntoView({block:'center', behavior:'smooth'}); return; }
+  if(!okMobile){ w.textContent = 'A Singapore mobile number, eight digits.'; w.scrollIntoView({block:'center', behavior:'smooth'}); return; }
+  if(!okEmail){ w.textContent = 'An email address, so we can write to the winner.'; w.scrollIntoView({block:'center', behavior:'smooth'}); return; }
+  if(!$('#e-ok').checked){ w.textContent = 'Tick the first box to agree to the terms.'; w.scrollIntoView({block:'center', behavior:'smooth'}); return; }
+  const entry = {round:PRIZE.round, prize:PRIZE.name, name, mobile, email, news:$('#e-news').checked, earned:earned(), ticket:String(1000 + Math.floor(Math.random()*9000)), at:new Date().toISOString()};
+  w.textContent = ''; const r = await submitEntry(entry);
+  if(!r || !r.ok){ w.textContent = 'The ticket did not go through. Try once more.'; return; }
+  store.set('llv27-entry-' + PRIZE.round, {ticket:entry.ticket, name}); store.set('llv27-me', {name, mobile, email}); ret(); enterInit(); window.scrollTo(0,0);
+};
+$('#terms-list').innerHTML = TERMS.map(x => '<li><span>' + x + '</span></li>').join('');
+
+/* ---------- the dining car ---------- */
+function dining(){
+  const words = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen'];
+  $('#dn-p').textContent = (words[COOKIES.length] || COOKIES.length) + ' cookies, each baked by hand in Singapore. Order a tin for the table, or enclose one in a telegram.';
+  const dish = c => '<article class="dish"><img loading="lazy" src="assets/cookies/' + c.id + '.jpg" alt="A plate of ' + c.name + '"><div>' + (MARK[c.id] ? '<em class="mark ' + MARK[c.id].toLowerCase() + '">' + MARK[c.id] + '</em>' : '') + '<h3>' + c.name + '</h3><p>' + c.flav + '</p><div class="do"><a href="' + SHOP + c.slug + '" target="_blank" rel="noopener">Order</a><button type="button" data-enc="' + c.id + '">Enclose In A Telegram</button></div></div></article>';
+  $('#front').innerHTML = COOKIES.filter(c => FRONT.includes(c.id)).map(dish).join('');
+  $('#dishes').innerHTML = COOKIES.filter(c => !FRONT.includes(c.id)).map(dish).join('');
+  document.querySelectorAll('#dining [data-enc]').forEach(b => b.onclick = () => { state.cookie = b.dataset.enc; tins(); if(step > 3) step = 3; nav('write'); });
+}
+
+/* ---------- the luggage car: thirty seconds, four Petit tins to a case ---------- */
+const LG = {on:false, busy:false, raf:0, end:0, score:0, cases:0, tins:0, want:[], got:[], clean:true, dare:null, timers:[]};
+const LG_SECONDS = 30;
+const shuffle = a => { a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const lgLater = (f, ms) => LG.timers.push(setTimeout(f, ms));
+function lgStop(){ LG.on = false; LG.busy = false; cancelAnimationFrame(LG.raf); LG.timers.forEach(clearTimeout); LG.timers = []; document.querySelectorAll('.fly').forEach(f => f.remove()); }
+function lgIntro(){
+  lgStop(); $('#lg-intro').hidden = false; $('#lg-play').hidden = true; $('#lg-end').hidden = true;
+  const d = LG.dare; $('#lg-dare').hidden = !d;
+  if(d) $('#lg-dare').innerHTML = ink(d.name + ' PACKED ' + d.cases + (d.cases === 1 ? ' CASE' : ' CASES') + ' STOP') + '<br>' + ink('SCORE ' + d.score + ' STOP BEAT IT STOP');
+  const best = store.get('llv27-best', 0);
+  $('#lg-best').textContent = (best ? 'Your best so far: ' + best + '. ' : '') + 'Playing earns a ticket for this week\'s draw.';
+}
+function lgStart(){
+  audio(); lgStop(); Object.assign(LG, {score:0, cases:0, tins:0});
+  $('#lg-intro').hidden = true; $('#lg-end').hidden = true; $('#lg-play').hidden = false; $('#lg-score').textContent = '0'; $('#lg-time').textContent = LG_SECONDS; $('#lg-clock').classList.remove('hit');
+  $('#lg-track').firstElementChild.style.setProperty('--x', '0px');
+  const box = $('#lg-case'); box.classList.remove('shut','off','in'); lgCase();
+  const c = $('#lg-count'); c.textContent = 'All Aboard'; c.classList.add('on');
+  lgLater(() => { c.classList.remove('on'); LG.on = true; LG.end = performance.now() + LG_SECONDS*1000; lgTick(); }, reduce() ? 300 : 1100);
+}
+function lgCase(){
+  LG.got = []; LG.clean = true;
+  /* cookies that photograph alike never share a shelf, so the by-sight rounds stay fair */
+  const TWIN = {'pineapple':'osmanthus-pineapple','osmanthus-pineapple':'pineapple','dark-cocoa':'choc-almond','choc-almond':'dark-cocoa','margaret':'arabica','arabica':'margaret'};
+  const pick = (have, n) => { const out = []; for(const id of shuffle(COOKIES.map(c => c.id))){ if(out.length === n) break; const all = have.concat(out); if(!all.includes(id) && !all.includes(TWIN[id])) out.push(id); } return out; };
+  LG.want = LG.cases === 0 ? REAL_SET.tins.slice() : pick([], 4);
+  const decoys = pick(LG.want, 2);
+  $('#lg-caseno').textContent = 'Case ' + (LG.cases + 1);
+  $('#lg-want').innerHTML = LG.want.map(id => '<li data-id="' + id + '">' + byId(id).short + '</li>').join('');
+  document.querySelectorAll('#lg-well i').forEach(w => w.innerHTML = '');
+  const sight = LG.cases >= 2; $('#lg-shelf').classList.toggle('sight', sight);
+  $('#lg-hint').textContent = LG.cases === 0 ? 'Tap the four cookies named on the ticket.' : LG.cases === 2 ? 'By sight from here. The labels are gone.' : '';
+  $('#lg-shelf').innerHTML = shuffle(LG.want.concat(decoys)).map(id => '<button type="button" class="jar" data-id="' + id + '" aria-label="' + byId(id).name + '"><img src="assets/cookies/' + id + '.jpg" alt=""><span>' + byId(id).short + '</span></button>').join('');
+  document.querySelectorAll('#lg-shelf .jar').forEach(j => j.onclick = () => lgTap(j));
+}
+function lgTick(){
+  if(!LG.on) return; const left = (LG.end - performance.now())/1000;
+  if(left <= 0){ $('#lg-time').textContent = '0'; lgEnd(); return; }
+  const sec = Math.ceil(left); if(sec <= 5 && String(sec) !== $('#lg-time').textContent) key(true);
+  $('#lg-time').textContent = sec; $('#lg-clock').classList.toggle('late', left <= 5);
+  const tr = $('#lg-track'); tr.firstElementChild.style.setProperty('--x', (Math.min(1, 1 - left/LG_SECONDS)*tr.offsetWidth).toFixed(1) + 'px');
+  LG.raf = requestAnimationFrame(lgTick);
+}
+function lgTap(jar){
+  if(!LG.on || LG.busy || jar.classList.contains('gone')) return; const id = jar.dataset.id;
+  if(!LG.want.includes(id) || LG.got.includes(id)){
+    LG.clean = false; LG.end -= 2000; sNo(); jar.classList.remove('no'); void jar.offsetWidth; jar.classList.add('no');
+    const c = $('#lg-clock'); c.classList.remove('hit'); void c.offsetWidth; c.classList.add('hit'); $('#lg-hint').textContent = 'Not on the ticket. Two seconds lost.'; return;
+  }
+  $('#lg-hint').textContent = ''; LG.got.push(id); LG.tins++; LG.score += 10; $('#lg-score').textContent = LG.score; sPack();
+  $('#lg-want').querySelector('[data-id="' + id + '"]').classList.add('got');
+  const well = document.querySelectorAll('#lg-well i')[LG.got.length - 1], img = jar.querySelector('img'), full = LG.got.length === 4; if(full) LG.busy = true;
+  const seat = () => { well.innerHTML = '<img src="assets/cookies/' + id + '.jpg" alt="">'; if(full) lgClose(); };
+  if(reduce()){ jar.classList.add('gone'); seat(); return; }
+  const a = img.getBoundingClientRect(), b = well.getBoundingClientRect(), f = img.cloneNode();
+  f.className = 'fly'; f.style.cssText = 'left:' + a.left + 'px;top:' + a.top + 'px;width:' + a.width + 'px;height:' + a.height + 'px';
+  document.body.appendChild(f); jar.classList.add('gone');
+  requestAnimationFrame(() => requestAnimationFrame(() => { f.style.transform = 'translate(' + (b.left - a.left + (b.width - a.width)/2) + 'px,' + (b.top - a.top + (b.height - a.height)/2) + 'px) scale(' + (b.width/a.width) + ')'; }));
+  lgLater(() => { f.remove(); seat(); }, 290);
+}
+function lgClose(){
+  const box = $('#lg-case'), bonus = 30 + (LG.clean ? 20 : 0); LG.cases++; LG.score += bonus; $('#lg-score').textContent = LG.score;
+  const p = $('#lg-plus'); p.textContent = (LG.clean ? 'Perfect case' : 'Case closed') + ' · ' + bonus; p.classList.remove('go'); void p.offsetWidth; p.classList.add('go');
+  lgLater(() => { box.classList.add('shut'); sLatch(); }, 140);
+  lgLater(() => box.classList.add('off'), 470);
+  lgLater(() => { if(!LG.on) return; box.classList.remove('shut','off'); box.classList.add('in'); lgCase(); void box.offsetWidth; box.classList.remove('in'); LG.busy = false; }, 800);
+}
+function lgEnd(){
+  LG.on = false; cancelAnimationFrame(LG.raf); sWhistle(); earn('game');
+  const best = Math.max(store.get('llv27-best', 0), LG.score); store.set('llv27-best', best);
+  const c = $('#lg-count'); c.textContent = 'The Train Has Left'; c.classList.add('on');
+  lgLater(() => {
+    c.classList.remove('on'); $('#lg-play').hidden = true; $('#lg-end').hidden = false; $('#lg-end').scrollTop = 0;
+    $('#lg-r-cases').textContent = LG.cases; $('#lg-r-tins').textContent = LG.tins; $('#lg-r-score').textContent = LG.score;
+    const lines = [LG.cases === 0 ? 'THE TRAIN LEFT WITH AN EMPTY HOLD STOP' : LG.cases < 3 ? 'A RESPECTABLE START STOP THE PORTER HAS SEEN FASTER STOP' : LG.cases < 5 ? 'TIDY WORK STOP THE PORTER TIPS HIS CAP STOP' : 'THE PORTER WOULD LIKE A WORD ABOUT A JOB STOP'];
+    const d = LG.dare;
+    if(d) lines.push(LG.score > d.score ? 'YOU BEAT ' + d.name + ' BY ' + (LG.score - d.score) + ' STOP' : LG.score === d.score ? 'A DEAD HEAT WITH ' + d.name + ' STOP' : d.name + ' STILL LEADS BY ' + (d.score - LG.score) + ' STOP');
+    $('#lg-line').innerHTML = lines.map(ink).join('<br>');
+    if(!$('#lg-name').value && state.from) $('#lg-name').value = state.from;
+    $('#lg-real').href = SHOP + REAL_SET.slug; $('#lg-real').innerHTML = 'The real case holds four Petit cookies.<b>' + REAL_SET.name + '</b>';
+  }, reduce() ? 300 : 1500);
+}
+$('#lg-start').onclick = lgStart; $('#lg-again').onclick = lgStart;
+$('#lg-name').addEventListener('input', e => { e.target.value = cleanName(e.target.value); });
+$('#lg-share').onclick = () => {
+  let name = cleanName($('#lg-name').value).trim(); if(!name || BLOCK.test(name)) name = 'A FRIEND';
+  shareOut({kick:'A challenge, by telegram', title:'Challenge A Friend', text:name + ' PACKED ' + LG.cases + (LG.cases === 1 ? ' CASE' : ' CASES') + ' IN THIRTY SECONDS STOP SCORE ' + LG.score + ' STOP BEAT IT STOP', url:SITE_URL + '?g=' + LG.score + '-' + LG.cases + '&n=' + encodeURIComponent(name)});
+};
+
+function type(){
+  const box = $('#strips'), lines = wrap(tele.text, 400); let li = 0, ci = 0, el = null, done = false;
+  const finish = () => { if(done) return; done = true; clearTimeout(typing); $('#skip').style.display = 'none'; box.innerHTML = '';
+    lines.forEach(l => { const s = document.createElement('div'); s.className = 'strip'; s.innerHTML = ink(l); box.appendChild(s); });
+    later(() => { $('#postmark').classList.add('hit'); if(soundOn && ac && noise && !play('stamp', .95)){ thump(ac.currentTime, 140, 55, .14, .5); burst(ac.currentTime, .06, 'bandpass', 500, 1, .3); } }, 350);
+    later(() => $('#enc').classList.add('show'), 900); later(() => $('#acts').classList.add('show'), 1700); };
+  $('#skip').onclick = finish;
+  if(reduce()){ finish(); return; }
+  const stroke = () => {
+    if(!el){ el = document.createElement('div'); el.className = 'strip'; box.appendChild(el); ci = 0; }
+    ci++; const l = lines[li], ch = l[ci-1]; el.innerHTML = ink(l.slice(0,ci)) + '<span class="cur"></span>';
+    if(ch === ' ') key(true); else key();
+    let wait = 38 + Math.random()*34 + (ch === ' ' ? 30 : 0);
+    if(ci >= l.length){ el.innerHTML = ink(l); el = null; li++; if(li >= lines.length){ later(finish, 250); return; } ret(); wait = 520; }
+    typing = setTimeout(stroke, wait);
+  };
+  stroke();
+}
+const skipFilm = () => { timers.forEach(clearTimeout); timers = []; train(false);
+  $('#win').classList.add('show'); $('#arrive .still.a').classList.remove('show'); try{ $('#win').play().catch(() => {}); }catch(e){}
+  $('#cap').classList.remove('show'); $('#env').classList.remove('in','open'); $('#env').classList.add('gone'); $('#slide').classList.add('up'); $('#arrive').classList.add('lift'); later(type, 500); };
+
+/* ---------- wiring ---------- */
+$('#go-write').onclick = () => { audio(); if(inbound && !inboundSeen){ inboundSeen = true; arrive(inbound, own ? 'own' : 'in'); } else nav('write'); };
+$('#preview').onclick = () => { audio(); if(ready()) arrive(mine(), 'preview'); };
+addEventListener('pointerdown', audio, {once:true});
+$('#next').onclick = next;
+$('#prev').onclick = () => { if(step === 1) location.hash = ''; else setStep(step - 1); };
+document.querySelectorAll('.typed').forEach(b => b.onclick = () => setStep(+b.dataset.go));
+['to','from'].forEach(k => { const el = $('#'+k);
+  el.addEventListener('input', e => { e.target.value = cleanName(e.target.value); state[k] = e.target.value.trim(); key(); });
+  el.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); next(); } }); });
+$('#text').addEventListener('input', () => key());
+
+/* ---------- the opening: the countryside fills the screen, then the camera pulls back into the carriage ---------- */
+let opened = false;
+function opening(){
+  const c = $('#cover'); if(opened || reduce()){ c.classList.remove('pre','title'); c.classList.add('ready'); opened = true; return; }
+  opened = true; c.classList.add('pre','go'); let over = false;
+  const t2 = []; const later2 = (f, ms) => t2.push(setTimeout(f, ms));
+  const end = () => { if(over) return; over = true; c.classList.remove('pre','title'); later2(() => c.classList.add('ready'), 1700); };
+  later2(() => c.classList.add('title'), 350);
+  later2(() => c.classList.remove('title'), 3900);
+  later2(end, 4500);
+  c.addEventListener('pointerdown', () => { if(!c.classList.contains('ready')){ t2.forEach(clearTimeout); over = true; c.classList.remove('pre','title'); c.classList.add('ready'); } }, {once:true});
+}
+/* ---------- links that arrive from outside: a telegram (?t=) or a luggage challenge (?g=) ---------- */
+const QP = new URLSearchParams(location.search), HP = new URLSearchParams(location.hash.slice(1));
+const inbound = (() => {
+  const raw = QP.get('t') || HP.get('t'); if(!raw) return null; const o = dec(raw); if(!o || typeof o.m !== 'string') return null;
+  let text = cleanText(o.m).trim(), to = cleanName(String(o.a || '')).trim() || 'YOU', from = cleanName(String(o.b || '')).trim() || 'A FRIEND';
+  if(!text) return null;
+  if(BLOCK.test(text)) text = 'THIS MESSAGE WAS WITHHELD BY THE OPERATOR STOP';
+  if(BLOCK.test(to)) to = 'YOU'; if(BLOCK.test(from)) from = 'A FRIEND';
+  return {to, from, cookie:byId(o.c).id, text, raw};
+})();
+let inboundSeen = false;
+const own = !!inbound && store.get('llv27-sent', []).includes(inbound.raw);
+(() => { const g = QP.get('g') || HP.get('g'); if(!g || !/^\d{1,5}-\d{1,3}$/.test(g)) return;
+  let name = cleanName(QP.get('n') || HP.get('n') || '').trim(); if(!name || BLOCK.test(name)) name = 'A FRIEND';
+  LG.dare = {score:+g.split('-')[0], cases:+g.split('-')[1], name};
+  if(!location.hash || HP.get('g')) history.replaceState(null, '', location.pathname + location.search + '#luggage'); })();
+function coverText(){
+  const inb = inbound && !inboundSeen;
+  $('#cv-k').textContent = inb ? 'A telegram has arrived' : 'The Voyage Home';
+  $('#cv-h').textContent = inb ? 'For ' + tc(inbound.to) : 'The Telegram Office'; $('#cv-h').classList.toggle('name', !!inb);
+  $('#cv-p').textContent = inb ? 'Sent down the wire by ' + tc(inbound.from) + ', with something enclosed.' : "Send someone a telegram from the train. There's a tin of our cookies enclosed. It's imaginary. For now.";
+  $('#cv-b').textContent = inb ? 'Receive Telegram' : 'Write A Telegram'; $('#cv-walk').hidden = !!inb; $('#cv-draw').hidden = !!inb;
+  $('#cv-f').textContent = inb ? 'Best with the sound on.' : 'Takes under a minute. Some telegrams come true.';
+}
+const ROUTES = {'':'cover', dining:'dining', write:'write', wire:'wire', luggage:'luggage', sent:'sent', enter:'enter', terms:'terms'};
+function route(){
+  const h = location.hash.slice(1); if(h === 'arrive') return;
+  const id = ROUTES[h] || 'cover'; reset(); lgStop(); wrStop(); $('#sheet').classList.remove('on');
+  go(id, () => {
+    if(id === 'write'){ setStep(step, true); grow(); }
+    else if(id === 'cover'){ coverText(); opening(); try{ $('#cover video').play().catch(() => {}); }catch(e){} }
+    else if(id === 'luggage') lgIntro();
+    else if(id === 'wire') wrInit();
+    else if(id === 'enter') enterInit();
+    else if(id === 'sent') sentInit();
+  });
+}
+
+/* ---------- The Wire Room ---------- */
+const MORSE = {A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',
+  0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.'};
+const WIRE_WORDS = ['HOME', 'LUCK', 'HUAT', 'LEVAIN'];   /* one word a week; add the later weeks' words here */
+const WR = {mode:'lesson', word:'HOME', li:0, si:0, t0:0, start:0, osc:null, gain:null, long:0, done:false, inb:null, decoded:false, playing:false, timers:[]};
+const DASH_MS = 210;   /* a press held longer than this is a dash */
+const UNIT = 70;       /* playback speed: one dot, in milliseconds */
+const wrSay = code => code.split('').map(c => c === '.' ? 'tap' : 'hold').join(', ');
+const wrClean = v => String(v).toUpperCase().replace(/[^A-Z0-9 ]/g, '').replace(/\s+/g, ' ').slice(0, 14);
+const wrMsg = () => WR.mode === 'in' ? WR.inb.m : wrClean($('#wr-msg').value).trim();
+function wrTone(on){
+  if(!on){ if(WR.osc){ const o = WR.osc, g = WR.gain; WR.osc = null; try{ g.gain.cancelScheduledValues(ac.currentTime); g.gain.setTargetAtTime(0, ac.currentTime, .008); o.stop(ac.currentTime + .06); }catch(e){} } return; }
+  if(!soundOn || !ac || WR.osc) return; try{ const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = 640; g.gain.value = 0; g.gain.setTargetAtTime(.16, ac.currentTime, .006); o.connect(g).connect(out); o.start(); WR.osc = o; WR.gain = g; }catch(e){}
+}
+function wrDraw(){
+  $('#wr-word').innerHTML = WR.word.split('').map((ch, i) => '<div class="wr-l' + (i < WR.li ? ' ok' : i === WR.li && !WR.done ? ' now' : '') + '"><b>' + ch + '</b><span>' + MORSE[ch].split('').map((c, k) => '<i class="' + (c === '-' ? 'a' : 'd') + (i < WR.li || (i === WR.li && k < WR.si) ? ' on' : '') + '"></i>').join('') + '</span></div>').join('');
+  $('#wr-count').textContent = WR.done ? 'Sent' : 'Letter ' + (WR.li + 1) + ' of ' + WR.word.length;
+  if(!WR.done){ const ch = WR.word[WR.li]; $('#wr-hint').textContent = ch + ': ' + wrSay(MORSE[ch]); }
+}
+/* a message as dots and dashes, a letter under each group. shown = how many letters are readable (all of them when you wrote it) */
+function wrTape(msg, shown){
+  let n = 0; $('#wr-tape').innerHTML = msg ? msg.split(' ').map(w => '<div class="w">' + w.split('').map(ch => { const k = n++; return '<div class="c" data-k="' + k + '"><span>' + MORSE[ch].split('').map(c => '<i class="' + (c === '-' ? 'a' : 'd') + '"></i>').join('') + '</span><b>' + (k < shown ? ch : '?') + '</b></div>'; }).join('') + '</div>').join('') : '<span class="none">Your dots and dashes appear here.</span>';
+}
+function wrShow(mode){
+  wrStop(); WR.mode = mode; const el = $('#wr'); el.classList.toggle('own', mode === 'own'); el.classList.toggle('in', mode === 'in');
+  const L = mode === 'lesson'; $('#wr-word').hidden = !L; $('#wr-alt').hidden = !L; $('#wr-form').hidden = mode !== 'own'; $('#wr-tape').hidden = L;
+  $('#wr-done').hidden = true; $('#wr-ownbar').hidden = mode !== 'own'; $('#wr-inbar').hidden = mode !== 'in'; $('#wr-how').hidden = false;
+  $('#wr-skip').hidden = !(L && store.get('llv27-wire-done', 0)); $('#wr-count').textContent = '';
+  $('#wr-kick').textContent = mode === 'in' ? 'A message has come down the wire' : 'Next to the Telegram Office';
+  $('#wr-how').textContent = L ? 'Quick tap for a dot · hold for a dash' : 'Tap the key to hear it';
+  if(L){ $('#wr-label').textContent = "This week's word"; $('#wr-lead').textContent = "Before telephones, every telegram left as dots and dashes. Tap this week's word down the wire.";
+    const wk = Math.max(0, ROUNDS.findIndex(r => r.round === PRIZE.round)); WR.word = WIRE_WORDS[wk % WIRE_WORDS.length]; WR.li = 0; WR.si = 0; WR.start = 0; WR.done = false; wrDraw(); }
+  else if(mode === 'own'){ $('#wr-label').textContent = 'Your message in Morse'; $('#wr-lead').textContent = 'Write a few words. They leave as dots and dashes, and whoever receives them has to decode them.';
+    if(!$('#wr-from').value) $('#wr-from').value = state.from || ''; wrOwn(); }
+  else { WR.decoded = false; $('#wr-label').textContent = 'From ' + tc(WR.inb.from); $('#wr-lead').textContent = tc(WR.inb.from) + ' has sent you a message in Morse. Work it out, or let the operator decode it.';
+    $('#wr-decode').hidden = false; $('#wr-reply').hidden = true; wrTape(WR.inb.m, 0); $('#wr-hint').textContent = 'A short mark is a dot. A long mark is a dash.'; }
+}
+function wrOwn(){ const m = wrClean($('#wr-msg').value); if($('#wr-msg').value !== m) $('#wr-msg').value = m; wrTape(m.trim(), 99); $('#wr-hint').textContent = m.trim() ? '' : 'Letters and numbers, up to fourteen.'; $('#wr-count').textContent = m.trim() ? m.replace(/ /g, '').length + ' letters' : ''; }
+function wrInit(){ wrShow(WR.inb && !WR.inbSeen ? 'in' : 'lesson'); }
+function wrStop(){ wrTone(false); clearTimeout(WR.long); WR.timers.forEach(clearTimeout); WR.timers = []; WR.playing = false; const k = $('#wr-key'); if(k) k.classList.remove('down', 'long'); WR.t0 = 0; document.querySelectorAll('.wr-tape .c.hit').forEach(c => c.classList.remove('hit')); }
+/* the key sends a whole message by itself: each letter lights as it goes */
+function wrPlay(msg, each, end){
+  wrStop(); if(!msg) return; audio(); WR.playing = true; const k = $('#wr-key'); let at = 120, n = 0; const later = (f, ms) => WR.timers.push(setTimeout(f, ms));
+  msg.split('').forEach(ch => { if(ch === ' '){ at += UNIT * 4; return; } const idx = n++;
+    later(() => { document.querySelectorAll('.wr-tape .c.hit').forEach(c => c.classList.remove('hit')); const c = document.querySelector('.wr-tape .c[data-k="' + idx + '"]'); if(c) c.classList.add('hit'); each && each(idx, ch); }, at);
+    MORSE[ch].split('').forEach(s => { const len = UNIT * (s === '.' ? 1 : 3); later(() => { wrTone(true); k.classList.add('down'); }, at); later(() => { wrTone(false); k.classList.remove('down'); }, at + len); at += len + UNIT; });
+    at += UNIT * 2; });
+  later(() => { WR.playing = false; document.querySelectorAll('.wr-tape .c.hit').forEach(c => c.classList.remove('hit')); end && end(); }, at + 100);
+}
+function wrSym(sym){
+  if(WR.done) return; if(!WR.start) WR.start = performance.now();
+  const ch = WR.word[WR.li], code = MORSE[ch]; try{ navigator.vibrate && navigator.vibrate(sym === '.' ? 12 : 45); }catch(e){}
+  if(code[WR.si] !== sym){
+    WR.si = 0; wrDraw(); const el = document.querySelectorAll('.wr-l')[WR.li]; if(el){ el.classList.add('bad'); }
+    $('#wr-hint').textContent = 'That was a ' + (sym === '.' ? 'dot' : 'dash') + '. ' + ch + ' is ' + wrSay(code) + '. Start the letter again.'; return; }
+  WR.si++;
+  if(WR.si === code.length){ WR.li++; WR.si = 0; play('key' + (1 + WR.li % 2), .5); if(WR.li === WR.word.length){ wrDone(); return; } }
+  wrDraw();
+}
+function wrDone(){
+  WR.done = true; wrDraw(); earn('wire'); store.set('llv27-wire-done', 1); drawLabels(); setTimeout(() => play('bell', .5), 250);
+  const secs = Math.max(1, Math.round((performance.now() - WR.start) / 1000));
+  $('#wr-hint').textContent = WR.word.split('').map(c => MORSE[c].replace(/\./g, '\u00b7').replace(/-/g, '\u2013')).join('   ');
+  $('#wr-sent').textContent = WR.word.split('').join(' '); $('#wr-time').textContent = 'Your word in Morse, sent in ' + secs + (secs === 1 ? ' second.' : ' seconds.') + (RN.state === 'open' ? ' That earns a ticket for this week\'s draw.' : '');
+  $('#wr-alt').hidden = true; $('#wr-how').hidden = true; $('#wr-skip').hidden = true; setTimeout(() => { if(WR.done && WR.mode === 'lesson') $('#wr-done').hidden = false; }, 700);
+}
+function wrDecode(){
+  if(WR.playing) return; let seen = WR.decoded ? 99 : 0;
+  wrPlay(WR.inb.m, (i, ch) => { if(WR.decoded) return; const b = document.querySelector('.wr-tape .c[data-k="' + i + '"] b'); if(b) b.textContent = ch; },
+    () => { WR.decoded = true; WR.inbSeen = true; $('#wr-hint').textContent = WR.inb.m; $('#wr-decode').hidden = true; $('#wr-reply').hidden = false; play('bell', .45); });
+}
+/* the coded slip as a picture: the dots and dashes, and the alphabet to decode them by hand */
+async function wrSave(msg, from){
+  try{ await document.fonts.ready; }catch(x){}
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  g.fillStyle = '#2A130A'; g.fillRect(0, 0, W, H); g.fillStyle = '#F1E6CB'; g.fillRect(70, 70, W - 140, H - 140);
+  g.strokeStyle = '#C9A45C'; g.lineWidth = 3; g.strokeRect(96, 96, W - 192, H - 192); g.lineWidth = 1; g.strokeRect(108, 108, W - 216, H - 216);
+  const logo = new Image(); logo.src = 'assets/llv-logo-orange.png'; try{ await logo.decode(); const lw = 300, lh = lw * logo.naturalHeight / logo.naturalWidth; g.drawImage(logo, (W - lw) / 2, 170, lw, lh); }catch(x){}
+  const sp = v => { try{ g.letterSpacing = v; }catch(x){} };
+  g.textAlign = 'center'; g.fillStyle = '#8A6A3C'; g.font = '500 28px Poppins, sans-serif'; sp('11px'); g.fillText('A MESSAGE IN MORSE', W / 2 + 5, 372);
+  sp('0px'); g.fillStyle = '#2B1A12'; g.font = "italic 44px 'Cormorant Garamond', Georgia, serif"; g.fillText('From ' + tc(from) + ', sent down the wire', W / 2, 438);
+  g.fillStyle = '#C9A45C'; g.fillRect(W / 2 - 60, 478, 120, 2);
+  /* the marks, drawn as shapes so they look the same on every phone */
+  const mark = (code, x, y, u, col) => { g.fillStyle = col; let cx = x; code.split('').forEach(s => { const w = s === '.' ? u : u * 3; g.beginPath(); if(g.roundRect) g.roundRect(cx, y, w, u, u / 2); else g.rect(cx, y, w, u); g.fill(); cx += w + u * .7; }); return cx - x - u * .7; };
+  const width = (code, u) => code.split('').reduce((n, s) => n + (s === '.' ? u : u * 3) + u * .7, 0) - u * .7;
+  const words = msg.split(' '), u = 16, gap = 34; let y = 560;
+  words.forEach(w => { const ws = w.split('').map(ch => width(MORSE[ch], u)); let rows = [[]], rw = 0;
+    ws.forEach((x, i) => { if(rw + x > W - 300 && rows[rows.length - 1].length){ rows.push([]); rw = 0; } rows[rows.length - 1].push(i); rw += x + gap; });
+    rows.forEach(r => { const total = r.reduce((n, i) => n + ws[i] + gap, 0) - gap; let x = (W - total) / 2; r.forEach(i => { mark(MORSE[w[i]], x, y, u, '#2B1A12'); x += ws[i] + gap; }); y += 62; }); y += 26; });
+  /* the alphabet */
+  const AY = Math.max(y + 30, 900); g.fillStyle = '#8A6A3C'; g.font = '500 22px Poppins, sans-serif'; sp('9px'); g.fillText('DECODE IT BY HAND', W / 2 + 4, AY);
+  sp('0px'); const keys = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''), cols = 7, cw = (W - 300) / cols;
+  keys.forEach((ch, i) => { const x = 150 + (i % cols) * cw, yy = AY + 56 + Math.floor(i / cols) * 54; g.textAlign = 'left'; g.fillStyle = '#2B1A12'; g.font = "30px 'Special Elite', 'Courier New', monospace"; g.fillText(ch, x, yy); mark(MORSE[ch], x + 32, yy - 14, 5.5, '#8A6A3C'); });
+  g.textAlign = 'center'; g.fillStyle = '#5A4630'; g.font = "italic 34px 'Cormorant Garamond', Georgia, serif"; g.fillText('The Voyage Home · Chinese New Year 2027', W / 2, H - 150);
+  c.toBlob(async b => { if(!b) return; const f = new File([b], 'la-levain-morse.png', {type:'image/png'});
+    try{ if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f]}); return; } }catch(x){ if(x && x.name === 'AbortError') return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f.name; document.body.appendChild(a); a.click(); a.parentNode.removeChild(a); }, 'image/png');
+  window.lastSlip = c;
+}
+function wrCheck(){
+  const m = wrMsg(), from = cleanName($('#wr-from').value).trim();
+  if(!m){ $('#wr-hint').textContent = 'Write a word or two first.'; $('#wr-msg').focus(); return null; }
+  if(BLOCK.test(m) || BLOCK.test(from)){ $('#wr-hint').textContent = 'The operator has read that and declines to send it.'; return null; }
+  return {m, from: from || 'A FRIEND'};
+}
+(function(){
+  const k = $('#wr-key'); if(!k) return;
+  const down = e => { if(WR.mode !== 'lesson'){ if(WR.playing){ wrStop(); return; } if(WR.mode === 'in') wrDecode(); else wrPlay(wrMsg()); return; }
+    if(WR.done || WR.t0) return; audio(); if(e && e.clientX != null){ const r = k.getBoundingClientRect(); k.style.setProperty('--x', (e.clientX - r.left) + 'px'); k.style.setProperty('--y', (e.clientY - r.top) + 'px'); }
+    WR.t0 = performance.now(); k.classList.add('down'); wrTone(true); WR.long = setTimeout(() => k.classList.add('long'), DASH_MS); };
+  const up = () => { if(WR.mode !== 'lesson' || !WR.t0) return; const d = performance.now() - WR.t0; wrTone(false); clearTimeout(WR.long); k.classList.remove('down', 'long'); WR.t0 = 0; wrSym(d < DASH_MS ? '.' : '-'); };
+  k.addEventListener('pointerdown', e => { e.preventDefault(); try{ k.setPointerCapture(e.pointerId); }catch(x){} down(e); });
+  k.addEventListener('pointerup', up); k.addEventListener('pointercancel', up);
+  k.addEventListener('contextmenu', e => e.preventDefault());
+  k.addEventListener('keydown', e => { if((e.key === ' ' || e.key === 'Enter') && !e.repeat){ e.preventDefault(); down(); } });
+  k.addEventListener('keyup', e => { if(e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); up(); } });
+  const beep = ms => { audio(); wrTone(true); setTimeout(() => wrTone(false), ms); };
+  $('#wr-dot').onclick = () => { beep(90); wrSym('.'); }; $('#wr-dash').onclick = () => { beep(280); wrSym('-'); };
+  $('#wr-again').onclick = () => wrShow('lesson'); $('#wr-back').onclick = () => wrShow('lesson'); $('#wr-learn').onclick = () => { WR.inbSeen = true; wrShow('lesson'); };
+  $('#wr-own').onclick = $('#wr-skipb').onclick = $('#wr-reply').onclick = () => { WR.inbSeen = true; wrShow('own'); };
+  $('#wr-msg').addEventListener('input', () => { wrStop(); wrOwn(); });
+  $('#wr-from').addEventListener('input', () => { const v = cleanName($('#wr-from').value); if($('#wr-from').value !== v) $('#wr-from').value = v; });
+  $('#wr-decode').onclick = () => { audio(); wrDecode(); };
+  $('#wr-send').onclick = () => { const o = wrCheck(); if(!o) return; audio();
+    shareOut({kick:'In dots and dashes', title:'Send The Code', text:'A MESSAGE IN MORSE FROM ' + o.from + ' STOP DECODE IT STOP', url:SITE_URL + '?w=' + enc({m:o.m, b:o.from}) + '#wire'}); };
+  $('#wr-save').onclick = () => { const o = wrCheck(); if(o) wrSave(o.m, o.from); };
+  /* a coded message arriving by link */
+  const raw = QP.get('w') || HP.get('w'); if(raw){ const o = dec(raw); let m = o && typeof o.m === 'string' ? wrClean(o.m).trim() : '';
+    if(m){ if(BLOCK.test(m)) m = 'WITHHELD'; let from = cleanName(String(o.b || '')).trim(); if(!from || BLOCK.test(from)) from = 'A FRIEND'; WR.inb = {m, from};
+      if(location.hash !== '#wire') history.replaceState(null, '', location.pathname + location.search + '#wire'); } }
+})();
+addEventListener('hashchange', route);
+tins(); starts(); dining(); $('#text').value = state.text; count(); $('#skip').onclick = skipFilm; route();
+</script>
+</body>
+</html>
