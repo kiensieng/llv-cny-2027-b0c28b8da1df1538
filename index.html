@@ -270,7 +270,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 .made{font-family:var(--font-body);font-size:7.5px;font-weight:500;letter-spacing:.36em;margin-top:0;color:var(--print)}
 .acts{gap:0;margin-top:22px;text-align:center}
 .acts>.btn{max-width:330px;margin:0 auto}
-.links{display:flex;justify-content:center;gap:34px;margin:22px 0 24px}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 30px;margin:22px 0 24px}
 .links .btn.line{width:auto;background:none;border:0;border-bottom:1px solid var(--gold);-webkit-backdrop-filter:none;backdrop-filter:none;padding:4px 0 6px;font-size:10px;letter-spacing:.28em;color:#F3E3C2;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .prize{text-align:left;font-size:17px;font-weight:500}
 .prize b{font-size:9.5px;letter-spacing:.26em}
@@ -573,6 +573,21 @@ body.car .pass{display:block}
 @media (max-height:700px){.lg-play{padding-top:86px}}
 @media (prefers-reduced-motion:reduce){.pass i,.pano i{animation:none!important}}
 .route a{letter-spacing:.15em;font-size:7.5px}
+.tinhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.tinhead .swipe{color:var(--orange);white-space:nowrap}
+.tinwrap{position:relative;margin:0 -20px}
+.tinwrap .tins{margin:0;scroll-padding:0 20px}
+.tinwrap::after,.tinwrap::before{content:"";position:absolute;top:0;bottom:14px;width:54px;pointer-events:none;opacity:0;transition:opacity .3s;z-index:1}
+.tinwrap::after{right:0;background:linear-gradient(90deg,rgba(239,230,208,0),rgba(239,230,208,.96))}
+.tinwrap::before{left:0;background:linear-gradient(270deg,rgba(239,230,208,0),rgba(239,230,208,.96))}
+.tinwrap.more::after,.tinwrap.less::before{opacity:1}
+.tinarr{position:absolute;top:50%;margin-top:-26px;width:38px;height:38px;border-radius:50%;background:var(--orange);border:1px solid rgba(255,240,210,.7);box-shadow:0 4px 12px rgba(40,15,5,.4);z-index:2;display:grid;place-items:center}
+.tinarr[hidden]{display:none}
+.tinarr::before{content:"";width:9px;height:9px;border:solid #FFF6E4;border-width:2px 2px 0 0;transform:translateX(-2px) rotate(45deg)}
+.tinarr.prev::before{transform:translateX(2px) rotate(-135deg)}
+.tinarr.next{right:8px;animation:tinnudge 1.8s ease-in-out infinite}.tinarr.prev{left:8px}
+@keyframes tinnudge{0%,60%,100%{transform:none}30%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.tinarr.next{animation:none}}
 .walks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px}
 .walks .walk{margin:0}
 .walks .walk[hidden]{display:none}
@@ -588,7 +603,12 @@ body.car .pass{display:block}
 /* ---------- The Wire Room: tap a word in Morse on a real key ---------- */
 .route{grid-template-columns:repeat(6,1fr)}
 .route a{letter-spacing:.1em;font-size:7px}
-@media (max-width:375px){.route{padding-left:4px;padding-right:4px}.route a{letter-spacing:.05em;font-size:6.6px;white-space:nowrap}}
+@media (max-width:375px){.route{padding-left:4px;padding-right:4px}}
+/* 21 Dec: the stop names were too small to read. Two short lines each, larger and brighter. */
+.route{padding-bottom:16px;background:linear-gradient(180deg,rgba(16,7,4,.97) 0,rgba(16,7,4,.97) 84%,rgba(16,7,4,0))}
+.route a{font-size:9.5px;letter-spacing:.06em;line-height:1.28;font-weight:600;color:rgba(240,221,184,.74);padding-top:17px}
+.route a span{display:block}
+@media (max-width:375px){.route a{font-size:9px;letter-spacing:.04em}}
 .wr{display:flex;flex-direction:column;min-height:calc(100dvh - 80px);background:#170a05}
 .wr-top{padding:16px 26px 12px}
 .wr-top h2{font-family:var(--font-display);font-weight:300;font-size:29px;letter-spacing:.08em;line-height:1.1;text-transform:uppercase;margin-top:2px}
@@ -670,7 +690,7 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
 <div class="grain" aria-hidden="true"></div>
 <div class="doors" id="doors" aria-hidden="true"><i class="l"></i><i class="r"></i><span class="plaque"><small>Next carriage</small><b id="door-n"></b></span></div>
 <nav class="route" id="route" aria-label="Carriages of the train">
-  <a href="#" data-c="cover"><i></i>Window Seat</a><a href="#dining" data-c="dining"><i></i>Dining Car</a><a href="#write" data-c="write"><i></i>Telegrams</a><a href="#wire" data-c="wire"><i></i>Wire Room</a><a href="#luggage" data-c="luggage"><i></i>Luggage</a><a href="#enter" data-c="enter"><i></i>The Draw</a>
+  <a href="#" data-c="cover"><i></i><span>Window</span><span>Seat</span></a><a href="#dining" data-c="dining"><i></i><span>Dining</span><span>Car</span></a><a href="#write" data-c="write"><i></i>Telegrams</a><a href="#wire" data-c="wire"><i></i><span>Wire</span><span>Room</span></a><a href="#luggage" data-c="luggage"><i></i>Luggage</a><a href="#enter" data-c="enter"><i></i><span>The</span><span>Draw</span></a>
 </nav>
 <div class="pass" aria-hidden="true"><i></i></div>
 <button class="snd" id="sound" aria-label="Turn the sound off" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.6L12 5.6v12.8l-4.4-3.9H4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M15.6 9.6l4.8 4.8M20.4 9.6l-4.8 4.8"/></svg></button>
@@ -688,7 +708,7 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
     <span class="hair"></span>
     <p id="cv-p">Send someone a telegram from the train. There's a tin of our cookies enclosed. It's imaginary. For now.</p>
     <button class="btn" id="go-write"><span id="cv-b">Write A Telegram</span><i></i></button>
-    <div class="walks"><a class="walk" id="cv-walk" href="#dining">Walk Down The Train</a><a class="walk" id="cv-draw" href="#enter">This Week's Draw</a></div>
+    <div class="walks"><a class="walk" id="cv-walk" href="#dining">Walk Down The Train</a><a class="walk" id="cv-draw" href="#enter">This Week's Draw</a><a class="walk" id="cv-again" href="#" hidden>Read It Again</a></div>
     <p class="fine" id="cv-f">Takes under a minute. Some telegrams come true.</p>
   </div>
 </section>
@@ -723,8 +743,8 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
 
     <button type="button" class="typed" id="t-tin" data-go="3" hidden><span class="printed">Enclosed</span><span id="tv-tin"></span><u>change</u></button>
     <div class="sec" id="s-tin" hidden>
-      <span class="printed">Enclose one tin of</span>
-      <div class="tins" id="tins"></div>
+      <div class="tinhead"><span class="printed">Enclose one tin of</span><span class="printed swipe" id="tin-count"></span></div>
+      <div class="tinwrap" id="tinwrap"><div class="tins" id="tins"></div><button type="button" class="tinarr prev" id="tin-prev" aria-label="Earlier cookies" hidden></button><button type="button" class="tinarr next" id="tin-next" aria-label="More cookies"></button></div>
       <p class="flav" id="flav"></p>
     </div>
 
@@ -772,7 +792,7 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
     </div>
     <div class="acts" id="acts">
       <button class="btn" id="act-main"><span id="act-main-t"></span><i></i></button>
-      <div class="links"><button class="btn line" id="act-a"></button><a class="btn line" id="act-b"></a></div>
+      <div class="links"><button class="btn line" id="act-a"></button><a class="btn line" id="act-b"></a><a class="btn line" id="act-home" href="#">Home</a></div>
       <a class="prize" id="act-prize" href="#enter"><img id="prize-img" alt=""><div id="prize-text"></div></a>
       <p class="note" id="note"></p>
     </div>
@@ -1038,6 +1058,11 @@ function tins(){
     el.appendChild(b);
   });
   $('#flav').textContent = cookie().flav;
+  const wrap = $('#tinwrap'), step = () => (el.querySelector('.tin').offsetWidth + 14) * 2;
+  const sync = () => { const max = el.scrollWidth - el.clientWidth, x = el.scrollLeft, more = x < max - 6, less = x > 30; wrap.classList.toggle('more', more); wrap.classList.toggle('less', less); $('#tin-next').hidden = !more; $('#tin-prev').hidden = !less;
+    $('#tin-count').textContent = more ? 'Swipe for all ' + COOKIES.length : COOKIES.length + ' of ' + COOKIES.length + ' shown'; };
+  el.addEventListener('scroll', sync, {passive:true}); addEventListener('resize', sync); window.tinSync = sync; sync();
+  $('#tin-next').onclick = () => el.scrollBy({left:step(), behavior:'smooth'}); $('#tin-prev').onclick = () => el.scrollBy({left:-step(), behavior:'smooth'});
 }
 function starts(){
   const el = $('#starts'); el.innerHTML = '';
@@ -1069,7 +1094,7 @@ function setStep(n, quiet){
   $('#tv-to').textContent = state.to || 'YOU'; $('#tv-from').textContent = state.from || 'A FRIEND'; $('#tv-tin').textContent = cookie().name.replace(/ Cookies/,'');
   $('#t-to').hidden = step <= 1; $('#s-to').hidden = step !== 1;
   $('#t-from').hidden = step <= 2; $('#s-from').hidden = step !== 2;
-  $('#t-tin').hidden = step <= 3; $('#s-tin').hidden = step !== 3;
+  $('#t-tin').hidden = step <= 3; $('#s-tin').hidden = step !== 3; if(step === 3 && window.tinSync) requestAnimationFrame(tinSync);
   $('#s-msg').hidden = step !== 4; $('#warn').textContent = ''; if(step === 4) grow();
   const cur = [null,'#s-to','#s-from','#s-tin','#s-msg'][step]; $(cur).classList.remove('stepin'); void $(cur).offsetWidth; $(cur).classList.add('stepin');
   $('#ask-q').classList.remove('stepin'); void $('#ask-q').offsetWidth; $('#ask-q').classList.add('stepin');
@@ -1240,9 +1265,8 @@ function actions(c){
   const m = $('#act-main'), a = $('#act-a'), b = $('#act-b'), shop = SHOP + c.slug;
   $('#prize-img').src = PRIZE.img; $('#prize-img').alt = PRIZE.name; b.removeAttribute('target'); b.removeAttribute('rel');
   if(view === 'in'){
-    $('#act-main-t').textContent = 'Demand The Real Thing';
-    m.onclick = () => shareOut({kick:'Your reply, ready to send', title:'Demand The Real Thing', text:REPLY, url:shop});
-    a.textContent = 'Send One Back'; a.onclick = sendBack;
+    $('#act-main-t').textContent = tele.from && tele.from !== 'A FRIEND' ? 'Reply To ' + tc(tele.from) : 'Send A Reply'; m.onclick = sendBack;
+    a.textContent = 'Demand The Real Thing'; a.onclick = () => shareOut({kick:'Your reply, ready to send', title:'Demand The Real Thing', text:REPLY, url:shop});
     b.textContent = 'Walk The Train'; b.href = '#dining';
     $('#prize-text').innerHTML = PRIZE.line + ' <b>' + PRIZE.name + '</b>';
     $('#note').textContent = 'The tin is imaginary. The cookies are real: tap the photograph to see them.';
@@ -1260,10 +1284,7 @@ function actions(c){
     $('#note').textContent = 'A preview of what ' + (tele.to === 'YOU' ? 'they' : tc(tele.to)) + ' will see when the link is opened.';
   }
 }
-function sendBack(){
-  state.to = tele.from === 'A FRIEND' ? '' : tele.from; state.from = tele.to === 'YOU' ? '' : tele.to;
-  $('#to').value = state.to; $('#from').value = state.from; step = state.to ? (state.from ? 3 : 2) : 1; reset(); nav('write');
-}
+function sendBack(){ replyTo(tele); }
 
 /* ---------- sending: the phone's own share sheet first, then WhatsApp or a copied link ---------- */
 const coarse = () => matchMedia('(pointer:coarse)').matches;
@@ -1300,7 +1321,7 @@ function send(d){
   shareOut({kick:'Down the wire', title:'Send Telegram', text:'A TELEGRAM FOR ' + d.to + ' STOP FROM ' + d.from + ' STOP OPEN IT HERE STOP', url:linkFor(d), next:'See Your Receipt', done:() => dispatched(d)});
 }
 function dispatched(d){
-  lastSent = d; const all = store.get('llv27-sent', []); const raw = linkFor(d).split('?t=')[1]; if(!all.includes(raw)){ all.push(raw); store.set('llv27-sent', all.slice(-40)); }
+  lastSent = d; if(inbound && !own) store.set('llv27-replied-' + inbound.raw, 1); const all = store.get('llv27-sent', []); const raw = linkFor(d).split('?t=')[1]; if(!all.includes(raw)){ all.push(raw); store.set('llv27-sent', all.slice(-40)); }
   earn('telegram'); nav('sent');
 }
 function sentInit(){
@@ -1498,7 +1519,10 @@ const skipFilm = () => { timers.forEach(clearTimeout); timers = []; train(false)
   $('#cap').classList.remove('show'); $('#env').classList.remove('in','open'); $('#env').classList.add('gone'); $('#slide').classList.add('up'); $('#arrive').classList.add('lift'); later(type, 500); };
 
 /* ---------- wiring ---------- */
-$('#go-write').onclick = () => { audio(); if(inbound && !inboundSeen){ inboundSeen = true; arrive(inbound, own ? 'own' : 'in'); } else nav('write'); };
+/* someone who came in on a telegram keeps it: home offers a reply, and the telegram can be read again */
+const replyTo = d => { state.to = d.from === 'A FRIEND' ? '' : d.from; state.from = d.to === 'YOU' ? '' : d.to; $('#to').value = state.to; $('#from').value = state.from; step = state.to ? (state.from ? 3 : 2) : 1; reset(); nav('write'); };
+$('#go-write').onclick = () => { audio(); if(inbound && !inboundSeen){ inboundSeen = true; arrive(inbound, own ? 'own' : 'in'); } else if(inbound && !own && !store.get('llv27-replied-' + inbound.raw, 0)) replyTo(inbound); else nav('write'); };
+$('#cv-again').onclick = e => { e.preventDefault(); audio(); if(inbound) arrive(inbound, own ? 'own' : 'in'); };
 $('#preview').onclick = () => { audio(); if(ready()) arrive(mine(), 'preview'); };
 addEventListener('pointerdown', audio, {once:true});
 $('#next').onclick = next;
@@ -1538,11 +1562,12 @@ const own = !!inbound && store.get('llv27-sent', []).includes(inbound.raw);
   LG.dare = {score:+g.split('-')[0], cases:+g.split('-')[1], name};
   if(!location.hash || HP.get('g')) history.replaceState(null, '', location.pathname + location.search + '#luggage'); })();
 function coverText(){
-  const inb = inbound && !inboundSeen;
+  const inb = inbound && !inboundSeen, got = inbound && inboundSeen && !own && !store.get('llv27-replied-' + inbound.raw, 0), who = got && inbound.from !== 'A FRIEND' ? tc(inbound.from) : '';
+  $('#cv-again').hidden = !(inbound && inboundSeen);
   $('#cv-k').textContent = inb ? 'A telegram has arrived' : 'The Voyage Home';
   $('#cv-h').textContent = inb ? 'For ' + tc(inbound.to) : 'The Telegram Office'; $('#cv-h').classList.toggle('name', !!inb);
-  $('#cv-p').textContent = inb ? 'Sent down the wire by ' + tc(inbound.from) + ', with something enclosed.' : "Send someone a telegram from the train. There's a tin of our cookies enclosed. It's imaginary. For now.";
-  $('#cv-b').textContent = inb ? 'Receive Telegram' : 'Write A Telegram'; $('#cv-walk').hidden = !!inb; $('#cv-draw').hidden = !!inb;
+  $('#cv-p').textContent = inb ? 'Sent down the wire by ' + tc(inbound.from) + ', with something enclosed.' : got ? (who || 'Someone') + " sent you a telegram. Write one back from the train, with a tin of our cookies enclosed. It's imaginary. For now." : "Send someone a telegram from the train. There's a tin of our cookies enclosed. It's imaginary. For now.";
+  $('#cv-b').textContent = inb ? 'Receive Telegram' : got ? (who ? 'Reply To ' + who : 'Send A Reply') : 'Write A Telegram'; $('#cv-walk').hidden = !!inb; $('#cv-draw').hidden = !!inb;
   $('#cv-f').textContent = inb ? 'Best with the sound on.' : 'Takes under a minute. Some telegrams come true.';
 }
 const ROUTES = {'':'cover', dining:'dining', write:'write', wire:'wire', luggage:'luggage', sent:'sent', enter:'enter', terms:'terms'};
