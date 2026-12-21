@@ -506,7 +506,14 @@ button.prize,a.prize{width:100%;text-decoration:none;cursor:pointer}
 .realone b{display:block;font-style:normal;font-family:var(--font-body);font-weight:500;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-top:6px;border-bottom:1px solid var(--gold);width:max-content;margin-left:auto;margin-right:auto;padding-bottom:4px}
 @media (max-height:700px){.lg-play{padding-top:52px;gap:7px}.lg-ticket{padding:11px 16px 9px}.jar img{width:min(18vw,70px);height:min(18vw,70px)}.jar span{margin-top:6px;min-height:20px}.lg-shelf{padding:9px 6px 4px;gap:7px 8px}.lg-hint{font-size:14px}}
 @media (prefers-reduced-motion:reduce){.doors i,.lg-case,.lg-case .lid,.fly{transition:none!important}.sheet .sheetpaper{animation:none}}
-.enc{text-decoration:none;color:inherit}
+.enc{text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
+.enc .see{display:inline-flex;align-items:center;gap:9px;margin-top:11px;padding:8px 12px 8px 13px;border:1px solid var(--orange);color:var(--orange);font-family:var(--font-body);font-size:9px;font-weight:600;letter-spacing:.16em;line-height:1;text-transform:uppercase;white-space:nowrap;transition:background .2s,color .2s}
+.enc .see i{width:14px;height:8px;background:currentColor;clip-path:polygon(0 42%,72% 42%,72% 0,100% 50%,72% 100%,72% 58%,0 58%);transition:transform .2s}
+.enc:hover .see,.enc:active .see{background:var(--orange);color:#FFFDF8}.enc:active .see i{transform:translateX(3px)}
+.enc .ph{position:relative}.enc .tap{position:absolute;right:9px;top:9px;width:20px;height:20px;border-radius:50%;background:var(--orange);box-shadow:0 1px 4px rgba(60,30,10,.4)}
+.enc .tap::after{content:"";position:absolute;inset:6px 5px 6px 6px;background:#FFFDF8;clip-path:polygon(0 38%,60% 38%,60% 0,100% 50%,60% 100%,60% 62%,0 62%);transform:rotate(-45deg)}
+.enc.show .ph{animation:encnudge 2.6s ease-in-out 1.2s 2}@keyframes encnudge{0%,100%{transform:none}12%{transform:translateY(-4px) rotate(-1.5deg)}24%{transform:none}}
+@media (prefers-reduced-motion:reduce){.enc.show .ph{animation:none}}
 .lg-top .clock.late b{color:#FF9A6A}
 /* ----- pass 2: the case reads as the real luggage, the clock as a line being used up ----- */
 .lg-case{background:linear-gradient(150deg,#F7924A 0,#EC6A22 42%,#CF5215 100%);box-shadow:0 3px 0 #96380b,0 22px 34px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,226,180,.5),inset 0 0 26px rgba(120,40,0,.35);padding:7%}
@@ -662,6 +669,8 @@ body.car .pass{display:block}
 .wr-tape .c span{display:flex;justify-content:center;align-items:center;gap:3px;height:10px}
 .wr-tape .c i{display:block;height:5px;width:5px;border-radius:3px;background:var(--ink)}
 .wr-tape .c i.a{width:13px}
+.wr-tape .c i.on{background:var(--orange)}.wr-tape .c.ok b{color:var(--orange)}.wr-tape .c.wait{opacity:.5}
+.wr-tape .c.now{outline:1px solid var(--gold);outline-offset:5px;background:rgba(255,255,255,.4)}.wr-tape .c.bad{animation:wrbad .35s}
 .wr-tape .c b{display:block;margin-top:4px;font-family:var(--font-type);font-weight:400;font-size:15px;line-height:1;color:var(--print)}
 .wr-tape .c.hit i{background:var(--orange)}.wr-tape .c.hit b{color:var(--orange)}
 .wr-tape .none{font-family:var(--font-print);font-style:italic;font-size:15px;color:var(--print)}
@@ -673,6 +682,7 @@ body.car .pass{display:block}
 .wr-done .plink{margin-top:0}
 .wr-skip{position:absolute;left:0;right:0;top:34px;z-index:3;text-align:center}
 .wr.own .wr-how,.wr.in .wr-how{bottom:auto;top:40px}
+.wr.in .wr-how{top:30px}#wr-op{top:54px}#wr-op .plink{font-size:14.5px;text-shadow:0 1px 6px rgba(20,8,4,.9)}
 @media (max-height:700px){.wr-bar{padding:40px 26px 12px}.wr-bar .btn{padding-top:15px;padding-bottom:14px}.wr-links{margin-top:10px}.wr-form input{font-size:17px}}
 /* the sound button, on every screen */
 .snd{position:fixed;z-index:40;right:max(14px,calc(50vw - 240px + 14px));top:calc(66px + env(safe-area-inset-top));width:34px;height:34px;border-radius:50%;display:grid;place-items:center;padding:0;background:rgba(20,8,4,.62);border:1px solid rgba(201,164,92,.55);color:#E9D3A8;cursor:pointer;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
@@ -784,8 +794,8 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
       <div class="tofrom"><div><i>For</i><span id="w-to"></span></div><div><i>From</i><span id="w-from"></span></div></div>
       <div class="strips" id="strips"></div>
       <a class="enc" id="enc" target="_blank" rel="noopener">
-        <div class="ph"><img id="enc-img" alt=""><span class="stamp">Imaginary</span></div>
-        <div class="t"><span id="enc-name"></span><em id="enc-flav"></em></div>
+        <div class="ph"><img id="enc-img" alt=""><b class="tap" aria-hidden="true"></b><span class="stamp">Imaginary</span></div>
+        <div class="t"><span id="enc-name"></span><em id="enc-flav"></em><span class="see">See the real cookies<i aria-hidden="true"></i></span></div>
       </a>
       <div class="foil" aria-hidden="true"></div>
       <div class="made">Handmade in Singapore</div>
@@ -872,6 +882,7 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
       <button class="wr-key" id="wr-key" aria-label="Morse key. Quick tap for a dot, hold for a dash."><img src="assets/telegraph-key.jpg?v=2" alt="" draggable="false"><i class="glow"></i><span class="wr-how" id="wr-how">Quick tap for a dot · hold for a dash</span></button>
       <div class="wr-alt" id="wr-alt"><span>Or use these</span><button id="wr-dot" aria-label="Dot"><i class="d"></i>Dot</button><button id="wr-dash" aria-label="Dash"><i class="a"></i>Dash</button></div>
       <div class="wr-skip" id="wr-skip" hidden><button class="plink" id="wr-skipb">Send your own message in Morse</button></div>
+      <div class="wr-skip" id="wr-op" hidden><button class="plink" id="wr-decode">Stuck? Let the operator decode it</button></div>
       <div class="wr-done" id="wr-done" hidden>
         <span class="kick">Sent down the wire</span><b id="wr-sent"></b><p id="wr-time"></p>
         <button class="btn" id="wr-own"><span>Now Send Your Own</span><i></i></button>
@@ -884,9 +895,8 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
         <div class="wr-links"><button class="plink" id="wr-back">Back to this week's word</button></div>
       </div>
       <div class="wr-bar" id="wr-inbar" hidden>
-        <button class="btn" id="wr-decode"><span>Decode It</span><i></i></button>
-        <button class="btn line" id="wr-reply" hidden>Send One Back</button>
-        <div class="wr-links"><button class="plink" id="wr-learn">Learn to tap it yourself</button></div>
+        <button class="btn" id="wr-reply"><span>Send One Back</span><i></i></button>
+        <div class="wr-links"><button class="plink" id="wr-learn">Tap this week's word</button></div>
       </div>
     </div>
   </div>
@@ -1023,7 +1033,7 @@ const TERMS = [
   'La Levain reserves the right to amend or interpret the giveaway and these terms.',
   'Each entry needs a name, a Singapore mobile number and an email. They are used to run this draw, to keep it to one ticket per person each week, and to reach the winner. They are used for La Levain news only if you tick that box.'
 ];
-const REPLY = 'RECEIVED YOUR IMAGINARY COOKIES STOP VERY FILLING STOP KINDLY SEND REAL ONES STOP';
+const REPLY = 'Received your imaginary cookies. Very filling. Kindly send real ones.';
 const FRONT = ['chicken-rice','cereal-prawn'];
 /* marks as printed in the CNY 2027 brochure */
 const MARK = {'chicken-rice':'New','cereal-prawn':'New','oolong':'New','lime-berry':'New','choc-almond':'New','pineapple':'Signature','osmanthus-pineapple':'Signature','dark-cocoa':'Signature','pistachio':'Signature','orange-macadamia':'Signature'};   /* the two at the front table of the dining car */
@@ -1269,7 +1279,7 @@ function actions(c){
     a.textContent = 'Demand The Real Thing'; a.onclick = () => shareOut({kick:'Your reply, ready to send', title:'Demand The Real Thing', text:REPLY, url:shop});
     b.textContent = 'Walk The Train'; b.href = '#dining';
     $('#prize-text').innerHTML = PRIZE.line + ' <b>' + PRIZE.name + '</b>';
-    $('#note').textContent = 'The tin is imaginary. The cookies are real: tap the photograph to see them.';
+    $('#note').textContent = 'The tin is imaginary. The cookies are real: tap See The Real Cookies.';
   }else if(view === 'own'){
     $('#act-main-t').textContent = 'Make It Real'; m.onclick = () => window.open(shop, '_blank', 'noopener');
     a.textContent = 'Send Another'; a.onclick = () => { reset(); nav('write'); };
@@ -1318,7 +1328,7 @@ $('#sh-x').onclick = () => { sheetDone = null; closeSheet(); };
 $('#sh-next').onclick = closeSheet;
 $('#sheet').addEventListener('click', e => { if(e.target.id === 'sheet') closeSheet(); });
 function send(d){
-  shareOut({kick:'Down the wire', title:'Send Telegram', text:'A TELEGRAM FOR ' + d.to + ' STOP FROM ' + d.from + ' STOP OPEN IT HERE STOP', url:linkFor(d), next:'See Your Receipt', done:() => dispatched(d)});
+  shareOut({kick:'Down the wire', title:'Send Telegram', text:'A telegram for ' + tc(d.to) + ', from ' + tc(d.from) + '. Open it here:', url:linkFor(d), next:'See Your Receipt', done:() => dispatched(d)});
 }
 function dispatched(d){
   lastSent = d; if(inbound && !own) store.set('llv27-replied-' + inbound.raw, 1); const all = store.get('llv27-sent', []); const raw = linkFor(d).split('?t=')[1]; if(!all.includes(raw)){ all.push(raw); store.set('llv27-sent', all.slice(-40)); }
@@ -1493,7 +1503,7 @@ $('#lg-start').onclick = lgStart; $('#lg-again').onclick = lgStart;
 $('#lg-name').addEventListener('input', e => { e.target.value = cleanName(e.target.value); });
 $('#lg-share').onclick = () => {
   let name = cleanName($('#lg-name').value).trim(); if(!name || BLOCK.test(name)) name = 'A FRIEND';
-  shareOut({kick:'A challenge, by telegram', title:'Challenge A Friend', text:name + ' PACKED ' + LG.cases + (LG.cases === 1 ? ' CASE' : ' CASES') + ' IN THIRTY SECONDS STOP SCORE ' + LG.score + ' STOP BEAT IT STOP', url:SITE_URL + '?g=' + LG.score + '-' + LG.cases + '&n=' + encodeURIComponent(name)});
+  shareOut({kick:'A challenge, by telegram', title:'Challenge A Friend', text:tc(name) + ' packed ' + LG.cases + (LG.cases === 1 ? ' case' : ' cases') + ' in thirty seconds and scored ' + LG.score + '. Beat it here:', url:SITE_URL + '?g=' + LG.score + '-' + LG.cases + '&n=' + encodeURIComponent(name)});
 };
 
 function type(){
@@ -1604,23 +1614,27 @@ function wrDraw(){
   if(!WR.done){ const ch = WR.word[WR.li]; $('#wr-hint').textContent = ch + ': ' + wrSay(MORSE[ch]); }
 }
 /* a message as dots and dashes, a letter under each group. shown = how many letters are readable (all of them when you wrote it) */
-function wrTape(msg, shown){
-  let n = 0; $('#wr-tape').innerHTML = msg ? msg.split(' ').map(w => '<div class="w">' + w.split('').map(ch => { const k = n++; return '<div class="c" data-k="' + k + '"><span>' + MORSE[ch].split('').map(c => '<i class="' + (c === '-' ? 'a' : 'd') + '"></i>').join('') + '</span><b>' + (k < shown ? ch : '?') + '</b></div>'; }).join('') + '</div>').join('') : '<span class="none">Your dots and dashes appear here.</span>';
+function wrTape(msg, shown, cur, si){
+  let n = 0; $('#wr-tape').innerHTML = msg ? msg.split(' ').map(w => '<div class="w">' + w.split('').map(ch => { const k = n++; return '<div class="c' + (cur == null ? '' : k < shown ? ' ok' : k === cur ? ' now' : ' wait') + '" data-k="' + k + '"><span>' + MORSE[ch].split('').map((c, j) => '<i class="' + (c === '-' ? 'a' : 'd') + (cur != null && (k < shown || (k === cur && j < si)) ? ' on' : '') + '"></i>').join('') + '</span><b>' + (k < shown ? ch : '?') + '</b></div>'; }).join('') + '</div>').join('') : '<span class="none">Your dots and dashes appear here.</span>';
 }
 function wrShow(mode){
   wrStop(); WR.mode = mode; const el = $('#wr'); el.classList.toggle('own', mode === 'own'); el.classList.toggle('in', mode === 'in');
-  const L = mode === 'lesson'; $('#wr-word').hidden = !L; $('#wr-alt').hidden = !L; $('#wr-form').hidden = mode !== 'own'; $('#wr-tape').hidden = L;
-  $('#wr-done').hidden = true; $('#wr-ownbar').hidden = mode !== 'own'; $('#wr-inbar').hidden = mode !== 'in'; $('#wr-how').hidden = false;
+  const L = mode === 'lesson'; $('#wr-word').hidden = !L; $('#wr-alt').hidden = !(L || mode === 'in'); $('#wr-op').hidden = mode !== 'in'; $('#wr-form').hidden = mode !== 'own'; $('#wr-tape').hidden = L;
+  $('#wr-done').hidden = true; $('#wr-ownbar').hidden = mode !== 'own'; $('#wr-inbar').hidden = true; $('#wr-how').hidden = false;
   $('#wr-skip').hidden = !(L && store.get('llv27-wire-done', 0)); $('#wr-count').textContent = '';
   $('#wr-kick').textContent = mode === 'in' ? 'A message has come down the wire' : 'Next to the Telegram Office';
-  $('#wr-how').textContent = L ? 'Quick tap for a dot · hold for a dash' : 'Tap the key to hear it';
+  $('#wr-how').textContent = mode === 'own' ? 'Tap the key to hear it' : 'Quick tap for a dot · hold for a dash';
   if(L){ $('#wr-label').textContent = "This week's word"; $('#wr-lead').textContent = "Before telephones, every telegram left as dots and dashes. Tap this week's word down the wire.";
     const wk = Math.max(0, ROUNDS.findIndex(r => r.round === PRIZE.round)); WR.word = WIRE_WORDS[wk % WIRE_WORDS.length]; WR.li = 0; WR.si = 0; WR.start = 0; WR.done = false; wrDraw(); }
   else if(mode === 'own'){ $('#wr-label').textContent = 'Your message in Morse'; $('#wr-lead').textContent = 'Write a few words. They leave as dots and dashes, and whoever receives them has to decode them.';
     if(!$('#wr-from').value) $('#wr-from').value = state.from || ''; wrOwn(); }
-  else { WR.decoded = false; $('#wr-label').textContent = 'From ' + tc(WR.inb.from); $('#wr-lead').textContent = tc(WR.inb.from) + ' has sent you a message in Morse. Work it out, or let the operator decode it.';
-    $('#wr-decode').hidden = false; $('#wr-reply').hidden = true; wrTape(WR.inb.m, 0); $('#wr-hint').textContent = 'A short mark is a dot. A long mark is a dash.'; }
+  else { WR.decoded = false; $('#wr-label').textContent = 'From ' + tc(WR.inb.from); $('#wr-lead').textContent = tc(WR.inb.from) + ' has sent you a message in Morse. Tap each mark on the key and the letters appear.';
+    WR.li = 0; WR.si = 0; wrInDraw(); }
 }
+/* decoding a received message: copy its marks on the key, one letter at a time, and each letter shows itself */
+const wrIn = () => WR.inb.m.replace(/ /g, '');
+function wrInDraw(){ const L = wrIn(); wrTape(WR.inb.m, WR.li, WR.li, WR.si); $('#wr-count').textContent = 'Letter ' + (WR.li + 1) + ' of ' + L.length; $('#wr-hint').textContent = (WR.li ? 'Next letter: ' : 'First letter: ') + wrSay(MORSE[L[WR.li]]); }
+function wrInDone(){ wrStop(); WR.decoded = true; WR.inbSeen = true; wrTape(WR.inb.m, 99, 99, 0); $('#wr-count').textContent = 'Decoded'; $('#wr-hint').textContent = WR.inb.m; $('#wr-alt').hidden = true; $('#wr-op').hidden = true; $('#wr-how').textContent = 'Tap the key to hear it'; setTimeout(() => play('bell', .45), 200); setTimeout(() => { if(WR.mode === 'in' && WR.decoded) $('#wr-inbar').hidden = false; }, 700); }
 function wrOwn(){ const m = wrClean($('#wr-msg').value); if($('#wr-msg').value !== m) $('#wr-msg').value = m; wrTape(m.trim(), 99); $('#wr-hint').textContent = m.trim() ? '' : 'Letters and numbers, up to fourteen.'; $('#wr-count').textContent = m.trim() ? m.replace(/ /g, '').length + ' letters' : ''; }
 function wrInit(){ wrShow(WR.inb && !WR.inbSeen ? 'in' : 'lesson'); }
 function wrStop(){ wrTone(false); clearTimeout(WR.long); WR.timers.forEach(clearTimeout); WR.timers = []; WR.playing = false; const k = $('#wr-key'); if(k) k.classList.remove('down', 'long'); WR.t0 = 0; document.querySelectorAll('.wr-tape .c.hit').forEach(c => c.classList.remove('hit')); }
@@ -1634,7 +1648,11 @@ function wrPlay(msg, each, end){
   later(() => { WR.playing = false; document.querySelectorAll('.wr-tape .c.hit').forEach(c => c.classList.remove('hit')); end && end(); }, at + 100);
 }
 function wrSym(sym){
-  if(WR.done) return; if(!WR.start) WR.start = performance.now();
+  if(WR.mode === 'in'){ if(WR.decoded || WR.playing) return; const L = wrIn(), ch = L[WR.li], code = MORSE[ch]; try{ navigator.vibrate && navigator.vibrate(sym === '.' ? 12 : 45); }catch(e){}
+    if(code[WR.si] !== sym){ WR.si = 0; wrInDraw(); const c = document.querySelector('.wr-tape .c.now'); if(c) c.classList.add('bad'); $('#wr-hint').textContent = 'That was a ' + (sym === '.' ? 'dot' : 'dash') + '. This letter is ' + wrSay(code) + '. Start it again.'; return; }
+    WR.si++; if(WR.si === code.length){ WR.li++; WR.si = 0; play('key' + (1 + WR.li % 2), .5); if(WR.li === L.length){ wrInDone(); return; } }
+    wrInDraw(); return; }
+  if(WR.mode !== 'lesson' || WR.done) return; if(!WR.start) WR.start = performance.now();
   const ch = WR.word[WR.li], code = MORSE[ch]; try{ navigator.vibrate && navigator.vibrate(sym === '.' ? 12 : 45); }catch(e){}
   if(code[WR.si] !== sym){
     WR.si = 0; wrDraw(); const el = document.querySelectorAll('.wr-l')[WR.li]; if(el){ el.classList.add('bad'); }
@@ -1652,8 +1670,8 @@ function wrDone(){
 }
 function wrDecode(){
   if(WR.playing) return; let seen = WR.decoded ? 99 : 0;
-  wrPlay(WR.inb.m, (i, ch) => { if(WR.decoded) return; const b = document.querySelector('.wr-tape .c[data-k="' + i + '"] b'); if(b) b.textContent = ch; },
-    () => { WR.decoded = true; WR.inbSeen = true; $('#wr-hint').textContent = WR.inb.m; $('#wr-decode').hidden = true; $('#wr-reply').hidden = false; play('bell', .45); });
+  if(WR.decoded){ wrPlay(WR.inb.m); return; } $('#wr-op').hidden = true; $('#wr-alt').hidden = true; $('#wr-hint').textContent = 'The operator is reading it out.'; wrTape(WR.inb.m, 0, -1, 0);
+  wrPlay(WR.inb.m, (i, ch) => { const c = document.querySelector('.wr-tape .c[data-k="' + i + '"]'); if(c){ c.classList.remove('wait'); c.classList.add('ok'); c.querySelector('b').textContent = ch; c.querySelectorAll('i').forEach(m => m.classList.add('on')); } }, wrInDone);
 }
 /* the coded slip as a picture: the dots and dashes, and the alphabet to decode them by hand */
 async function wrSave(msg, from){
@@ -1691,10 +1709,10 @@ function wrCheck(){
 }
 (function(){
   const k = $('#wr-key'); if(!k) return;
-  const down = e => { if(WR.mode !== 'lesson'){ if(WR.playing){ wrStop(); return; } if(WR.mode === 'in') wrDecode(); else wrPlay(wrMsg()); return; }
-    if(WR.done || WR.t0) return; audio(); if(e && e.clientX != null){ const r = k.getBoundingClientRect(); k.style.setProperty('--x', (e.clientX - r.left) + 'px'); k.style.setProperty('--y', (e.clientY - r.top) + 'px'); }
+  const down = e => { if(WR.mode === 'own' || (WR.mode === 'in' && (WR.decoded || WR.playing))){ if(WR.playing){ if(WR.mode === 'own' || WR.decoded) wrStop(); return; } wrPlay(wrMsg()); return; }
+    if((WR.mode === 'lesson' && WR.done) || WR.t0) return; audio(); if(e && e.clientX != null){ const r = k.getBoundingClientRect(); k.style.setProperty('--x', (e.clientX - r.left) + 'px'); k.style.setProperty('--y', (e.clientY - r.top) + 'px'); }
     WR.t0 = performance.now(); k.classList.add('down'); wrTone(true); WR.long = setTimeout(() => k.classList.add('long'), DASH_MS); };
-  const up = () => { if(WR.mode !== 'lesson' || !WR.t0) return; const d = performance.now() - WR.t0; wrTone(false); clearTimeout(WR.long); k.classList.remove('down', 'long'); WR.t0 = 0; wrSym(d < DASH_MS ? '.' : '-'); };
+  const up = () => { if(!WR.t0) return; const d = performance.now() - WR.t0; wrTone(false); clearTimeout(WR.long); k.classList.remove('down', 'long'); WR.t0 = 0; wrSym(d < DASH_MS ? '.' : '-'); };
   k.addEventListener('pointerdown', e => { e.preventDefault(); try{ k.setPointerCapture(e.pointerId); }catch(x){} down(e); });
   k.addEventListener('pointerup', up); k.addEventListener('pointercancel', up);
   k.addEventListener('contextmenu', e => e.preventDefault());
@@ -1708,7 +1726,7 @@ function wrCheck(){
   $('#wr-from').addEventListener('input', () => { const v = cleanName($('#wr-from').value); if($('#wr-from').value !== v) $('#wr-from').value = v; });
   $('#wr-decode').onclick = () => { audio(); wrDecode(); };
   $('#wr-send').onclick = () => { const o = wrCheck(); if(!o) return; audio();
-    shareOut({kick:'In dots and dashes', title:'Send The Code', text:'A MESSAGE IN MORSE FROM ' + o.from + ' STOP DECODE IT STOP', url:SITE_URL + '?w=' + enc({m:o.m, b:o.from}) + '#wire'}); };
+    shareOut({kick:'In dots and dashes', title:'Send The Code', text:tc(o.from) + ' sent you a message in Morse. Tap it out to read it:', url:SITE_URL + '?w=' + enc({m:o.m, b:o.from}) + '#wire'}); };
   $('#wr-save').onclick = () => { const o = wrCheck(); if(o) wrSave(o.m, o.from); };
   /* a coded message arriving by link */
   const raw = QP.get('w') || HP.get('w'); if(raw){ const o = dec(raw); let m = o && typeof o.m === 'string' ? wrClean(o.m).trim() : '';
