@@ -411,6 +411,7 @@ button.prize,a.prize{width:100%;text-decoration:none;cursor:pointer}
 .tick input{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin-top:1px;border:1px solid var(--print);background:#FFFDF8;position:relative;border-radius:0}
 .tick input:checked::after{content:"";position:absolute;left:6px;top:1px;width:6px;height:12px;border:solid var(--orange);border-width:0 2px 2px 0;transform:rotate(42deg)}
 .tick a{color:inherit}
+#e-go.busy{opacity:.6;pointer-events:none}
 .ticket .warn{margin-top:10px}
 .tkdone{text-align:center}
 .tkno{font-family:var(--font-type);font-size:30px;letter-spacing:.12em;color:#2A1A10;margin-top:2px}
@@ -834,6 +835,7 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
       <div class="rule"><label class="printed" for="e-name">Name</label><input id="e-name" maxlength="40" autocomplete="name" placeholder="Your name" enterkeyhint="next"></div>
       <div class="rule"><label class="printed" for="e-mobile">Mobile</label><input id="e-mobile" maxlength="16" type="tel" inputmode="tel" autocomplete="tel" placeholder="Singapore mobile number" enterkeyhint="next"></div>
       <div class="rule"><label class="printed" for="e-email">Email</label><input id="e-email" maxlength="60" type="email" inputmode="email" autocomplete="email" placeholder="Where we write to the winner" enterkeyhint="done"></div>
+      <label class="tick"><input type="checkbox" id="e-follow"><span>I follow La Levain on <a href="https://www.instagram.com/lalevainsg/" target="_blank" rel="noopener">Instagram</a> or <a href="https://www.facebook.com/lalevainsg" target="_blank" rel="noopener">Facebook</a>.</span></label>
       <label class="tick"><input type="checkbox" id="e-ok"><span>I live in Singapore and agree to the <a href="#terms">terms of the draw</a>. La Levain may contact me if I win.</span></label>
       <label class="tick"><input type="checkbox" id="e-news"><span>Send me La Levain news as well.</span></label>
       <p class="warn" id="e-warn"></p>
@@ -958,6 +960,7 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
   </div>
 </div>
 
+<script src="desk.js"></script>
 <script>
 /* ---------- content: every word and product a visitor sees comes from here ---------- */
 /* Names and flavour notes are taken from the lalevain.com listings (read 16 Dec 2026). */
@@ -1024,10 +1027,11 @@ const PRIZE = Object.assign({}, RN.round, {announce:RN.drawnOn, line:'Some teleg
 const TERMS = [
   'Four weekly draws. Each opens on a Friday at 12 noon and closes the following Thursday at 11.59pm (Singapore time), from 1 January to 28 January 2027. Winning tickets are shown on 8, 15, 22 and 29 January at 12 noon.',
   'Each week of the campaign, one draw ticket is picked and its holder wins that week\'s prize, as shown on the ticket.',
-  'A ticket is earned by sending a telegram, by tapping out the word in the Wire Room or by packing a case in the Luggage Car. One ticket per person each week. A ticket is for that week\'s draw only.',
+  'A place in the week\'s draw is earned by sending a telegram, by tapping out the word in the Wire Room or by packing a case in the Luggage Car. One entry per person each week, for that week\'s draw only. Your ticket number is yours for the whole campaign: enter again the next week and the same number goes into that draw.',
   'The winning ticket number is shown in a short draw film on La Levain\'s social pages. No name is shown. We also contact the holder on the email or mobile number they entered with.',
   'The holder has 3 days to reply. After that the prize goes to a reserve ticket drawn at the same time.',
   'One prize per person across the campaign. Once a ticket has won, its holder is left out of the later draws.',
+  'To win, you must be following @lalevainsg on Instagram or La Levain on Facebook when the draw is made. We check before the prize is given.',
   'The draw is open to Singapore residents only.',
   'Prizes cannot be exchanged for cash.',
   'La Levain reserves the right to amend or interpret the giveaway and these terms.',
@@ -1345,15 +1349,12 @@ function sentInit(){
 /* ---------- the draw ---------- */
 const earned = () => store.get('llv27-earned-' + PRIZE.round, []);
 function earn(how){ const e = earned(); if(!e.includes(how)){ e.push(how); store.set('llv27-earned-' + PRIZE.round, e); } }
-/* ===================================================================================================
-   SERVER STUB. This is the ONE function to wire when the server exists.
-   Today it only keeps the entry on this phone, so NO ENTRY REACHES LA LEVAIN YET.
-   Replace the body with a POST of `entry` to the server and return {ok:true} when it is stored.
-   =================================================================================================== */
-async function submitEntry(entry){
-  const all = store.get('llv27-entries', []); all.push(entry); store.set('llv27-entries', all);
-  return {ok:true};
+/* Entries go to the ticket desk (desk.js), which gives back a ticket number nobody else holds this week.
+   Before launch (GIVEAWAY_LIVE false) they are sent as round 'test': recorded, never drawn. */
+function submitEntry(entry){
+  return deskSend({brand:'llv', round:GIVEAWAY_LIVE ? entry.round : 'test', name:entry.name, mobile:entry.mobile, email:entry.email, chances:1, follow:'yes', news:entry.news ? 'yes' : '', detail:(entry.earned || []).join(' + '), have:store.get('llv27-ticket', '')});
 }
+const DESK_WHY = {closed:'Entries for this draw have just closed.', full:'Every ticket for this draw has been given out.', bad:'Check the name, mobile and email, then try once more.'};
 function enterInit(){
   $('#tk-img').src = PRIZE.img; $('#tk-img').alt = PRIZE.name; $('#tk-name').textContent = PRIZE.name; $('#tk-what').textContent = PRIZE.what;
   const mineE = store.get('llv27-entry-' + PRIZE.round, null), can = earned().length > 0;
@@ -1368,7 +1369,7 @@ function enterInit(){
   const past = ROUNDS.filter(r => r.round !== PRIZE.round && store.get('llv27-entry-' + r.round, null)).map(r => { const e = store.get('llv27-entry-' + r.round, null), shown = Date.parse(r.drawn) <= RN.now;
     return '<li><span class="printed">Week ' + (ROUNDS.indexOf(r) + 1) + ' · ' + r.name + '</span><b>' + e.ticket + '</b><p>' + (shown ? 'The winning number was shown in our draw film on ' + day(r.drawn) + '. If it matches, look for our email.' : 'The winning number is shown on ' + day(r.drawn) + ', 12 noon.') + '</p></li>'; }).join('');
   $('#tk-past').hidden = !past; $('#tk-past').innerHTML = past ? '<span class="printed">Your earlier tickets</span><ul>' + past + '</ul>' : '';
-  $('#tk-test').textContent = 'Test piece: this ticket is kept on this phone only. Entries are not collected until the server is connected.';
+  $('#tk-test').textContent = GIVEAWAY_LIVE ? '' : deskReady() ? 'Try-out: this is a test ticket. It is not in any draw.' : 'Test piece: this ticket is kept on this phone only. Entries are not collected until the ticket office is connected.';
 }
 /* the ticket as a picture to keep: drawn on a canvas so it saves the same on every phone */
 $('#tk-save').onclick = async () => {
@@ -1389,6 +1390,7 @@ $('#tk-save').onclick = async () => {
     try{ if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f]}); return; } }catch(x){ if(x && x.name === 'AbortError') return; }
     const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f.name; document.body.appendChild(a); a.click(); a.parentNode.removeChild(a); }, 'image/png');
 };
+let entering = false;
 $('#e-go').onclick = async () => {
   if(store.get('llv27-entry-' + PRIZE.round, null) || RN.state !== 'open'){ nav(''); return; }
   if(!earned().length){ nav('write'); return; }
@@ -1398,11 +1400,13 @@ $('#e-go').onclick = async () => {
   if(name.length < 2){ w.textContent = 'The ticket needs a name.'; w.scrollIntoView({block:'center', behavior:'smooth'}); return; }
   if(!okMobile){ w.textContent = 'A Singapore mobile number, eight digits.'; w.scrollIntoView({block:'center', behavior:'smooth'}); return; }
   if(!okEmail){ w.textContent = 'An email address, so we can write to the winner.'; w.scrollIntoView({block:'center', behavior:'smooth'}); return; }
-  if(!$('#e-ok').checked){ w.textContent = 'Tick the first box to agree to the terms.'; w.scrollIntoView({block:'center', behavior:'smooth'}); return; }
-  const entry = {round:PRIZE.round, prize:PRIZE.name, name, mobile, email, news:$('#e-news').checked, earned:earned(), ticket:String(1000 + Math.floor(Math.random()*9000)), at:new Date().toISOString()};
-  w.textContent = ''; const r = await submitEntry(entry);
-  if(!r || !r.ok){ w.textContent = 'The ticket did not go through. Try once more.'; return; }
-  store.set('llv27-entry-' + PRIZE.round, {ticket:entry.ticket, name}); store.set('llv27-me', {name, mobile, email}); ret(); enterInit(); window.scrollTo(0,0);
+  if(!$('#e-follow').checked){ w.textContent = 'Tick the first box to confirm you follow La Levain on Instagram or Facebook.'; w.scrollIntoView({block:'center', behavior:'smooth'}); return; }
+  if(!$('#e-ok').checked){ w.textContent = 'Tick the second box to agree to the terms.'; w.scrollIntoView({block:'center', behavior:'smooth'}); return; }
+  if(entering) return; entering = true; const lbl = $('#e-go-t').textContent; $('#e-go-t').textContent = 'Printing Your Ticket'; $('#e-go').classList.add('busy');
+  const entry = {round:PRIZE.round, name, mobile, email, news:$('#e-news').checked, earned:earned()};
+  w.textContent = ''; const r = await submitEntry(entry); entering = false; $('#e-go').classList.remove('busy');
+  if(!r || !r.ok || !r.ticket){ $('#e-go-t').textContent = lbl; w.textContent = DESK_WHY[r && r.why] || 'The ticket office could not be reached. Check your connection and try once more.'; return; }
+  store.set('llv27-entry-' + PRIZE.round, {ticket:r.ticket, name}); store.set('llv27-ticket', r.ticket); store.set('llv27-me', {name, mobile, email}); ret(); enterInit(); window.scrollTo(0,0);
 };
 $('#terms-list').innerHTML = TERMS.map(x => '<li><span>' + x + '</span></li>').join('');
 
