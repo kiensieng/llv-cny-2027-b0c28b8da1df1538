@@ -728,6 +728,104 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
 .jar span{font-size:10.5px!important;letter-spacing:.05em!important;line-height:1.22!important;min-height:26px!important;margin-top:7px}
 .lg-ticket li{font-size:14.5px!important;line-height:1.22!important;white-space:normal!important;overflow:visible;padding:2px 0}
 .lg-ticket ol{gap:3px 14px;align-items:start}
+
+/* ---------- The Portrait Car (23 Dec 2026): a portrait studio, a plate camera, a delivery cabinet ---------- */
+.route{grid-template-columns:repeat(7,1fr)}
+.route a,.route a span{font-size:7.8px!important;letter-spacing:.04em!important}
+.lg-on{color:#E4CFA6;border-color:rgba(228,207,166,.5);text-decoration:none;display:table;margin-top:16px}
+#studio{background:#120805;color:var(--cream)}
+#studio [hidden]{display:none!important}
+.st-intro{position:relative;min-height:100dvh;background:#120805 center top/cover no-repeat;display:flex;align-items:flex-end}
+.st-intro::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,8,5,.82) 0,rgba(18,8,5,.1) 24%,rgba(18,8,5,0) 40%,rgba(18,8,5,.86) 66%,#120805 92%)}
+.st-intro .in{position:relative;width:100%;padding:0 24px 22px}
+.st-intro h2{font-family:var(--font-display);font-weight:300;font-size:34px;letter-spacing:.08em;text-transform:uppercase;line-height:1.08;margin-top:6px}
+.st-intro p{font-size:14px;line-height:1.6;color:#EBDCC0;max-width:36ch}
+.st-intro .fine{font-family:var(--font-print);font-style:italic;font-size:14.5px;color:#D8C29A;margin-top:12px;text-align:center;max-width:none}
+.st-kinds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 12px}
+.st-kinds button{position:relative;text-align:left;padding:12px 12px 11px 46px;background:rgba(26,10,4,.55);border:1px solid rgba(201,164,92,.4);color:#EBDCC0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:border-color .3s,background .3s}
+.st-kinds button[aria-pressed="true"]{border-color:var(--gold);background:rgba(60,28,10,.72);box-shadow:inset 0 0 0 1px rgba(201,164,92,.5)}
+.st-kinds b{display:block;font-family:var(--font-body);font-weight:500;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#F6E6C8}
+.st-kinds span{display:block;font-family:var(--font-print);font-style:italic;font-size:13.5px;line-height:1.25;margin-top:3px;color:#D8C29A}
+.st-kinds i{position:absolute;left:14px;top:50%;border:1px solid var(--gold);transform:translateY(-50%)}
+.st-kinds i.cabinet{width:20px;height:25px;box-shadow:inset 0 0 0 3px rgba(26,10,4,.9),inset 0 0 0 20px rgba(201,164,92,.5)}
+.st-kinds i.strip{width:12px;height:32px;left:18px;background:linear-gradient(180deg,transparent 2px,rgba(201,164,92,.5) 2px,rgba(201,164,92,.5) 10px,transparent 10px,transparent 12px,rgba(201,164,92,.5) 12px,rgba(201,164,92,.5) 20px,transparent 20px,transparent 22px,rgba(201,164,92,.5) 22px,rgba(201,164,92,.5) 30px,transparent 30px)}
+.st-up{color:#E4CFA6;border-color:rgba(228,207,166,.5);background:none;border-width:0 0 1px;cursor:pointer;display:table;margin-top:14px}
+.st-rig{position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;background:#120805}
+.st-rig .st-back{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-select:none;user-select:none}
+.st-cam,.st-print{position:relative;height:100dvh;overflow:hidden;background:#120805}
+.st-glass{position:absolute;background:#0d0705;overflow:hidden}
+.st-glass video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.st-glass video.mirror{transform:scaleX(-1)}
+.st-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 52%,rgba(10,4,2,.6) 100%),linear-gradient(rgba(255,244,220,.16),rgba(255,244,220,.16)) 50% 0/1px 100% no-repeat,linear-gradient(rgba(255,244,220,.16),rgba(255,244,220,.16)) 0 50%/100% 1px no-repeat}
+.st-count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:300;font-size:110px;color:#FBF3E6;text-shadow:0 2px 24px rgba(0,0,0,.6);opacity:0}
+.st-count.go{animation:stcount .95s ease both}
+@keyframes stcount{0%{opacity:0;transform:scale(1.25)}18%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.94)}}
+.st-pop{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.st-pop.go{animation:stpop .7s ease-out both}
+@keyframes stpop{0%{opacity:.96}100%{opacity:0}}
+.st-bar{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 14px;background:linear-gradient(180deg,rgba(18,8,5,0),rgba(18,8,5,.94) 26%,#120805 60%);text-align:center}
+.st-thumbs{display:flex;justify-content:center;gap:8px;margin-bottom:8px}
+.st-thumbs i{width:34px;height:30px;border:1px solid rgba(201,164,92,.6);background:rgba(26,10,4,.6) center/cover}
+.st-thumbs i.got{border-color:var(--gold);filter:grayscale(1)}
+.st-hint{font-family:var(--font-print);font-style:italic;font-size:15.5px;color:#E4CFA6;margin:0 0 10px}
+.st-looks,.st-chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.st-looks button,.st-chips button{padding:8px 11px 7px;border:1px solid rgba(201,164,92,.45);background:rgba(26,10,4,.5);color:#E4CFA6;font-family:var(--font-body);font-weight:500;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s}
+.st-looks button[aria-pressed="true"],.st-chips button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#2B1A12}
+.st-ctl{display:flex;align-items:center;justify-content:center;gap:34px;margin-top:14px}
+.st-shut{width:74px;height:74px;border-radius:50%;padding:0;background:radial-gradient(circle at 34% 28%,#F5E3A8,#C9A45C 46%,#8A6A2E 100%);border:0;box-shadow:0 0 0 3px #120805,0 0 0 4px rgba(201,164,92,.8),0 8px 18px rgba(0,0,0,.6);transition:transform .15s}
+.st-shut i{display:block;width:54px;height:54px;margin:10px;border-radius:50%;border:1px solid rgba(60,36,10,.5);box-shadow:inset 0 2px 5px rgba(255,255,255,.4),inset 0 -3px 6px rgba(60,36,10,.4)}
+.st-shut:active{transform:scale(.94)}
+.st-side{width:58px;background:none;border:0;color:#E4CFA6;display:flex;flex-direction:column;align-items:center;gap:4px}
+.st-side svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.st-side b{font-family:var(--font-display);font-weight:400;font-size:22px;line-height:26px;color:#F6E6C8}
+.st-side span{font-family:var(--font-body);font-size:8px;letter-spacing:.16em;text-transform:uppercase}
+.st-leave{background:none;border-width:0 0 1px;color:#C9B48C;border-color:rgba(201,180,140,.45);font-size:14.5px;margin-top:12px;cursor:pointer;display:table}
+.st-finish{min-height:100dvh;padding:92px 18px 96px;background:radial-gradient(ellipse at 50% 30%,#3a1d0f 0,#170a05 70%)}
+.st-top{text-align:center;margin-bottom:12px}
+.st-top h2{font-family:var(--font-display);font-weight:300;font-size:24px;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+.st-top .kick{font-size:15px}
+.st-prev{display:flex;justify-content:center}
+.st-prev canvas{display:block;width:auto;height:auto;max-width:74%;max-height:calc(100dvh - 452px);min-height:180px;box-shadow:0 2px 3px rgba(0,0,0,.5),0 18px 40px rgba(0,0,0,.6);transform:rotate(-1.2deg)}
+.st-finish.is-strip .st-prev canvas{max-width:40%;max-height:calc(100dvh - 500px)}
+.st-opts{margin-top:16px;display:grid;gap:10px}
+.st-row{display:flex;align-items:center;gap:10px}
+.st-row .printed{width:74px;flex:none;color:#C9A45C;font-size:10.5px;text-align:left}
+.st-row .st-chips{justify-content:flex-start;flex:1}
+.st-name input{flex:1;min-width:0;background:none;border:0;border-bottom:1px solid rgba(201,164,92,.55);color:#F6E6C8;font-family:var(--font-print);font-style:italic;font-size:19px;padding:4px 0 5px;border-radius:0}
+.st-name input::placeholder{color:rgba(228,207,166,.45)}
+.st-dock{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;display:flex;gap:8px;padding:12px 18px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(23,10,5,0),#170a05 30%);z-index:5}
+.st-dock .btn{flex:1}.st-dock .btn.back{flex:none}
+.st-cab{position:absolute;top:34px;left:0}
+.st-chute{position:absolute;overflow:hidden;pointer-events:none}
+.st-chute::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,0));z-index:2}
+.st-chute canvas{display:block;box-shadow:0 10px 22px rgba(0,0,0,.55);will-change:transform,filter}
+.st-chute canvas.wet{filter:brightness(1.7) contrast(.25) sepia(.7) blur(1.2px)}
+.st-chute canvas.wet.dev{filter:none;transition:filter 2.6s ease-out!important}
+.st-after{padding-top:56px}
+.st-after .kick{font-size:15px}
+.st-p-h{display:block;font-family:var(--font-display);font-weight:300;font-size:21px;letter-spacing:.1em;text-transform:uppercase;margin:2px 0 12px;color:#F6E6C8}
+.st-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.st-acts .plink{background:none;border-width:0 0 1px;color:#E4CFA6;border-color:rgba(228,207,166,.5);cursor:pointer;display:table;margin-top:12px;font-size:15.5px}
+.st-acts .fine{font-family:var(--font-print);font-style:italic;font-size:13.5px;line-height:1.35;color:#C9B48C;margin:8px auto 0;max-width:30ch}
+.st-say{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);max-width:300px;width:max-content;padding:10px 16px;background:rgba(20,8,4,.94);border:1px solid rgba(201,164,92,.6);font-family:var(--font-print);font-style:italic;font-size:15px;color:#F6E6C8;text-align:center;opacity:0;pointer-events:none;z-index:30}
+.st-say.on{animation:stsay 3.6s ease both}
+@keyframes stsay{0%{opacity:0}8%{opacity:1}84%{opacity:1}100%{opacity:0}}
+@media (max-height:720px){
+  .st-intro h2{font-size:27px}.st-intro p{font-size:13px;line-height:1.5}.st-kinds{margin:10px 0 10px}.st-kinds button{padding:9px 10px 8px 44px}.st-intro .in{padding-bottom:14px}.st-up{margin-top:9px}.st-intro .fine{margin-top:8px;font-size:13.5px}
+  #st-rig{margin-top:-12%}.st-bar{padding-bottom:10px}.st-hint{margin-bottom:7px;font-size:14.5px}.st-ctl{margin-top:9px}.st-shut{width:62px;height:62px}.st-shut i{width:44px;height:44px;margin:9px}.st-leave{margin-top:7px}
+  .st-finish{padding-top:84px}.st-top{margin-bottom:8px}.st-top .kick{display:none}.st-top h2{font-size:20px}.st-prev canvas{max-height:calc(100dvh - 392px)}.st-finish.is-strip .st-prev canvas{max-height:calc(100dvh - 430px)}.st-opts{margin-top:10px;gap:7px}
+  .st-cab{top:10px}.st-p-h{font-size:18px;margin-bottom:8px}.st-acts .fine{display:none}
+}
+/* a strip is tall and thin: it stands on the left, the choices beside it */
+.st-finish.is-strip{display:grid;grid-template-columns:32% 1fr;column-gap:18px;align-content:start}
+.st-finish.is-strip .st-top{grid-column:1/-1}
+.st-finish.is-strip .st-prev canvas{max-width:100%;max-height:calc(100dvh - 290px)}
+.st-finish.is-strip .st-opts{margin-top:4px;gap:14px}
+.st-finish.is-strip .st-row{flex-direction:column;align-items:flex-start;gap:6px}
+.st-finish.is-strip .st-row .printed{width:auto}
+.st-finish.is-strip .st-name input{width:100%;flex:none}
+@media (max-height:720px){.st-finish.is-strip .st-prev canvas{max-height:calc(100dvh - 250px)}.st-finish.is-strip .st-opts{gap:9px}}
+@media (prefers-reduced-motion:reduce){.st-count.go,.st-pop.go{animation-duration:.01s}.st-chute canvas.wet.dev{transition:none!important}}
 </style>
 <link rel="preload" as="image" href="assets/env-front.webp"><link rel="preload" as="image" href="assets/env-flap.webp"><link rel="preload" as="image" href="assets/env-flap-in.webp"><link rel="preload" as="image" href="assets/env-front-open.webp">
 </head>
@@ -735,7 +833,7 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
 <div class="grain" aria-hidden="true"></div>
 <div class="doors" id="doors" aria-hidden="true"><i class="l"></i><i class="r"></i><span class="plaque"><small>Next carriage</small><b id="door-n"></b></span></div>
 <nav class="route" id="route" aria-label="Carriages of the train">
-  <a href="#" data-c="cover"><i></i>Home</a><a href="#dining" data-c="dining"><i></i><span>Dining</span><span>Car</span></a><a href="#write" data-c="write"><i></i>Telegrams</a><a href="#wire" data-c="wire"><i></i><span>Wire</span><span>Room</span></a><a href="#luggage" data-c="luggage"><i></i>Luggage</a><a href="#enter" data-c="enter"><i></i><span>The</span><span>Draw</span></a>
+  <a href="#" data-c="cover"><i></i>Home</a><a href="#dining" data-c="dining"><i></i><span>Dining</span><span>Car</span></a><a href="#write" data-c="write"><i></i>Telegrams</a><a href="#wire" data-c="wire"><i></i><span>Wire</span><span>Room</span></a><a href="#luggage" data-c="luggage"><i></i>Luggage</a><a href="#studio" data-c="studio"><i></i><span>Portrait</span><span>Car</span></a><a href="#enter" data-c="enter"><i></i><span>The</span><span>Draw</span></a>
 </nav>
 <div class="pass" aria-hidden="true"><i></i></div>
 <button class="snd" id="sound" aria-label="Turn the sound off" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.6L12 5.6v12.8l-4.4-3.9H4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M15.6 9.6l4.8 4.8M20.4 9.6l-4.8 4.8"/></svg></button>
@@ -753,7 +851,7 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
     <span class="hair"></span>
     <p id="cv-p">Going home for reunion dinner once began with a telegram. Send one from our train, with a tin of our cookies enclosed. It's imaginary. For now.</p>
     <button class="btn" id="go-write"><span id="cv-b">Write A Telegram</span><i></i></button>
-    <div class="walks"><a class="walk" id="cv-walk" href="#dining">Walk Down The Train</a><a class="walk" id="cv-draw" href="#enter">This Week's Draw</a><a class="walk" id="cv-story" href="#">The Story</a><a class="walk" id="cv-again" href="#" hidden>Read It Again</a></div>
+    <div class="walks"><a class="walk" id="cv-walk" href="#dining">Walk Down The Train</a><a class="walk" id="cv-draw" href="#enter">This Week's Draw</a><a class="walk" id="cv-photo" href="#studio">Take A Portrait</a><a class="walk" id="cv-story" href="#">The Story</a><a class="walk" id="cv-again" href="#" hidden>Read It Again</a></div>
     <p class="fine" id="cv-f">Takes under a minute. Some telegrams come true.</p>
   </div>
 </section>
@@ -954,7 +1052,7 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
 <section class="screen car" id="luggage">
   <div class="lg-intro" id="lg-intro" role="img" aria-label="Three La Levain luggage cases stacked on an armchair by the carriage window">
     <div class="in">
-      <span class="kick">Last carriage</span><h2>The Luggage Car</h2><span class="hair"></span>
+      <span class="kick">Fifth carriage</span><h2>The Luggage Car</h2><span class="hair"></span>
       <p>The train leaves in thirty seconds. Read the packing ticket, find the four cookies it asks for and pack the case. Then the next one.</p>
       <p class="dare" id="lg-dare" hidden></p>
       <button class="btn" id="lg-start"><span>Start Packing</span><i></i></button>
@@ -985,9 +1083,13 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
       <button class="btn" id="lg-share"><span>Challenge A Friend</span><i></i></button>
       <div class="links"><button class="btn line" id="lg-again">Pack Again</button><a class="btn line" href="#enter" data-draw>Enter The Draw</a></div>
       <a class="realone" id="lg-real" target="_blank" rel="noopener"></a>
+      <a class="plink lg-on" href="#studio">On to the Portrait Car</a>
     </div>
   </div>
 </section>
+
+<!-- The Portrait Car: a 1930s portrait studio. Built by booth.js -->
+<section class="screen" id="studio"></section>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-h">
   <div class="sheetpaper">
@@ -1008,6 +1110,8 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
 </div>
 
 <script src="desk.js"></script>
+<script src="booth-art.js"></script>
+<script src="booth.js"></script>
 <script>
 /* ---------- content: every word and product a visitor sees comes from here ---------- */
 /* Names and flavour notes are taken from the lalevain.com listings (read 16 Dec 2026). */
@@ -1194,7 +1298,7 @@ function setStep(n, quiet){
 }
 function next(){ audio(); if(step < 4){ ret(); setStep(step + 1); } else if(ready()) send(mine()); }
 /* ---------- the train: which carriage is on screen, and the doors between them ---------- */
-const CARS = {cover:'The Window Seat', dining:'The Dining Car', write:'The Telegram Office', wire:'The Wire Room', luggage:'The Luggage Car'};
+const CARS = {cover:'The Window Seat', dining:'The Dining Car', write:'The Telegram Office', wire:'The Wire Room', luggage:'The Luggage Car', studio:'The Portrait Car'};
 let cur = null, doorT = [];
 function show(id){
   cur = id; document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); bedLevel = null; bed();
@@ -1235,11 +1339,11 @@ function audio(){
 }
 /* sampled sounds (a real key strike, the margin bell, the stamp, the carriage rumble). They load after the first tap; until then, and if one fails, the code-made sound plays */
 const SFX = {}; let rumble = null;
-function loadSfx(){ ['key1','key2','bell','stamp','train'].forEach(n => { try{ fetch('assets/sfx/' + n + '.wav').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).then(buf => { SFX[n] = buf; if(n === 'train') bed(); }).catch(() => {}); }catch(e){} }); }
+function loadSfx(){ ['key1','key2','bell','stamp','train','shutter','print'].forEach(n => { try{ fetch('assets/sfx/' + n + '.wav').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).then(buf => { SFX[n] = buf; if(n === 'train') bed(); }).catch(() => {}); }catch(e){} }); }
 function play(n, vol, rate){ if(!soundOn || !ac || !SFX[n]) return false; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = SFX[n]; s.playbackRate.value = rate || 1; g.gain.value = vol; s.connect(g).connect(out); s.start(); return true; }
 /* the carriage under the whole site (20 Dec 2026): an 18 s loop that starts with the first tap, sits low under everything,
    is fuller at the window and in the arrival film, and drops right down in the Wire Room so the Morse tones stay clear */
-const BED = {cover:.15, dining:.12, write:.09, sent:.09, enter:.07, terms:.07, luggage:.1, wire:.03, arrive:.06};
+const BED = {cover:.15, dining:.12, write:.09, sent:.09, enter:.07, terms:.07, luggage:.1, studio:.07, wire:.03, arrive:.06};
 let bedLevel = null;
 function bed(level){
   if(level != null) bedLevel = level; const v = bedLevel != null ? bedLevel : (BED[cur] != null ? BED[cur] : .08);
@@ -1670,15 +1774,16 @@ function coverText(){
   $('#cv-b').textContent = inb ? 'Receive Telegram' : got ? (who ? 'Reply To ' + who : 'Send A Reply') : 'Write A Telegram'; $('#cv-walk').hidden = !!inb; $('#cv-draw').hidden = !!inb; $('#cv-story').hidden = !!inb;
   $('#cv-f').textContent = inb ? 'Best with the sound on.' : 'Takes under a minute. Some telegrams come true.';
 }
-const ROUTES = {'':'cover', dining:'dining', write:'write', wire:'wire', luggage:'luggage', sent:'sent', enter:'enter', terms:'terms'};
+const ROUTES = {'':'cover', dining:'dining', write:'write', wire:'wire', luggage:'luggage', studio:'studio', sent:'sent', enter:'enter', terms:'terms'};
 function route(){
   const h = location.hash.slice(1); if(h === 'arrive') return;
-  const id = ROUTES[h] || 'cover'; reset(); lgStop(); wrStop(); $('#sheet').classList.remove('on');
+  const id = ROUTES[h] || 'cover'; reset(); lgStop(); wrStop(); if(typeof stStop === 'function') stStop(); $('#sheet').classList.remove('on');
   go(id, () => {
     if(id === 'write'){ setStep(step, true); grow(); }
     else if(id === 'cover'){ coverText(); opening(); try{ $('#cover video').play().catch(() => {}); }catch(e){} }
     else if(id === 'luggage') lgIntro();
     else if(id === 'wire') wrInit();
+    else if(id === 'studio') stInit();
     else if(id === 'enter') enterInit();
     else if(id === 'sent') sentInit();
   });
