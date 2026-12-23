@@ -694,6 +694,40 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
 #cover .top .snd{position:static;width:30px;height:30px;margin:0 -4px 0 14px;background:transparent;border-color:rgba(233,211,168,.45);backdrop-filter:none;-webkit-backdrop-filter:none}
 #cover .top .snd svg{width:14px;height:14px}
 .snd .x{display:none}.snd.off .x{display:block}.snd.off .w{display:none}.snd.off{color:rgba(233,211,168,.6)}
+
+/* ---- the story, the route hint, the operator's suggestion, larger luggage words (23 Dec 2026) ---- */
+.story{position:fixed;inset:0;max-width:480px;margin:0 auto;z-index:40;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,rgba(18,8,4,.9),rgba(18,8,4,.82) 40%,rgba(18,8,4,.94));color:#F6E6C8;opacity:0;transition:opacity .45s;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.story.on{opacity:1}.story[hidden]{display:none}
+.story .in{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:34px 28px calc(30px + env(safe-area-inset-bottom));text-align:center}
+.story img{width:92px;margin:0 auto 18px;display:block}
+.story h2{font-family:var(--font-display);font-weight:300;font-size:33px;letter-spacing:.1em;line-height:1.1;text-transform:uppercase;margin-top:6px}
+.story .hair{margin:16px auto 6px}
+.story p{font-family:var(--font-print);font-size:17px;line-height:1.5;color:#F1E3CB;margin-top:14px}
+.story p.wire{font-family:var(--font-type);font-size:14px;letter-spacing:.06em;line-height:1.6;color:#FBF3DD;border-top:1px solid rgba(201,164,92,.5);border-bottom:1px solid rgba(201,164,92,.5);padding:12px 0;margin-top:18px}
+.story p.wire i{font-style:normal;color:#F08A4B}
+.story .btn{margin-top:26px}
+.routehint{position:fixed;left:0;right:0;top:54px;max-width:440px;margin:0 auto;z-index:21;padding:9px 16px;text-align:center;font-family:var(--font-print);font-style:italic;font-size:14.5px;line-height:1.3;color:#1d0d06;background:#F0DDB8;box-shadow:0 8px 18px rgba(0,0,0,.4);animation:rhint 6.5s both;pointer-events:none}
+.routehint[hidden]{display:none}
+@keyframes rhint{0%{opacity:0;transform:translateY(-6px)}8%,85%{opacity:1;transform:none}100%{opacity:0}}
+.route a,.route a span{font-size:8.5px!important;letter-spacing:.07em!important}.route a{color:rgba(240,221,184,.74)}
+.route a[data-c="cover"]{color:#F6E6C8;font-weight:700}
+.tq{margin:0 0 12px;padding:11px 12px 12px;border:1px solid rgba(140,106,46,.55);background:rgba(255,250,235,.55);text-align:left}
+.tq-help{display:inline-block;font-family:var(--font-type);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#FFF6E2;background:var(--orange);padding:9px 14px;margin-right:10px}
+.tq-or{display:block;font-family:var(--font-print);font-style:italic;font-size:14.5px;line-height:1.35;color:var(--print);margin-top:8px}
+.tq .printed{display:block}
+.tq-q{display:block;font-family:var(--font-print);font-weight:600;font-size:19px;line-height:1.25;color:var(--ink);margin:5px 0 9px}
+.tq-a{display:grid;gap:7px}
+.tq-a button{text-align:left;font-family:var(--font-type);font-size:13.5px;line-height:1.3;color:var(--ink);background:#FBF6E6;border:1px solid rgba(140,106,46,.6);padding:10px 12px}
+.tq-a button:active{background:var(--orange);color:#FFF6E2}
+.tq-skip{display:inline-block;font-family:var(--font-print);font-style:italic;font-size:14px;color:var(--print);text-decoration:underline;text-underline-offset:3px;margin-top:9px;padding:3px 0}
+.tq.got .tq-q{color:var(--orange);margin-bottom:2px}
+#s-tin.asking .tinhead,#s-tin.asking .tinwrap,#s-tin.asking .flav{display:none}
+.tq:not(.asking):not(.got){display:flex;align-items:center;gap:4px;padding:9px 10px}.tq:not(.asking):not(.got) .tq-or{margin-top:0;font-size:13.5px}.tq-help{flex:none}
+.story .btn{position:sticky;bottom:14px;box-shadow:0 0 0 14px rgba(18,8,4,.0),0 10px 24px rgba(0,0,0,.6)}
+@media (max-height:720px){.story img{width:70px;margin-bottom:10px}.story h2{font-size:28px}.story p{font-size:15.5px;margin-top:10px}.story .in{padding-top:22px}}
+.jar span{font-size:10.5px!important;letter-spacing:.05em!important;line-height:1.22!important;min-height:26px!important;margin-top:7px}
+.lg-ticket li{font-size:14.5px!important;line-height:1.22!important;white-space:normal!important;overflow:visible;padding:2px 0}
+.lg-ticket ol{gap:3px 14px;align-items:start}
 </style>
 <link rel="preload" as="image" href="assets/env-front.webp"><link rel="preload" as="image" href="assets/env-flap.webp"><link rel="preload" as="image" href="assets/env-flap-in.webp"><link rel="preload" as="image" href="assets/env-front-open.webp">
 </head>
@@ -701,7 +735,7 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
 <div class="grain" aria-hidden="true"></div>
 <div class="doors" id="doors" aria-hidden="true"><i class="l"></i><i class="r"></i><span class="plaque"><small>Next carriage</small><b id="door-n"></b></span></div>
 <nav class="route" id="route" aria-label="Carriages of the train">
-  <a href="#" data-c="cover"><i></i><span>Window</span><span>Seat</span></a><a href="#dining" data-c="dining"><i></i><span>Dining</span><span>Car</span></a><a href="#write" data-c="write"><i></i>Telegrams</a><a href="#wire" data-c="wire"><i></i><span>Wire</span><span>Room</span></a><a href="#luggage" data-c="luggage"><i></i>Luggage</a><a href="#enter" data-c="enter"><i></i><span>The</span><span>Draw</span></a>
+  <a href="#" data-c="cover"><i></i>Home</a><a href="#dining" data-c="dining"><i></i><span>Dining</span><span>Car</span></a><a href="#write" data-c="write"><i></i>Telegrams</a><a href="#wire" data-c="wire"><i></i><span>Wire</span><span>Room</span></a><a href="#luggage" data-c="luggage"><i></i>Luggage</a><a href="#enter" data-c="enter"><i></i><span>The</span><span>Draw</span></a>
 </nav>
 <div class="pass" aria-hidden="true"><i></i></div>
 <button class="snd" id="sound" aria-label="Turn the sound off" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.6L12 5.6v12.8l-4.4-3.9H4z"/><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M15.6 9.6l4.8 4.8M20.4 9.6l-4.8 4.8"/></svg></button>
@@ -717,12 +751,24 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
     <span class="kick" id="cv-k">The Voyage Home</span>
     <h1 id="cv-h">The Telegram Office</h1>
     <span class="hair"></span>
-    <p id="cv-p">Send someone a telegram from the train. There's a tin of our cookies enclosed. It's imaginary. For now.</p>
+    <p id="cv-p">Going home for reunion dinner once began with a telegram. Send one from our train, with a tin of our cookies enclosed. It's imaginary. For now.</p>
     <button class="btn" id="go-write"><span id="cv-b">Write A Telegram</span><i></i></button>
-    <div class="walks"><a class="walk" id="cv-walk" href="#dining">Walk Down The Train</a><a class="walk" id="cv-draw" href="#enter">This Week's Draw</a><a class="walk" id="cv-again" href="#" hidden>Read It Again</a></div>
+    <div class="walks"><a class="walk" id="cv-walk" href="#dining">Walk Down The Train</a><a class="walk" id="cv-draw" href="#enter">This Week's Draw</a><a class="walk" id="cv-story" href="#">The Story</a><a class="walk" id="cv-again" href="#" hidden>Read It Again</a></div>
     <p class="fine" id="cv-f">Takes under a minute. Some telegrams come true.</p>
   </div>
 </section>
+
+<div class="story" id="story" hidden>
+  <div class="in">
+    <img src="assets/llv-logo-white.png" alt="La Levain"><span class="kick">Chinese New Year 2027</span><h2>The Voyage Home</h2><span class="hair"></span>
+    <p>There was a time when going home for reunion dinner took days. You packed a case, boarded the train, and watched the country roll past the window until your own station came into view.</p>
+    <p>Before you left, you sent word ahead by telegram. Every word was paid for, so people kept it short, and each sentence ended with STOP. It travelled down the wire as dots and dashes, and reached the family as a slip of paper at the door.</p>
+    <p class="wire">COMING HOME <i>STOP</i> SAVE ME A SEAT <i>STOP</i></p>
+    <p>This Chinese New Year, we've put that journey on one train. Write a telegram to someone you miss, and enclose a tin of our cookies, handmade in Singapore. Tap a word in Morse code in the Wire Room, the way an operator once did. Pack a case in the Luggage Car before the train pulls out.</p>
+    <button class="btn" id="story-go"><span>Board The Train</span><i></i></button>
+  </div>
+</div>
+<p class="routehint" id="routehint" hidden>Tap any stop above to move along the train. Home takes you back to your seat.</p>
 
 <section class="screen car" id="dining">
   <header class="carhead" style="background-image:url(assets/dining.jpg)" role="img" aria-label="Royale tins and plates of cookies laid out on a lacquered side table in the carriage">
@@ -754,6 +800,7 @@ body.car .snd{top:calc(92px + env(safe-area-inset-top))}
 
     <button type="button" class="typed" id="t-tin" data-go="3" hidden><span class="printed">Enclosed</span><span id="tv-tin"></span><u>change</u></button>
     <div class="sec" id="s-tin" hidden>
+      <div class="tq" id="tq"></div>
       <div class="tinhead"><span class="printed">Enclose one tin of</span><span class="printed swipe" id="tin-count"></span></div>
       <div class="tinwrap" id="tinwrap"><div class="tins" id="tins"></div><button type="button" class="tinarr prev" id="tin-prev" aria-label="Earlier cookies" hidden></button><button type="button" class="tinarr next" id="tin-next" aria-label="More cookies"></button></div>
       <p class="flav" id="flav"></p>
@@ -1063,12 +1110,42 @@ const cleanName = v => v.toUpperCase().replace(/[^A-Z0-9 '&.]/g,'').replace(/\s+
 const cleanText = v => v.toUpperCase().replace(/[^A-Z0-9 ,.'!?&\n-]/g,'').replace(/\n{2,}/g,'\n').replace(/ {2,}/g,' ').slice(0,170);
 const cookie = () => COOKIES.find(c => c.id === state.cookie);
 
+/* choose a tin: mark it, show its flavour, and bring it into view */
+function pickCookie(id, show){ state.cookie = id; const el = $('#tins'); el.querySelectorAll('.tin').forEach(t => { const on = t.dataset.id === id; t.setAttribute('aria-pressed', on); if(on && show) el.scrollTo({left: Math.max(0, t.offsetLeft - 12), behavior:'smooth'}); }); $('#flav').textContent = cookie().flav; }
+/* THE OPERATOR'S SUGGESTION. Three things about the person, each a sentence to finish. Every answer gives points to the cookies that suit it;
+   the highest total is suggested. It is a playful nudge, not a rule: the sender can skip it or pick any tin afterwards. */
+const QUIZ = [
+  {q:'At the reunion table, they reach first for', a:[
+    ['Something savoury', {'chicken-rice':3, 'cereal-prawn':3}],
+    ['Something sweet', {'pineapple':2, 'margaret':2, 'choc-almond':2, 'osmanthus-pineapple':1, 'raspberry':1, 'dark-cocoa':1}],
+    ["Whatever they haven't tried", {'cereal-prawn':2, 'chicken-rice':1, 'oolong':2, 'lime-berry':2, 'pistachio':2, 'osmanthus-pineapple':3}]]},
+  {q:'In their cup, it is usually', a:[
+    ['Tea', {'oolong':3, 'osmanthus-pineapple':3, 'margaret':1}],
+    ['Coffee', {'arabica':3, 'dark-cocoa':1, 'choc-almond':1}],
+    ['Something fruity', {'lime-berry':3, 'raspberry':2, 'orange-macadamia':3, 'pineapple':1}],
+    ['Hot chocolate', {'dark-cocoa':3, 'choc-almond':3, 'raspberry':1}]]},
+  {q:'The family would call them', a:[
+    ['A classic. Same order every time', {'pineapple':3, 'margaret':3, 'chicken-rice':1, 'orange-macadamia':2, 'choc-almond':1}],
+    ['The adventurous one', {'cereal-prawn':3, 'chicken-rice':2, 'lime-berry':1, 'oolong':2}],
+    ['The one with expensive taste', {'pistachio':3, 'dark-cocoa':2, 'raspberry':2, 'arabica':1}]]}
+];
+function quiz(){
+  const el = $('#tq'); let at = -1, score = {};
+  const who = () => state.to ? tc(state.to) : 'them';
+  const sec = $('#s-tin'), home = () => { at = -1; sec.classList.remove('asking'); el.className = 'tq'; el.innerHTML = '<button type="button" class="tq-help" id="tq-help">Help Me Choose</button><span class="tq-or">Tell the operator three things about ' + who() + '. Or pick any tin below.</span>'; $('#tq-help').onclick = () => { audio(); score = {}; ask(0); }; };
+  const ask = i => { at = i; const Q = QUIZ[i]; sec.classList.add('asking'); el.className = 'tq asking'; el.innerHTML = '<span class="printed">About ' + who() + ' · ' + (i + 1) + ' of ' + QUIZ.length + '</span><b class="tq-q">' + Q.q + '</b><div class="tq-a">' + Q.a.map((a, k) => '<button type="button" data-k="' + k + '">' + a[0] + '</button>').join('') + '</div><button type="button" class="tq-skip" id="tq-skip">I\'ll choose myself</button>';
+    el.querySelectorAll('.tq-a button').forEach(b => b.onclick = () => { audio(); const pts = Q.a[+b.dataset.k][1]; Object.keys(pts).forEach(id => score[id] = (score[id] || 0) + pts[id]); if(i + 1 < QUIZ.length) ask(i + 1); else done(); });
+    $('#tq-skip').onclick = home; };
+  const done = () => { let best = COOKIES[0].id, top = -1; COOKIES.forEach(c => { if((score[c.id] || 0) > top){ top = score[c.id] || 0; best = c.id; } });
+    sec.classList.remove('asking'); if(window.tinSync) tinSync(); pickCookie(best, true); setTimeout(() => { try{ $('#tinwrap').scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){} }, 120); el.className = 'tq got'; el.innerHTML = '<span class="printed">The operator suggests</span><b class="tq-q">' + cookie().name.replace(/ Cookies/, '') + '</b><span class="tq-or">Marked below. Not quite ' + who() + '? Pick any other tin.</span><button type="button" class="tq-skip" id="tq-again">Ask me again</button>'; $('#tq-again').onclick = () => { score = {}; ask(0); }; };
+  window.quizOff = () => { if(at >= 0 || el.classList.contains('got')) home(); }; window.quizHome = home; home();
+}
 function tins(){
   const el = $('#tins'); el.innerHTML = '';
   COOKIES.forEach(c => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'tin'; b.setAttribute('aria-pressed', c.id === state.cookie);
     b.innerHTML = '<img loading="lazy" src="assets/cookies/' + c.id + '.jpg" alt=""><span>' + c.name.replace(/ Cookies/,'') + '</span>';
-    b.onclick = () => { state.cookie = c.id; el.querySelectorAll('.tin').forEach(t => t.setAttribute('aria-pressed', t === b)); $('#flav').textContent = c.flav; };
+    b.dataset.id = c.id; b.onclick = () => { pickCookie(c.id); if(window.quizOff) quizOff(); };
     el.appendChild(b);
   });
   $('#flav').textContent = cookie().flav;
@@ -1108,7 +1185,7 @@ function setStep(n, quiet){
   $('#tv-to').textContent = state.to || 'YOU'; $('#tv-from').textContent = state.from || 'A FRIEND'; $('#tv-tin').textContent = cookie().name.replace(/ Cookies/,'');
   $('#t-to').hidden = step <= 1; $('#s-to').hidden = step !== 1;
   $('#t-from').hidden = step <= 2; $('#s-from').hidden = step !== 2;
-  $('#t-tin').hidden = step <= 3; $('#s-tin').hidden = step !== 3; if(step === 3 && window.tinSync) requestAnimationFrame(tinSync);
+  $('#t-tin').hidden = step <= 3; $('#s-tin').hidden = step !== 3; if(step === 3 && window.tinSync) requestAnimationFrame(tinSync); if(step === 3 && window.quizHome && !$('#tq').classList.contains('got')) quizHome();
   $('#s-msg').hidden = step !== 4; $('#warn').textContent = ''; if(step === 4) grow();
   const cur = [null,'#s-to','#s-from','#s-tin','#s-msg'][step]; $(cur).classList.remove('stepin'); void $(cur).offsetWidth; $(cur).classList.add('stepin');
   $('#ask-q').classList.remove('stepin'); void $('#ask-q').offsetWidth; $('#ask-q').classList.add('stepin');
@@ -1124,6 +1201,7 @@ function show(id){
   /* on the cover the sound button sits in the top bar beside CNY 2027; in the carriages it floats under the route map */
   const sb = $('#sound'), tp = $('#cover .top'); if(sb && tp){ if(id === 'cover'){ if(sb.parentNode !== tp) tp.appendChild(sb); } else if(sb.parentNode !== document.body) document.body.insertBefore(sb, $('.pass')); }
   document.body.classList.toggle('car', id !== 'cover' && id !== 'arrive');
+  const rh = $('#routehint'); if(rh && id in CARS && id !== 'cover' && !store.get('llv27-routehint', 0)){ store.set('llv27-routehint', 1); rh.hidden = false; setTimeout(() => { rh.hidden = true; }, 6500); } else if(rh) rh.hidden = true;
   const stop = id in CARS ? id : id === 'sent' ? 'write' : (id === 'enter' || id === 'terms') ? 'enter' : null; drawLabels();
   document.querySelectorAll('#route a').forEach(a => a.classList.toggle('on', a.dataset.c === stop)); window.scrollTo(0,0);
 }
@@ -1541,6 +1619,8 @@ $('#preview').onclick = () => { audio(); if(ready()) arrive(mine(), 'preview'); 
 addEventListener('pointerdown', audio, {once:true});
 $('#next').onclick = next;
 $('#prev').onclick = () => { if(step === 1) location.hash = ''; else setStep(step - 1); };
+$('#story-go').onclick = () => { audio(); const s = $('#story'); s.classList.remove('on'); setTimeout(() => { s.hidden = true; }, 450); };
+$('#cv-story').onclick = e => { e.preventDefault(); audio(); story(0); };
 document.querySelectorAll('.typed').forEach(b => b.onclick = () => setStep(+b.dataset.go));
 ['to','from'].forEach(k => { const el = $('#'+k);
   el.addEventListener('input', e => { e.target.value = cleanName(e.target.value); state[k] = e.target.value.trim(); key(); });
@@ -1549,15 +1629,21 @@ $('#text').addEventListener('input', () => key());
 
 /* ---------- the opening: the countryside fills the screen, then the camera pulls back into the carriage ---------- */
 let opened = false;
+/* the story behind the theme: shown once to a new visitor after the opening (never to someone opening a telegram), and from The Story on the cover */
+function story(auto){
+  const s = $('#story'); if(!s) return;
+  if(auto && (store.get('llv27-story', 0) || (typeof inbound !== 'undefined' && inbound) || cur !== 'cover')) return;
+  store.set('llv27-story', 1); s.hidden = false; s.scrollTop = 0; requestAnimationFrame(() => s.classList.add('on'));
+}
 function opening(){
-  const c = $('#cover'); if(opened || reduce()){ c.classList.remove('pre','title'); c.classList.add('ready'); opened = true; return; }
+  const c = $('#cover'); if(opened || reduce()){ c.classList.remove('pre','title'); c.classList.add('ready'); if(!opened) story(1); opened = true; return; }
   opened = true; c.classList.add('pre','go'); let over = false;
   const t2 = []; const later2 = (f, ms) => t2.push(setTimeout(f, ms));
-  const end = () => { if(over) return; over = true; c.classList.remove('pre','title'); later2(() => c.classList.add('ready'), 1700); };
+  const end = () => { if(over) return; over = true; c.classList.remove('pre','title'); later2(() => { c.classList.add('ready'); story(1); }, 1700); };
   later2(() => c.classList.add('title'), 350);
   later2(() => c.classList.remove('title'), 3900);
   later2(end, 4500);
-  c.addEventListener('pointerdown', () => { if(!c.classList.contains('ready')){ t2.forEach(clearTimeout); over = true; c.classList.remove('pre','title'); c.classList.add('ready'); } }, {once:true});
+  c.addEventListener('pointerdown', () => { if(!c.classList.contains('ready')){ t2.forEach(clearTimeout); over = true; c.classList.remove('pre','title'); c.classList.add('ready'); setTimeout(() => story(1), 500); } }, {once:true});
 }
 /* ---------- links that arrive from outside: a telegram (?t=) or a luggage challenge (?g=) ---------- */
 const QP = new URLSearchParams(location.search), HP = new URLSearchParams(location.hash.slice(1));
@@ -1580,8 +1666,8 @@ function coverText(){
   $('#cv-again').hidden = !(inbound && inboundSeen);
   $('#cv-k').textContent = inb ? 'A telegram has arrived' : 'The Voyage Home';
   $('#cv-h').textContent = inb ? 'For ' + tc(inbound.to) : 'The Telegram Office'; $('#cv-h').classList.toggle('name', !!inb);
-  $('#cv-p').textContent = inb ? 'Sent down the wire by ' + tc(inbound.from) + ', with something enclosed.' : got ? (who || 'Someone') + " sent you a telegram. Write one back from the train, with a tin of our cookies enclosed. It's imaginary. For now." : "Send someone a telegram from the train. There's a tin of our cookies enclosed. It's imaginary. For now.";
-  $('#cv-b').textContent = inb ? 'Receive Telegram' : got ? (who ? 'Reply To ' + who : 'Send A Reply') : 'Write A Telegram'; $('#cv-walk').hidden = !!inb; $('#cv-draw').hidden = !!inb;
+  $('#cv-p').textContent = inb ? 'Sent down the wire by ' + tc(inbound.from) + ', with something enclosed.' : got ? (who || 'Someone') + " sent you a telegram. Write one back from the train, with a tin of our cookies enclosed. It's imaginary. For now." : "Going home for reunion dinner once began with a telegram. Send one from our train, with a tin of our cookies enclosed. It's imaginary. For now.";
+  $('#cv-b').textContent = inb ? 'Receive Telegram' : got ? (who ? 'Reply To ' + who : 'Send A Reply') : 'Write A Telegram'; $('#cv-walk').hidden = !!inb; $('#cv-draw').hidden = !!inb; $('#cv-story').hidden = !!inb;
   $('#cv-f').textContent = inb ? 'Best with the sound on.' : 'Takes under a minute. Some telegrams come true.';
 }
 const ROUTES = {'':'cover', dining:'dining', write:'write', wire:'wire', luggage:'luggage', sent:'sent', enter:'enter', terms:'terms'};
@@ -1738,7 +1824,7 @@ function wrCheck(){
       if(location.hash !== '#wire') history.replaceState(null, '', location.pathname + location.search + '#wire'); } }
 })();
 addEventListener('hashchange', route);
-tins(); starts(); dining(); $('#text').value = state.text; count(); $('#skip').onclick = skipFilm; route();
+tins(); quiz(); starts(); dining(); $('#text').value = state.text; count(); $('#skip').onclick = skipFilm; route();
 </script>
 </body>
 </html>
